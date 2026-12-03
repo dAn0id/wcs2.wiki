@@ -1,1 +1,18 @@
-Welcome to the wcs2 wiki!
+# Welcome to the WCS2 Wiki
+
+**WCS2** is a **CounterStrikeSharp** (`.NET 10.0`) port of **Warcraft:Source (WCS)** for **Counter-Strike 2** Linux x64 dedicated servers.
+
+Use this wiki to create custom races, look up all built-in skill primitives and custom handlers, or compile `WCS2` from source.
+
+## Guides & Reference
+
+- **[Creating Custom Races](Creating-Custom-Races)** — How to build and hot-reload custom races using the offline HTML Race Editor (`wcs2-race-builder.html`), the legacy CLI/TUI tool, or hand-written JSONC files, including a complete copy-paste example, triggers, targets, level scaling, and message placeholders.
+- **[Skill Primitives Reference](Skill-Primitives-Reference)** — Complete parameter reference for all **44 built-in skill primitives** across Health/Defense, Combat/Economy, Control/Teleport/Respawn, and Weapons/FX.
+- **[Custom Handlers Reference](Custom-Handlers-Reference)** — Reference for all **6 reusable multi-state custom handlers** (`archmage_lift_off`, `blood_mage_phoenix`, `shadow_hunter_ward`, `warden_restoration`, `succubus_skulls`, `defiladed_destructor`).
+- **[Building from Source](Building-from-Source)** — Prerequisites, Linux x64 compile/publish commands, and C# project structure.
+
+## Quick Links
+
+- [Installation & Server Setup (README)](https://github.com/dAn0id/wcs2#setup)
+- [Latest GitHub Releases](https://github.com/dAn0id/wcs2/releases)
+- [Full Changelog](https://github.com/dAn0id/wcs2/blob/main/CHANGELOG.md)
