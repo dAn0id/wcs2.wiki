@@ -1,0 +1,157 @@
+# Configuration Guide
+
+All `WCS2` configuration files live under `game/csgo/addons/counterstrikesharp/plugins/WCS2/configs/` and support **JSONC** (`//` line comments, `/* ... */` block comments, and trailing commas).
+
+- **Safe Updates:** Release archives only ship templates under `defaults/configs/` and never overwrite existing `.json` files in `configs/`.
+- **Live Reload:** Apply changes to `wcs.json`, `gamedata.json`, `items.json`, `races/*.json`, and `shared/CS2MenuManager/config.toml` without restarting via **`wcs_reload`** in the server console / RCON (or as a WCS Admin). If a file contains a JSON syntax error during `wcs_reload`, `WCS2` logs the error and keeps the previous valid config active.
+
+---
+
+## 1. `configs/wcs.json` — Main Plugin Configuration
+
+### Core & Identity
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `default_race` | `string` | `"undead_scourge"` | Race key assigned to brand-new players (and fallback if a player's saved race was removed). |
+| `database_file` | `string` | `"wcs2.sqlite"` | SQLite database filename created inside `plugins/WCS2/data/`. Uses WAL mode (`synchronous=NORMAL`, `busy_timeout=5000`). |
+| `chat_prefix` | `string` | `"[WCS]"` | Prefix printed before chat notifications. |
+| `server_tag` | `string` | `"wcs2"` | Tag automatically appended to the server's `sv_tags` ConVar on load, map start, and `wcs_reload` so external CS2 server indexers can discover WCS2 servers. Set to `""` to disable. |
+
+### XP & Leveling
+
+Required XP for the next race level is `xp_interval * max(1, current_level)`.
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `xp_interval` | `int` | `80` | Base XP multiplier per level (`required_xp = xp_interval * level`, minimum `10`). |
+| `kill_xp` | `int` | `20` | Base XP awarded for killing a human enemy. |
+| `kill_bot_xp` | `int` | `20` | Base XP awarded for killing a bot enemy. |
+| `knife_xp` | `int` | `40` | Extra bonus XP for knife/bayonet kills. |
+| `headshot_xp` | `int` | `15` | Extra bonus XP for headshot kills. |
+| `assist_xp` | `int` | `15` | XP awarded to the kill assister (`0` to disable). |
+| `bonus_xp_per_level_diff` | `int` | `4` | Extra XP per race-level difference when killing a higher-level enemy. |
+| `bonus_xp_level_cap` | `int` | `40` | Maximum level difference counted for `bonus_xp_per_level_diff`. |
+| `round_survival_xp` | `int` | `10` | XP awarded at round end to surviving players on the losing team. |
+| `round_win_xp` | `int` | `20` | XP awarded at round end to players on the winning team. |
+| `bomb_plant_xp` | `int` | `10` | XP awarded for planting C4. |
+| `bomb_explode_xp` | `int` | `10` | XP awarded to the planter when C4 detonates. |
+| `bomb_defuse_xp` | `int` | `20` | XP awarded for defusing C4. |
+| `hostage_rescue_xp` | `int` | `10` | XP awarded for rescuing a hostage. |
+
+### Rested XP & Level Bank
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `rested_xp_enabled` | `bool` | `true` | Enables Rested XP accrual (bonus XP pool consumed gradually whenever XP is earned). |
+| `rested_xp_gained_base` | `int` | `10` | Flat Rested XP consumed per XP event before adding the percentage portion. |
+| `rested_xp_gained_percent` | `float` | `0.01` | Fraction of remaining Rested XP also consumed per XP event (`0.01` = 1%). |
+| `rested_xp_online_interval_seconds` | `int` | `60` | Seconds between `+1` online Rested XP ticks while connected. |
+| `rested_xp_offline_interval_seconds` | `int` | `120` | Seconds offline per `+1` Rested XP accrued between disconnects and reconnects. |
+| `rested_xp_offline_max_seconds` | `int` | `604800` | Cap on offline Rested XP accrual window (`604800` = 7 days). |
+| `new_player_bank_bonus` | `int` | `15` | Free levels placed into `!wcsbank` when a brand-new player connects for the first time. |
+
+### Gameplay, Menus & UX
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ffa_enabled` | `bool` | `false` | Free-For-All mode: allows skills, combat triggers, AoE, and kill XP against same-team players. |
+| `changerace_next_round` | `bool` | `false` | `false` = race change applies immediately; `true` = queued until next spawn when alive. |
+| `resetskills_next_round` | `bool` | `false` | `false` = `!resetskills` applies immediately; `true` = queued until next spawn when alive. |
+| `race_clan_tag` | `bool` | `true` | Displays the player's active race name (truncated to 12 chars) as their scoreboard clan tag. |
+| `spawn_text` | `bool` | `true` | Prints a short chat hint on spawn with active race, level, and `!wcs`. |
+| `spawn_text_disable_level` | `int` | `20` | Stops printing `spawn_text` once a player's Total Level reaches this value. |
+| `level_up_effect` | `bool` | `true` | Plays a gold beam ring and `UI.XP.LevelUp` sound on level up. |
+| `top_announcement_enable` | `bool` | `true` | Broadcasts a chat banner when a top-ranked player connects. |
+| `top_announcement_limit` | `int` | `10` | Maximum rank that triggers the connect announcement (e.g. Top 10). |
+| `unlock_race_notification` | `bool` | `true` | Notifies players in chat when leveling up unlocks a higher-tier race. |
+| `default_menu_type` | `string` | `"wasd"` | Default menu style for new players: `"wasd"`, `"html"`, `"chat"`, or `"console"`. Players can change their own preference in `!wcs -> Settings`. |
+| `allow_inspect_ultimate_bind` | `bool` | `true` | Allows players to opt in to triggering their Ultimate with `F` (`+lookatweapon`) in `!wcs -> Settings`. Automatically suppressed while a WCS menu is open. |
+| `use_native_trace` | `bool` | `true` | Enables native Source 2 `TraceShape` collision tracing for teleport/prop placement. Set to `false` (+ `wcs_reload`) as an instant kill-switch to use the physics-based Dash-Teleport fallback. See [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing). |
+
+### Bots
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bot_random_race` | `bool` | `true` | Assigns bots a random eligible race once per round (respecting `restrict_team` and `team_limit`). |
+| `bot_ability_chance` | `float` | `0.15` | Chance (`0.0`–`1.0`) every 8 seconds for an alive bot to activate its Ultimate or Ability. |
+| `bot_ignore_level_requirement` | `bool` | `false` | `false` = bots only pick `required_level: 0` races; `true` = bots can pick any race regardless of `required_level`. |
+
+### Admins & In-Game GitHub Updater
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `admin_steam_ids` | `ulong[]` | `[]` | List of 17-digit SteamID64 integers granted **Root Admin** access (all `!wcsadmin` actions + in-game updates). |
+| `update_check_enabled` | `bool` | `true` | Enables automatic once-per-map GitHub release checks for Root Admins on team join. |
+| `github_repo` | `string` | `"dAn0id/wcs2"` | GitHub repository (`owner/repo`) queried for latest releases. |
+| `github_token` | `string` | `""` | Optional read-only GitHub token. Leave empty for public repos; only needed for private forks or higher API rate limits. |
+
+### Stock CS2 Model Paths
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `default_barrel_model` | `string` | `"models/props/containers/barrels/steel_drum_barrel_01a.vmdl"` | Stock CS2 barrel `.vmdl` precached for prop disguises and oil barrels (`defiladed_destructor`). |
+| `default_t_agent_model` | `string` | `"characters/models/tm_phoenix/tm_phoenix.vmdl"` | Stock Terrorist agent `.vmdl` precached on server start. |
+| `default_ct_agent_model` | `string` | `"characters/models/ctm_sas/ctm_sas.vmdl"` | Stock Counter-Terrorist agent `.vmdl` precached on server start. |
+
+---
+
+## 2. `configs/items.json` — Shop Items
+
+`configs/items.json` is a JSON array of shop items shown in `!shopmenu`. Each item uses the same composable [Skill Primitives](Skill-Primitives-Reference) as races:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Unique lowercase identifier (e.g. `"boots_of_speed"`). |
+| `name` | `string` | Display name shown in `!shopmenu`. |
+| `description` | `string` | Short description shown in `!shopinfo`. |
+| `category` | `string` | Shop category label (default `"Shop"`). |
+| `cost` | `int` | In-game CS2 cash price (`$0`–`$16000`). |
+| `required_level` | `int` | Minimum player Total Level required to buy (`0` = unlocked). |
+| `buy_mode` | `int` | `0` = `DeadOnly`, `1` = `AliveOnly`, `2` = `Both` (alive or dead). |
+| `duration` | `int` | `0` = `Instant` (one-shot effect on purchase), `1` = `UntilDeath` (re-applied on spawn until the player dies), `2` = `Round` (cleared at round end). |
+| `max_count` | `int` | Maximum active copies a player can hold at once (`0` = unlimited). |
+| `trigger` | `string` | `"PlayerBuy"` (instant items) or `"PlayerSpawn"` (applied immediately if alive and re-applied on spawn while owned). |
+| `actions` | `array` | List of primitive actions (`type`, `target`, optional `delay`, `params`). |
+
+---
+
+## 3. `configs/gamedata.json` — Native Trace Resolution
+
+Controls how `Source2TraceEngine` resolves `libserver.so` symbols on Linux x64 (`"auto"`, `"dynamic"`, or `"gamedata"`). See **[Troubleshooting Native Tracing](Troubleshooting-Native-Tracing)** for full details, `wcs_tracetest` diagnostics, and how to update signatures after CS2 patches.
+
+---
+
+## 4. `shared/CS2MenuManager/config.toml` — Menu Controls
+
+`CS2MenuManager` stores its global menu config outside the `WCS2` folder at `game/csgo/addons/counterstrikesharp/shared/CS2MenuManager/config.toml`. `WCS2` automatically reloads it on startup and on `wcs_reload`.
+
+Key recommended settings:
+
+```toml
+[ForceConfigSettings]
+ForceConfigSettings = true   # or set false to let plugins override per menu
+
+[Buttons]
+ScrollUp = "W"
+ScrollDown = "S"
+Select = "F"                 # Recommended: avoids opening the CS2 buy menu with E in spawn buyzones
+Prev = "Shift"
+Exit = "Tab"
+
+[WasdMenu]
+FreezePlayer = false         # Keep false so players are not frozen while browsing menus
+```
+
+The footer hint at the bottom of `WasdMenu` uses `[Lang.en] SelectKey = "{0} - Select"`, so changing `Select = "F"` automatically updates the on-screen hint to `F - Select`.
+
+---
+
+## 5. `configs/admins.json` — Admin Permission Tiers
+
+CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/admins.json`):
+
+| Tier | How to Grant | Permissions |
+| --- | --- | --- |
+| **WCS Admin** | `@wcs/admin` flag in `admins.json` | Player management in `!wcsadmin` (XP, levels, bank levels, force race change, skill reset), `wcs_reload`, `wcs_tracetest` |
+| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, download & install) |

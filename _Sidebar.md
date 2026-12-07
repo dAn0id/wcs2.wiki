@@ -6,6 +6,7 @@
   - [Skill Primitives Reference](Skill-Primitives-Reference)
   - [Custom Handlers Reference](Custom-Handlers-Reference)
 - **Administration & Development**
+  - [Configuration Guide](Configuration-Guide)
   - [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing)
   - [Building from Source](Building-from-Source)
 
