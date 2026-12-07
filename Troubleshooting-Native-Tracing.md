@@ -79,3 +79,35 @@ It helps to distinguish two different kinds of CS2 update breakages:
    - Example: A major CS2 physics/subtick update shifts field offsets inside `CGameTrace`, `CTraceFilter`, `Ray_t`, or changes `MaskPlayerSolid` (`0x1C300B`) or the `TraceShape` signature.
    - Dynamic ELF64 resolution may still find all three addresses, but calling `TraceShape` with outdated struct offsets can return invalid values (caught by `float.IsFinite` checks) or cause a crash on trace.
    - **Admin fix:** Immediately set `"use_native_trace": false` in `configs/wcs.json` + `wcs_reload`, then update `WCS2` via **`!wcsadmin` -> `[ROOT] WCS2 Updates`** (or [GitHub Releases](https://github.com/dAn0id/wcs2/releases)) once a compatible release is published.
+
+---
+
+## 6. How to Find Updated Symbols Yourself
+
+If a CS2 update breaks symbol resolution and you want to update `configs/gamedata.json` yourself (no recompiling required):
+
+### Option A: Quick String Check (`dynamic` section)
+
+If Valve only renamed the VProf string or RTTI class name, check `libserver.so` directly on your Linux server:
+
+```bash
+strings game/csgo/bin/linuxsteamrt64/libserver.so | grep -i "TraceShape"
+strings game/csgo/bin/linuxsteamrt64/libserver.so | grep -E "CTraceFilter$"
+```
+
+Update `trace_shape_vprof_string` or `trace_filter_rtti_name` under `"dynamic"` in `configs/gamedata.json`, then run `wcs_reload` and `wcs_tracetest`.
+
+### Option B: Community Linux Signatures (`linux_signatures` section)
+
+Open-source CS2 projects such as **CS2Fixes** (`gamedata/cs2fixes.games.txt`) and **CounterStrikeSharp** (`gamedata/gamedata.json`) usually publish updated Linux x64 signatures for `TraceShape`, `GameTraceManager`, and `CTraceFilter` shortly after CS2 updates. Copy the hex pattern (using `?` as wildcards for variable offset bytes) into `"linux_signatures"` in `configs/gamedata.json`.
+
+### Option C: Extract Patterns from `libserver.so` (Ghidra / IDA Free)
+
+Open `game/csgo/bin/linuxsteamrt64/libserver.so` in **Ghidra** or **IDA**:
+
+1. **`trace_shape`:** Search for the string `"Physics/TraceShape (Server)"` -> follow the xref to the enclosing function -> copy the first ~20–25 bytes of the function prologue and replace all 4-byte RIP-relative displacements with `? ? ? ?`.
+2. **`game_trace_manager`:** Open any caller (xref) of `TraceShape` -> right before the `CALL`, locate the `MOV RDI, [RIP + disp32]` (`48 8B 3D ? ? ? ?`) or `LEA RAX, [RIP + disp32]` (`48 8D 05 ? ? ? ?`) loading the global pointer -> put it into `"pattern"` with `"rip_offset": 3, "instr_size": 7`.
+3. **`trace_filter_vtable`:** Search for `"12CTraceFilter"` -> follow xref to the Itanium typeinfo -> follow xref to the vtable in `.data.rel.ro` -> pick a `LEA` instruction referencing that vtable and add it as `"pattern"` with `"rip_offset": 3, "instr_size": 7`.
+
+Finally, run **`wcs_reload`** and **`wcs_tracetest`** to verify live. While you investigate, the automatic **Dash-Teleport fallback** keeps teleport skills playable and crash-safe.
+
