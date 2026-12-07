@@ -5,7 +5,8 @@
   - [Creating Custom Races](Creating-Custom-Races)
   - [Skill Primitives Reference](Skill-Primitives-Reference)
   - [Custom Handlers Reference](Custom-Handlers-Reference)
-- **Development**
+- **Administration & Development**
+  - [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing)
   - [Building from Source](Building-from-Source)
 
 ---
