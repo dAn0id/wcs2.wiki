@@ -14,7 +14,7 @@ Instead of relying solely on fragile byte signatures that break on routine CS2 c
 2. **`CGameTraceManager::TraceShape`** — via VProf string xref (`"Physics/TraceShape (Server)"`) + `.eh_frame_hdr` unwind info / prologue scan
 3. **`g_pGameTraceManager`** — via caller consensus across all `TraceShape` call sites in `.text`
 
-If any symbol cannot be resolved dynamically, `"auto"` falls back to `linux_signatures` in `configs/gamedata.json`. If neither succeeds, native tracing disables itself cleanly (`IsAvailable = false`) and `TeleportService` automatically falls back to pure managed teleportation without crashing.
+If any symbol cannot be resolved dynamically, `"auto"` falls back to `linux_signatures` in `configs/gamedata.json`. If neither succeeds, native tracing disables itself cleanly (`IsAvailable = false`) and `TeleportService` automatically falls back to a **physics-based Dash-Teleport** (velocity launch along aim direction) — 100% crash-safe and wall-safe with zero native calls.
 
 ---
 
@@ -49,7 +49,7 @@ If a major CS2 update causes teleport crashes, segfaults, or broken traces:
    ```
 3. Run **`wcs_reload`** in the server console / RCON (or restart the server).
 
-Setting `"use_native_trace": false` completely disables all native calls to `libserver.so` and switches teleportation to the crash-safe managed fallback until a `WCS2` update is released.
+Setting `"use_native_trace": false` completely disables all native calls to `libserver.so` and switches teleportation to the crash-safe, wall-safe **Dash-Teleport fallback** until a `WCS2` update is released.
 
 ---
 
