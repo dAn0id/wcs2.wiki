@@ -6,8 +6,8 @@ Use this wiki to create custom races, look up all built-in skill primitives and 
 
 ## Guides & Reference
 
-- **[Creating Custom Races](Creating-Custom-Races)** — How to build and hot-reload custom races using the offline HTML Race Editor (`wcs2-race-builder.html`), the legacy CLI/TUI tool, or hand-written JSONC files, including a complete copy-paste example, triggers, targets, level scaling, and message placeholders.
-- **[Skill Primitives Reference](Skill-Primitives-Reference)** — Complete parameter reference for all **45 built-in skill primitives** across Health/Defense, Combat/Economy, Control/Teleport/Respawn, and Weapons/FX.
+- **[Creating Custom Races](Creating-Custom-Races)** — How to build and hot-reload custom races using the offline HTML Race Editor (`wcs2-race-builder.html`) or hand-written JSONC files, including a complete copy-paste example, triggers, targets, level scaling, and message placeholders.
+- **[Skill Primitives Reference](Skill-Primitives-Reference)** — Complete parameter reference for all **52 built-in skill primitives** across Health/Defense, Combat/Economy, Control/Teleport/Respawn, and Weapons/FX.
 - **[Custom Handlers Reference](Custom-Handlers-Reference)** — Reference for all **6 reusable multi-state custom handlers** (`archmage_lift_off`, `blood_mage_phoenix`, `shadow_hunter_ward`, `warden_restoration`, `succubus_skulls`, `defiladed_destructor`).
 - **[Configuration Guide](Configuration-Guide)** — Complete key-by-key reference for `configs/wcs.json`, `configs/items.json`, `configs/gamedata.json`, `CS2MenuManager/config.toml`, and admin permission tiers.
 - **[Troubleshooting Native Tracing](Troubleshooting-Native-Tracing)** — How ELF64 symbol resolution behaves across CS2 updates, running `wcs_tracetest`, using the `use_native_trace` kill-switch, and overriding `configs/gamedata.json`.
