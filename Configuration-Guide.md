@@ -67,6 +67,7 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `unlock_race_notification` | `bool` | `true` | Notifies players in chat when leveling up unlocks a higher-tier race. |
 | `default_menu_type` | `string` | `"wasd"` | Default menu style for new players: `"wasd"`, `"html"`, `"chat"`, or `"console"`. Players can change their own preference in `!wcs -> Settings`. |
 | `allow_inspect_ultimate_bind` | `bool` | `true` | Allows players to opt in to triggering their Ultimate with `F` (`+lookatweapon`) in `!wcs -> Settings`. Automatically suppressed while a WCS menu is open. |
+| `ultimate_notifications` | `string` | `"infobox"` | Controls Ultimate/Ability cooldown & ready notifications: `"infobox"` (center toast + sounds, no chat spam) or `"chat"`. Can also be toggled live in `!wcsadmin -> Admin Settings`. |
 | `use_native_trace` | `bool` | `true` | Enables native Source 2 `TraceShape` collision tracing for teleport/prop placement. Set to `false` (+ `wcs_reload`) as an instant kill-switch to use the physics-based Dash-Teleport fallback. See [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing). |
 
 ### Bots
@@ -111,7 +112,8 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `buy_mode` | `int` | `0` = `DeadOnly`, `1` = `AliveOnly`, `2` = `Both` (alive or dead). |
 | `duration` | `int` | `0` = `Instant` (one-shot effect on purchase), `1` = `UntilDeath` (re-applied on spawn until the player dies), `2` = `Round` (cleared at round end). |
 | `max_count` | `int` | Maximum active copies a player can hold at once (`0` = unlimited). |
-| `trigger` | `string` | `"PlayerBuy"` (instant items) or `"PlayerSpawn"` (applied immediately if alive and re-applied on spawn while owned). |
+| `trigger` | `string` | `"PlayerBuy"` (instant items), `"PlayerSpawn"` (applied if alive and re-applied on spawn while owned), or combat triggers like `"PlayerAttacker"`, `"PlayerVictim"`, `"PlayerKill"`, `"PlayerDeath"`. |
+| `chance` | `float` | Optional proc chance (`0–100`, default `100`) for event-driven shop items (e.g. `50` on Vampire Dagger). |
 | `actions` | `array` | List of primitive actions (`type`, `target`, optional `delay`, `params`). |
 
 ---

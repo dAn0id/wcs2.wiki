@@ -1,25 +1,27 @@
-# Skill Primitives Reference (45 Built-In)
+# Skill Primitives Reference (47 Built-In)
 
-Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **45 built-in primitives** via `"type": "<primitive>"`.
+Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **47 built-in primitives** via `"type": "<primitive>"`.
 
 See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `params`, `trigger`, `target`, and message placeholders work.
 
 ---
 
-## Health, Defense & Passive Buffs (15)
+## Health, Defense & Passive Buffs (17)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
 | `health` | Add or set HP (supports penalties via negative `amount`) | `amount`, `mode` (`"add"` \| `"set"`), `max_cap` (`0` = none), `min_hp` (`1`), `update_max_health` (`true`), `message` |
 | `regen` | Periodic self or team-aura health regeneration | `amount` or `min_heal` + `max_heal`, `interval` or `min_interval` + `max_interval`, `max_cap` (`0` = capture current HP on start), `radius` (`0` = self only, `>0` = self + allies), `tag` |
 | `aura` | Moving player-centered aura (`burn`, `poison`, `freeze`, `heal`, or `slow` with exact personal-speed restore) targeting `self`, `team`, or `enemy` with periodic ground ripple FX | `effect` (`"burn"` \| `"poison"` \| `"freeze"` \| `"heal"` \| `"slow"`), `radius` (`220`), `value` (or `damage`/`amount`/`freeze_duration`/`slow_factor`), `chance` (`100`), `interval` (`1.0`), `duration` (`0` = full round), `include_self` (`true`), `overheal` (`false`), `particle`, `particle_interval` (`3.0`), `particle_duration` (`2.5`), `message` |
-| `evasion` | Passive (round) or timed dodge chance (`0–100%`) | `chance`, `duration` (`0` = full round), `warn_before_end`, `message`, `center_message`, `fading_message`, `ended_message` |
-| `damage_absorb` | Passive incoming damage reduction (`0.0–0.95`) + optional mirror damage | `absorb`, `mirror_min`, `mirror_max`, `message` |
+| `evasion` | Passive (round) or timed dodge chance (`0–100%`) | `chance`, `mode` (`"set"` \| `"add"` — `"add"` stacks onto base evasion up to 85%), `duration` (`0` = full round), `warn_before_end`, `message`, `center_message`, `fading_message`, `ended_message` |
+| `damage_absorb` | Passive incoming damage reduction (`0.0–0.95`) + optional mirror damage | `absorb`, `mirror_min`, `mirror_max`, `reflect_label` (`"Spiked Carapace"`), `message` |
 | `ultimate_immunity` | Grants immunity to enemy ultimates for the round | `message` |
 | `burn_immunity` | Grants immunity to burn and fire damage (including own & enemy Molotov/Incendiary flames, `burn_dot`, and burn auras) for the round | `message` |
+| `freeze_immunity` | Grants immunity to freeze effects (`freeze`, `aoe_freeze`, and freeze auras) for the round | `message` |
+| `silent_footsteps` | Mutes player footsteps and movement sounds until death/round end | `message` |
 | `invisibility` | Sets render alpha (`0–255`) on player pawn, weapons & wearables | `alpha`, `r`, `g`, `b`, `duration` (`0` = full round), `message` |
-| `speed` | Sets or adds movement speed modifier (permanent or timed slow/sprint) | `value`, `mode` (`"set"` \| `"add"`), `duration` (`0` = full round), `source`, `prevent_stack_key` (e.g. `"is_slowed"`), `message`, `victim_message` |
-| `gravity` | Sets or reduces gravity scale (`0.1–2.0`, re-applied after ladders) | `value`, `mode` (`"set"` \| `"subtract"`, where subtract computes `1.0 - value`), `duration`, `source`, `message` |
+| `speed` | Sets, adds, or multiplies movement speed modifier (permanent or timed slow/sprint; `"multiply"` restores exact personal speed on expiry) | `value`, `mode` (`"set"` \| `"add"` \| `"multiply"`), `duration` (`0` = full round), `source`, `prevent_stack_key` (e.g. `"is_slowed"`), `message`, `victim_message` |
+| `gravity` | Sets, reduces, or multiplies gravity scale (`0.1–2.0`, re-applied after ladders) | `value`, `mode` (`"set"` \| `"subtract"` \| `"multiply"`), `duration`, `source`, `message` |
 | `longjump` | Boosts horizontal jump velocity (`0.1–2.5` clamped for CS2 physics) | `multiplier`, `mode` (`"add"` \| `"set"`), `message` |
 | `set_ultimate_cooldown` | Sets an initial cooldown on the race's ultimate (typically in `spawn_actions`) | `seconds` |
 | `give_levels` | Grants instant race levels (fixed or weighted bonus roll) | `levels`, `bonus_chance` (`0–100`), `bonus_levels`, `message` |
@@ -34,7 +36,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | --- | --- | --- |
 | `bonus_damage` | Deals extra flat or random `[min, max]` damage on hit | `damage` or `min_damage` + `max_damage`, `ignore_armor` (`false`), `weapon_hint`, `center_message`, `victim_message` |
 | `reflect_damage` | Reflects damage back to the attacker on `PlayerVictim` | `damage` or `min_damage` + `max_damage`, `ignore_armor` (`false`), `center_message`, `attacker_message` |
-| `vampiric` | Heals attacker on hit up to a health cap | `amount` or `min_heal` + `max_heal`, `max_cap` (`260`), `center_message`, `cap_message` |
+| `vampiric` | Heals attacker on hit (flat, random range, or `%` of damage dealt) up to a health cap | `amount` or `min_heal` + `max_heal` or `percent` + `damage_cap` (`150`), `max_cap` (`260`), `weapon_only` (`false`), `cap_to_max_health` (`false`), `center_message`, `cap_message` |
 | `aoe_damage` | Deals damage to nearby enemies (Chain Lightning, Fan of Knives, Suicide Bomb) | `radius`, `damage` or `min_damage` + `max_damage`, `max_targets` (`20`), `respect_immunity` (`true`), `refund_if_none`, `draw_beams`, `draw_rings`, `beam_color` (`[r,g,b]`), `ring_color`, `weapon_hint`, `sound`, `center_message`, `target_message` |
 | `burn_dot` | Periodic burn/poison damage-over-time ticks attributed to attacker | `duration`, `damage_per_tick`, `interval`, `prevent_stack_key` (e.g. `"is_burning"`), `color` (`[r,g,b]`), `attacker_message`, `victim_message` |
 | `steal_cash` | Steals cash from victim (clamped to victim's balance) and gives to attacker | `amount`, `attacker_message`, `victim_message` |
@@ -51,7 +53,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
 | `freeze` | Immobilizes (`MOVETYPE_NONE`) a single target for `duration` | `duration`, `prevent_stack` (`true`), `center_message`, `victim_message` |
-| `aoe_freeze` | Freezes all alive non-immune enemies within `radius` (refunds cooldown if none hit) | `radius`, `duration`, `max_targets` (`20`), `respect_immunity` (`true`), `beam_color`, `ring_color`, `sound` |
+| `aoe_freeze` | Freezes all alive non-immune enemies within `radius` + optional cold/blast `damage` (refunds cooldown if none affected) | `radius`, `duration`, `damage` (`0`), `ignore_armor` (`false`), `max_targets` (`20`), `respect_immunity` (`true`), `draw_caster_ring`, `beam_color`, `ring_color`, `immunity_label`, `no_targets_message`, `message`, `victim_message`, `sound` |
 | `push` | Applies velocity impulse to target (e.g. upward launch) | `vx`, `vy`, `vz` (`520`), `additive` (`true`) |
 | `shake` | Sends a CS2 `Shake` screen shake to target | `amplitude` (`15`), `frequency` (`13`), `duration` (`3.0`), `attacker_message`, `victim_message` |
 | `fade` | Sends a CS2 `Fade` screen tint + optional shake (disorient/banish effect) | `r`, `g`, `b`, `a` (or `color: [r,g,b,a]`), `duration`, `hold_ratio` (`0.7`), `shake_amplitude`, `shake_frequency`, `attacker_message`, `victim_message` |
