@@ -1,31 +1,17 @@
 # Creating Custom Races
 
-Server administrators can create new races (or edit existing ones) purely in JSON without writing C# or recompiling — either with the bundled **Visual HTML Race Editor** (`wcs2-race-builder.html`), the legacy CLI/TUI tool (`wcs2-race-builder.py`), or by editing JSON/JSONC files directly.
+Server administrators can create new races (or edit existing ones) purely in JSON without writing C# or recompiling — either with the bundled **Visual HTML Race Editor** (`wcs2-race-builder.html`) or by editing JSON/JSONC files directly.
 
 ---
 
-## Visual HTML Race Editor (`wcs2-race-builder.html`) *(Recommended)*
+## Visual HTML Race Editor (`wcs2-race-builder.html`)
 
 `WCS2` ships a zero-dependency, single-file offline HTML race editor directly inside `configs/races/wcs2-race-builder.html` (open it locally via `file://` in any modern browser — no web server or internet connection required):
 
-- **Automatic Required & Optional Parameters + Presets:** Selecting any of the **45 built-in primitives** or **6 custom handlers** automatically displays its `REQUIRED` and `OPTIONAL` parameters with typed inputs (dropdowns, toggles, color pickers, CS2 weapon chips), a 1-click **`Apply Recommended Skill Preset`** button, a `Start -> End` linear interpolation helper, and individual per-level inputs.
+- **Automatic Required & Optional Parameters + Presets:** Selecting any of the **52 built-in primitives** or **6 custom handlers** automatically displays its `REQUIRED` and `OPTIONAL` parameters with typed inputs (dropdowns, toggles, color pickers, CS2 weapon chips), a 1-click **`Apply Recommended Skill Preset`** button, a `Start -> End` linear interpolation helper, and individual per-level inputs.
 - **1-Click Random Race Generator:** Click **`Generate Random Race`** to instantly create a complete, balanced, schema-valid 4-skill race (Spawn Passive, Attacker Proc, Defensive/Death, Ultimate) ready to tweak or export, or randomize individual skills with **`Randomize Skill`** / **`+ Add Random Skill`**.
 - **Interactive Mouseover Tooltips:** Hovering over any primitive, custom handler, trigger, target, or parameter displays a floating tooltip explaining its behavior, type, default value, and when to use it.
 - **JSONC Import & Live Preview:** Drag-and-drop or import any existing `.json` / `.jsonc` race (comments and trailing commas are stripped automatically), inspect the live syntax-highlighted JSON preview with real-time schema validation, copy or download `<race_key>.json` into `configs/races/`, and run `wcs_reload` to activate live without restarting.
-
----
-
-## Legacy Terminal Race Builder & CLI Validator (`wcs2-race-builder.py`)
-
-For headless SSH sessions or CI validation, `WCS2` also keeps the legacy zero-dependency Python 3 (`curses`) TUI & CLI tool in `configs/races/wcs2-race-builder.py`:
-
-```bash
-cd game/csgo/addons/counterstrikesharp/plugins/WCS2/configs/races
-./wcs2-race-builder.py                              # Legacy interactive TUI wizard
-./wcs2-race-builder.py --load human_alliance.json   # Open an existing race directly in the TUI
-./wcs2-race-builder.py --list-skills                # Print all 45 primitives & 6 custom handlers
-./wcs2-race-builder.py --validate *.json            # Validate one or more race JSON/JSONC files
-```
 
 ---
 
