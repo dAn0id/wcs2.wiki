@@ -1,12 +1,12 @@
-# Skill Primitives Reference (44 Built-In)
+# Skill Primitives Reference (45 Built-In)
 
-Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **44 built-in primitives** via `"type": "<primitive>"`.
+Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **45 built-in primitives** via `"type": "<primitive>"`.
 
 See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `params`, `trigger`, `target`, and message placeholders work.
 
 ---
 
-## Health, Defense & Passive Buffs (14)
+## Health, Defense & Passive Buffs (15)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `evasion` | Passive (round) or timed dodge chance (`0–100%`) | `chance`, `duration` (`0` = full round), `warn_before_end`, `message`, `center_message`, `fading_message`, `ended_message` |
 | `damage_absorb` | Passive incoming damage reduction (`0.0–0.95`) + optional mirror damage | `absorb`, `mirror_min`, `mirror_max`, `message` |
 | `ultimate_immunity` | Grants immunity to enemy ultimates for the round | `message` |
+| `burn_immunity` | Grants immunity to burn and fire damage (including own & enemy Molotov/Incendiary flames, `burn_dot`, and burn auras) for the round | `message` |
 | `invisibility` | Sets render alpha (`0–255`) on player pawn, weapons & wearables | `alpha`, `r`, `g`, `b`, `duration` (`0` = full round), `message` |
 | `speed` | Sets or adds movement speed modifier (permanent or timed slow/sprint) | `value`, `mode` (`"set"` \| `"add"`), `duration` (`0` = full round), `source`, `prevent_stack_key` (e.g. `"is_slowed"`), `message`, `victim_message` |
 | `gravity` | Sets or reduces gravity scale (`0.1–2.0`, re-applied after ladders) | `value`, `mode` (`"set"` \| `"subtract"`, where subtract computes `1.0 - value`), `duration`, `source`, `message` |
