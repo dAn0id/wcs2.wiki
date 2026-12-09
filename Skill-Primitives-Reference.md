@@ -1,12 +1,12 @@
-# Skill Primitives Reference (47 Built-In)
+# Skill Primitives Reference (52 Built-In)
 
-Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **47 built-in primitives** via `"type": "<primitive>"`.
+Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **52 built-in primitives** via `"type": "<primitive>"`.
 
 See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `params`, `trigger`, `target`, and message placeholders work.
 
 ---
 
-## Health, Defense & Passive Buffs (17)
+## Health, Defense & Passive Buffs (19)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `burn_immunity` | Grants immunity to burn and fire damage (including own & enemy Molotov/Incendiary flames, `burn_dot`, and burn auras) for the round | `message` |
 | `freeze_immunity` | Grants immunity to freeze effects (`freeze`, `aoe_freeze`, and freeze auras) for the round | `message` |
 | `silent_footsteps` | Mutes player footsteps and movement sounds until death/round end | `message` |
+| `fall_dmg_immunity` | Grants full immunity to fall damage until death/round end | `message` |
+| `archon` | Timed Archon transformation (dark model tint + glowing outline + damage, speed, absorb, fire-rate, infinite ammo, bonus HP, scale & AoE activation blast) | `duration` (`6.0`), `damage_multiplier` (`1.35`), `speed_multiplier` (`1.25`), `damage_absorb` (`0.30`), `attack_speed` (`1.20`), `infinite_ammo_chance` (`100`), `bonus_hp` (`40`), `scale` (`1.12`), `blast_damage` (`25`), `blast_radius` (`220`), `respect_immunity` (`true`), `model_color` (`[15,10,25,255]`), `glow_color` (`[170,0,255]`), `fade_color`, `sound`, `message`, `ended_message` |
 | `invisibility` | Sets render alpha (`0–255`) on player pawn, weapons & wearables | `alpha`, `r`, `g`, `b`, `duration` (`0` = full round), `message` |
 | `speed` | Sets, adds, or multiplies movement speed modifier (permanent or timed slow/sprint; `"multiply"` restores exact personal speed on expiry) | `value`, `mode` (`"set"` \| `"add"` \| `"multiply"`), `duration` (`0` = full round), `source`, `prevent_stack_key` (e.g. `"is_slowed"`), `message`, `victim_message` |
 | `gravity` | Sets, reduces, or multiplies gravity scale (`0.1–2.0`, re-applied after ladders) | `value`, `mode` (`"set"` \| `"subtract"` \| `"multiply"`), `duration`, `source`, `message` |
@@ -48,7 +50,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 
 ---
 
-## Control, Teleport & Respawn (10)
+## Control, Teleport & Respawn (13)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -62,6 +64,9 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `air_dash` | Passive midair double-jump directional dash (WASD + Jump in air after jumping off ground) | `force` (`200–2500`, default `800`), `cooldown` (`4.0`), `min_z` (`0.275`), `air_delay` (`0.12`), `duration` (`0` = full round), `sound` (`"Default.WalkJump"`), `sound_volume` (`0.5`), `message` |
 | `respawn` | Delayed self-respawn on `PlayerDeath` with countdown (guarded against round end) | `delay` (`3.0`), `at_death_origin` (`true`), `restore_weapons` (`false`), `countdown` (`true`), `ring_color` |
 | `revive_teammate` | Revives 1+ random dead teammates at team spawn or caster (refunds cooldown if none dead) | `count` (`1`), `at_caster` (`false`), `health` (`0` = default 100 HP) |
+| `rewind` | Rewinds player back in time (`0.5–12s` history) via safe teleport + optional HP restore (refunds cooldown if blocked/no history) | `seconds` (`3.0`), `restore_health` (`true`), `only_higher_health` (`true`), `max_health_restore` (`0`), `beam_color`, `fade_color`, `sound`, `message` |
+| `vortex` | Gravity pull / black hole pulling nearby non-immune enemies toward crosshair or self (instant or multi-pulse) | `mode` (`"crosshair"` \| `"self"`), `radius` (`300`), `force` (`550`), `z_lift` (`180`), `duration` (`0` = instant, `>0` = pulsing), `interval` (`0.25`), `damage` (`0`), `max_distance` (`1400`), `respect_immunity` (`true`), `ring_color`, `particle`, `sound`, `message` |
+| `shadow_step` | Safely teleports behind the aimed enemy in crosshair cone & faces their back (with wall flank fallbacks) | `max_distance` (`1500`), `aim_cone_degrees` (`12.0`), `back_distance` (`64`), `require_los` (`true`), `respect_immunity` (`true`), `beam_color`, `sound`, `message`, `victim_message` |
 
 ---
 
