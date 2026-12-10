@@ -2,7 +2,7 @@
 
 All `WCS2` configuration files live under `game/csgo/addons/counterstrikesharp/plugins/WCS2/configs/` and support **JSONC** (`//` line comments, `/* ... */` block comments, and trailing commas).
 
-- **Safe Updates:** Release archives only ship templates under `defaults/configs/` and never overwrite existing `.json` files in `configs/`.
+- **Safe Updates:** Release archives only ship templates under `defaults/configs/` and never overwrite existing `.json` files in `configs/`. Root Admins and server console / RCON can install or update shipped default races and `items.json` on demand via `!wcsadmin` -> **`[ROOT] Sync Default Configs`** or **`wcs_sync_defaults [list|all|<file>]`**.
 - **Live Reload:** Apply changes to `wcs.json`, `gamedata.json`, `items.json`, `races/*.json`, and `shared/CS2MenuManager/config.toml` without restarting via **`wcs_reload`** in the server console / RCON (or as a WCS Admin). If a file contains a JSON syntax error during `wcs_reload`, `WCS2` logs the error and keeps the previous valid config active.
 
 ---
@@ -16,7 +16,7 @@ All `WCS2` configuration files live under `game/csgo/addons/counterstrikesharp/p
 | `default_race` | `string` | `"undead_scourge"` | Race key assigned to brand-new players (and fallback if a player's saved race was removed). |
 | `database_file` | `string` | `"wcs2.sqlite"` | SQLite database filename created inside `plugins/WCS2/data/`. Uses WAL mode (`synchronous=NORMAL`, `busy_timeout=5000`). |
 | `chat_prefix` | `string` | `"[WCS]"` | Prefix printed before chat notifications. |
-| `server_tag` | `string` | `"wcs2"` | Tag automatically appended to the server's `sv_tags` ConVar on load, map start, and `wcs_reload` so external CS2 server indexers can discover WCS2 servers. Set to `""` to disable. |
+| `server_tag` | `string` | `"wcs2"` | Enables automatic server discovery tagging in `sv_tags` on load, map start, and `wcs_reload`. When non-empty, `WCS2` ensures both `wcs` and `wcs2` (plus any additional comma-separated tag(s) configured here) are present in `sv_tags` while preserving existing tags. Set to `""` to disable. |
 
 ### XP & Leveling
 
@@ -156,4 +156,15 @@ CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/adm
 | Tier | How to Grant | Permissions |
 | --- | --- | --- |
 | **WCS Admin** | `@wcs/admin` flag in `admins.json` | Player management in `!wcsadmin` (XP, levels, bank levels, force race change, skill reset), `wcs_reload`, `wcs_tracetest` |
-| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, download & install) |
+| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install) and **`[ROOT] Sync Default Configs`** (`wcs_sync_defaults [list|all|<file>]` — install/update default races & `items.json` from `defaults/configs/`) |
+
+### Admin & Maintenance Console Commands (Server Console / RCON / Admin)
+
+| Command | Permission | Description |
+| --- | --- | --- |
+| `wcs_reload` | WCS Admin / Console / RCON | Live-reloads `wcs.json`, `gamedata.json`, `items.json`, `races/*.json`, `CS2MenuManager/config.toml`, `sv_tags`, and timers. |
+| `wcs_update_check` | Root Admin / Console / RCON | Triggers an immediate async GitHub release check. |
+| `wcs_update` / `wcs_update_install` | Root Admin / Console / RCON | Checks GitHub (if no fresh update check is cached), downloads, SHA256-verifies, atomically installs the latest `WCS2` release (preserving `configs/` and `data/`), and triggers hot-reload. |
+| `wcs_sync_defaults [list\|all\|<file>]` | Root Admin / Console / RCON | Lists pending `[NEW]`/`[UPDATED]` default configs (`list` / no args), installs all pending defaults (`all`), or installs a specific default race / `items.json` (e.g. `barbarian`, `barbarian.json`, `races/barbarian.json`, `items.json`) from `defaults/configs/` and live-reloads `WCS2`. |
+| `wcs_tracetest` | WCS Admin / Console / RCON | Runs a live Source 2 Line + Player-BBox Hull trace diagnostic self-test. |
+| `wcs2_version` | Any / Console / RCON | Prints the currently running `WCS2` version. |
