@@ -1,12 +1,12 @@
-# Skill Primitives Reference (52 Built-In)
+# Skill Primitives Reference (58 Built-In)
 
-Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **52 built-in primitives** via `"type": "<primitive>"`.
+Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **58 built-in primitives** via `"type": "<primitive>"`.
 
 See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `params`, `trigger`, `target`, and message placeholders work.
 
 ---
 
-## Health, Defense & Passive Buffs (19)
+## Health, Defense & Passive Buffs (23)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -21,18 +21,22 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `silent_footsteps` | Mutes player footsteps and movement sounds until death/round end | `message` |
 | `fall_dmg_immunity` | Grants full immunity to fall damage until death/round end | `message` |
 | `archon` | Timed Archon transformation (dark model tint + glowing outline + damage, speed, absorb, fire-rate, infinite ammo, temporary bonus HP, scale & AoE activation blast) | `duration` (`6.0`), `damage_multiplier` (`1.35`), `speed_multiplier` (`1.25`), `damage_absorb` (`0.30`), `attack_speed` (`1.20`), `infinite_ammo_chance` (`100`), `bonus_hp` (`40`), `temporary_bonus_hp` (`true`), `scale` (`1.12`), `blast_damage` (`25`), `blast_radius` (`220`), `respect_immunity` (`true`), `model_color` (`[15,10,25,255]`), `glow_color` (`[170,0,255]`), `fade_color`, `sound`, `message`, `ended_message` |
-| `invisibility` | Sets render alpha (`0–255`) on player pawn, weapons & wearables | `alpha`, `r`, `g`, `b`, `duration` (`0` = full round), `message` |
+| `invisibility` | Sets render opacity (`alpha` `0–255` or `percent` `0–100%`) on player pawn, weapons & wearables (preserves stronger existing invisibility) | `alpha` or `percent`, `r`, `g`, `b`, `duration` (`0` = full round), `message` |
 | `speed` | Sets, adds, or multiplies movement speed modifier (permanent or timed slow/sprint; `"multiply"` restores exact personal speed on expiry) | `value`, `mode` (`"set"` \| `"add"` \| `"multiply"`), `duration` (`0` = full round), `source`, `prevent_stack_key` (e.g. `"is_slowed"`), `message`, `victim_message` |
 | `gravity` | Sets, reduces, or multiplies gravity scale (`0.1–2.0`, re-applied after ladders) | `value`, `mode` (`"set"` \| `"subtract"` \| `"multiply"`), `duration`, `source`, `message` |
 | `longjump` | Boosts horizontal jump velocity (`0.1–2.5` clamped for CS2 physics) | `multiplier`, `mode` (`"add"` \| `"set"`), `message` |
 | `set_ultimate_cooldown` | Sets an initial cooldown on the race's ultimate (typically in `spawn_actions`) | `seconds` |
 | `give_levels` | Grants instant race levels (fixed or weighted bonus roll) | `levels`, `bonus_chance` (`0–100`), `bonus_levels`, `message` |
+| `give_xp` | Awards instant race XP to a connected player (alive or dead) | `amount` (`50`), `reason`, `message` |
 | `player_scale` | Scales player model size (`0.4–2.0x`; resets to `1.0x` on death/round end) | `scale` (`0.8`), `duration` (`0` = full round), `message` |
 | `infinite_ammo` | Chance on each fired bullet to refund the round into `Clip1` (guns only) | `chance` (`0–100`, default `50`), `duration` (`0` = full round), `message` |
+| `attack_speed` | Boosts weapon fire rate (`1.0–2.5x`, permanent until death/reset or timed) | `multiplier` (`1.25`), `duration` (`0` = full round), `message` |
+| `no_recoil` | Suppresses weapon recoil/aim punch until death/reset or for a timed duration | `duration` (`0` = full round), `message` |
+| `headshot_block` | Grants consumable headshot-block charges that negate incoming headshots one by one | `charges` (`1`), `message` |
 
 ---
 
-## Combat, Damage & Economy (11)
+## Combat, Damage & Economy (12)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -47,10 +51,11 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `cheat_death` | Prevents a lethal hit on `PlayerVictim`, leaving owner at `survive_hp` + brief invuln | `survive_hp` (`1`), `chance`, `invuln_duration` (`0.35`), `max_per_round` (`1`, `0` = unlimited), `message` |
 | `splash_damage` | Deals `%` of hit damage to nearby enemies around `victim` (excludes primary victim) | `percent` (`35`), `radius` (`200`), `min_damage` (`1`), `max_damage` (`0` = uncapped), `falloff` (`false`), `weapon_hint`, `ring_color` |
 | `aim_explosion` | Detonates a fiery AoE blast beneath the enemy in your crosshair with linear falloff (refunds cooldown if none in crosshair/LOS) | `damage` (`60`), `min_damage` (`10`), `radius` (`220`), `max_distance` (`1500`), `aim_cone_degrees` (`8.0`), `require_los` (`true`), `impact_particle_1`, `impact_particle_2`, `sound`, `message` |
+| `chain_lightning` | Arcs lightning to an initial target (victim or crosshair/nearest enemy) and jumps hop-to-hop across unvisited nearby enemies with decaying damage & chest beams | `damage` (`25`), `max_jumps` (`1–8`, default `3`), `jump_radius` (`350`), `damage_decay` (`0.1–1.0`, default `0.80`), `range` (`1200`), `ignore_armor` (`false`), `respect_immunity` (`true`), `color` (`[80,180,255]`), `sound`, `message` |
 
 ---
 
-## Control, Teleport & Respawn (13)
+## Control, Teleport & Respawn (14)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -67,6 +72,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `rewind` | Rewinds player back in time (`0.5–12s` history) via safe teleport + optional HP restore (refunds cooldown if blocked/no history) | `seconds` (`3.0`), `restore_health` (`true`), `only_higher_health` (`true`), `max_health_restore` (`0`), `beam_color`, `fade_color`, `sound`, `message` |
 | `vortex` | Gravity pull / black hole pulling nearby non-immune enemies toward crosshair or self (instant or multi-pulse) | `mode` (`"crosshair"` \| `"self"`), `radius` (`300`), `force` (`550`), `z_lift` (`180`), `duration` (`0` = instant, `>0` = pulsing), `interval` (`0.25`), `damage` (`0`), `max_distance` (`1400`), `respect_immunity` (`true`), `ring_color`, `particle`, `sound`, `message` |
 | `shadow_step` | Safely teleports behind the aimed enemy in crosshair cone & faces their back (with wall flank fallbacks) | `max_distance` (`1500`), `aim_cone_degrees` (`12.0`), `back_distance` (`64`), `require_los` (`true`), `respect_immunity` (`true`), `beam_color`, `sound`, `message`, `victim_message` |
+| `swap_position` | Exchanges world positions (and optionally view angles) with the victim or crosshair-aimed enemy using safe teleportation & rollback if blocked | `range` (`1200`), `aim_cone_degrees` (`15.0`), `require_los` (`true`), `swap_angles` (`false`), `respect_immunity` (`true`), `color` (`[180,100,255]`), `sound`, `message`, `victim_message` |
 
 ---
 

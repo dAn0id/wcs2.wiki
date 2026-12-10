@@ -39,7 +39,7 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `bomb_defuse_xp` | `int` | `20` | XP awarded for defusing C4. |
 | `hostage_rescue_xp` | `int` | `10` | XP awarded for rescuing a hostage. |
 
-### Rested XP & Level Bank
+### Rested XP, Level Bank & Prestige
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -50,6 +50,8 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `rested_xp_offline_interval_seconds` | `int` | `120` | Seconds offline per `+1` Rested XP accrued between disconnects and reconnects. |
 | `rested_xp_offline_max_seconds` | `int` | `604800` | Cap on offline Rested XP accrual window (`604800` = 7 days). |
 | `new_player_bank_bonus` | `int` | `15` | Free levels placed into `!wcsbank` when a brand-new player connects for the first time. |
+| `prestige_bank_bonus` | `int` | `10` | Levels awarded into `!wcsbank` each time a player prestiges a maxed-out race via `!prestige` (or `!wcs -> Prestige Race`). `TotalLevel` is preserved across prestiges so unlocked races are never lost. |
+| `prestige_max` | `int` | `0` | Maximum Prestige tier (`★N`) allowed per race (`0` = unlimited). |
 
 ### Gameplay, Menus & UX
 
@@ -58,16 +60,17 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `ffa_enabled` | `bool` | `false` | Free-For-All mode: allows skills, combat triggers, AoE, and kill XP against same-team players. |
 | `changerace_next_round` | `bool` | `false` | `false` = race change applies immediately; `true` = queued until next spawn when alive. |
 | `resetskills_next_round` | `bool` | `false` | `false` = `!resetskills` applies immediately; `true` = queued until next spawn when alive. |
-| `race_clan_tag` | `bool` | `true` | Displays the player's active race name (truncated to 12 chars) as their scoreboard clan tag. |
+| `race_clan_tag` | `bool` | `true` | Displays the player's active race name (and `★N` Prestige badge if prestiged, truncated to 12 chars) as their scoreboard clan tag. |
 | `spawn_text` | `bool` | `true` | Prints a short chat hint on spawn with active race, level, and `!wcs`. |
 | `spawn_text_disable_level` | `int` | `20` | Stops printing `spawn_text` once a player's Total Level reaches this value. |
 | `level_up_effect` | `bool` | `true` | Plays a gold beam ring and `UI.XP.LevelUp` sound on level up. |
 | `top_announcement_enable` | `bool` | `true` | Broadcasts a chat banner when a top-ranked player connects. |
 | `top_announcement_limit` | `int` | `10` | Maximum rank that triggers the connect announcement (e.g. Top 10). |
 | `unlock_race_notification` | `bool` | `true` | Notifies players in chat when leveling up unlocks a higher-tier race. |
-| `default_menu_type` | `string` | `"wasd"` | Default menu style for new players: `"wasd"`, `"html"`, `"chat"`, or `"console"`. Players can change their own preference in `!wcs -> Settings`. |
-| `allow_inspect_ultimate_bind` | `bool` | `true` | Allows players to opt in to triggering their Ultimate with `F` (`+lookatweapon`) in `!wcs -> Settings`. Automatically suppressed while a WCS menu is open. |
-| `ultimate_notifications` | `string` | `"infobox"` | Controls Ultimate/Ability cooldown & ready notifications: `"infobox"` (center toast + sounds, no chat spam) or `"chat"`. Can also be toggled live in `!wcsadmin -> Admin Settings`. |
+| `default_menu_type` | `string` | `"wasd"` | Default menu style for new players: `"wasd"`, `"html"`, `"chat"`, or `"console"`. Players can change their own preference in `!settings` (or `!wcs -> Settings`). |
+| `allow_inspect_ultimate_bind` | `bool` | `true` | Allows players to opt in to triggering their Ultimate with `F` (`+lookatweapon`) in `!settings`. Automatically suppressed while a WCS menu is open. |
+| `ultimate_notifications` | `string` | `"infobox"` | Controls Ultimate/Ability cooldown & ready notifications: `"infobox"` (center toast + sounds, no chat spam) or `"chat"`. Can also be toggled live in `!wcsadmin -> Admin Settings` or overridden per player in `!settings`. |
+| `kill_recap_enabled` | `bool` | `true` | Enables the 5-second post-death HTML Kill Recap toast (`PrintToCenterHtml`) showing killer, weapon/headshot, race, level, prestige badge, remaining HP, and WCS bonus damage. Automatically yields to open WASD menus and respawns; players can toggle it individually via `!settings` -> **Kill Recap Toast**. |
 | `use_native_trace` | `bool` | `true` | Enables native Source 2 `TraceShape` collision tracing for teleport/prop placement. Set to `false` (+ `wcs_reload`) as an instant kill-switch to use the physics-based Dash-Teleport fallback. See [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing). |
 
 ### Bots
@@ -112,9 +115,16 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `buy_mode` | `int` | `0` = `DeadOnly`, `1` = `AliveOnly`, `2` = `Both` (alive or dead). |
 | `duration` | `int` | `0` = `Instant` (one-shot effect on purchase), `1` = `UntilDeath` (re-applied on spawn until the player dies), `2` = `Round` (cleared at round end). |
 | `max_count` | `int` | Maximum active copies a player can hold at once (`0` = unlimited). |
+| `max_per_round` | `int` | Optional per-round purchase limit per player (`0` = unlimited). Used e.g. on *Tome of Experience* and *Scroll of Respawn* (`1` per round). |
 | `trigger` | `string` | `"PlayerBuy"` (instant items), `"PlayerSpawn"` (applied if alive and re-applied on spawn while owned), or combat triggers like `"PlayerAttacker"`, `"PlayerVictim"`, `"PlayerKill"`, `"PlayerDeath"`. |
 | `chance` | `float` | Optional proc chance (`0–100`, default `100`) for event-driven shop items (e.g. `50` on Vampire Dagger). |
 | `actions` | `array` | List of primitive actions (`type`, `target`, optional `delay`, `params`). |
+
+### Player Convenience Commands & Personal Settings
+
+- **`!prestige`** (or `!wcs -> Prestige Race`): Resets a maxed-out current race back to Lv. 0 for a persistent `★N` Prestige badge and `+prestige_bank_bonus` Level Bank levels while keeping `TotalLevel` intact.
+- **`!spend all`** / **`!spendskills all`** (or `Spend All Evenly` in `!spendskills`): Evenly distributes all unused skill points across eligible skills (lowest-level first) in a single step.
+- **`!settings`** / **`!wcssettings`**: Persists per-player preferences in SQLite — Menu Style, Menu Confirm Key (`F`/`E`), Inspect Ultimate Bind, Ultimate Notifications, Ultimate Sounds, and **Kill Recap Toast** (`ON`/`OFF`).
 
 ---
 
