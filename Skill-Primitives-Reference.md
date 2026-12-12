@@ -1,6 +1,6 @@
-# Skill Primitives Reference (59 Built-In)
+# Skill Primitives Reference (63 Built-In)
 
-Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **59 built-in primitives** via `"type": "<primitive>"`.
+Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **63 built-in primitives** via `"type": "<primitive>"`.
 
 See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `params`, `trigger`, `target`, and message placeholders work.
 
@@ -36,7 +36,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 
 ---
 
-## Combat, Damage & Economy (12)
+## Combat, Damage & Economy (13)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -52,10 +52,11 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `splash_damage` | Deals `%` of hit damage to nearby enemies around `victim` (excludes primary victim) | `percent` (`35`), `radius` (`200`), `min_damage` (`1`), `max_damage` (`0` = uncapped), `falloff` (`false`), `weapon_hint`, `ring_color` |
 | `aim_explosion` | Detonates a fiery AoE blast beneath the enemy in your crosshair with linear falloff (refunds cooldown if none in crosshair/LOS) | `damage` (`60`), `min_damage` (`10`), `radius` (`220`), `max_distance` (`1500`), `aim_cone_degrees` (`8.0`), `require_los` (`true`), `impact_particle_1`, `impact_particle_2`, `sound`, `message` |
 | `chain_lightning` | Arcs lightning to an initial target (victim or crosshair/nearest enemy) and jumps hop-to-hop across unvisited nearby enemies with decaying damage & chest beams | `damage` (`25`), `max_jumps` (`1–8`, default `3`), `jump_radius` (`350`), `damage_decay` (`0.1–1.0`, default `0.80`), `range` (`1200`), `ignore_armor` (`false`), `respect_immunity` (`true`), `color` (`[80,180,255]`), `sound`, `message` |
+| `soul_harvest` | Siphons up to `max_stacks` nearest valid non-immune enemies within `radius`, dealing optional damage per target and granting stack-scaled temporary HP (clamped `>= 1 HP` on rollback), bonus damage, and bonus speed (refunds cooldown if 0 enemies in range) | `radius` (`400`, `100–1200`), `max_stacks` (`5`, `1–10`), `damage` (`15`, `0–150`), `duration` (`6.0`, `1.0–20.0`), `hp_per_stack` (`15`, `0–50`), `damage_bonus_per_stack` (`0.06`, `0–0.5`), `speed_bonus_per_stack` (`0.05`, `0–0.3`), `ignore_armor` (`false`), `respect_immunity` (`true`), `color` (`"140,255,100"` RGB), `sound`, `message` |
 
 ---
 
-## Control, Teleport & Respawn (14)
+## Control, Teleport & Respawn (16)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -73,10 +74,12 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `vortex` | Gravity pull / black hole pulling nearby non-immune enemies toward crosshair or self (instant or multi-pulse) | `mode` (`"crosshair"` \| `"self"`), `radius` (`300`), `force` (`550`), `z_lift` (`180`), `duration` (`0` = instant, `>0` = pulsing), `interval` (`0.25`), `damage` (`0`), `max_distance` (`1400`), `respect_immunity` (`true`), `ring_color`, `particle`, `sound`, `message` |
 | `shadow_step` | Safely teleports behind the aimed enemy in crosshair cone & faces their back (with wall flank fallbacks) | `max_distance` (`1500`), `aim_cone_degrees` (`12.0`), `back_distance` (`64`), `require_los` (`true`), `respect_immunity` (`true`), `beam_color`, `sound`, `message`, `victim_message` |
 | `swap_position` | Exchanges world positions (and optionally view angles) with the victim or crosshair-aimed enemy using safe teleportation & rollback if blocked | `range` (`1200`), `aim_cone_degrees` (`15.0`), `require_los` (`true`), `swap_angles` (`false`), `respect_immunity` (`true`), `color` (`[180,100,255]`), `sound`, `message`, `victim_message` |
+| `hex_chicken` | Polymorphs a victim or crosshair-aimed enemy into a chicken for `duration` with optional knife-only lock and incoming damage amplification (skips already-hexed targets; restores real agent model on expiry/death/disconnect) | `duration` (`2.5`, `0.5–8.0`), `range` (`1000`, `100–5000`), `damage_amp` (`1.2`, `1.0–3.0`), `aim_cone_degrees` (`15.0`, `2.0–45.0`), `knife_only` (`true`), `require_los` (`true`), `respect_immunity` (`true`), `model` (`"models/chicken/chicken.vmdl"`), `color` (`"180,90,255"` RGB), `sound`, `message`, `victim_message` |
+| `spirit_walk` | Phases the caster into a spectral state with boosted speed, low render alpha, tint fade, GodMode invulnerability, and NoBlock collision, with optional early cancellation on attack | `duration` (`2.5`, `0.5–8.0`), `speed_multiplier` (`1.45`, `1.0–2.5`), `alpha` (`25`, `0–255`), `break_on_attack` (`true`), `color` (`"80,220,255"` RGB), `sound`, `message` |
 
 ---
 
-## Weapons & Visual/Audio Effects (10)
+## Weapons & Visual/Audio Effects (11)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -86,6 +89,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `instant_restock` | Grants/restocks a weapon on a repeating interval (or one-shot if `interval <= 0`) for self or teammates | `weapon` (`"weapon_hegrenade"`), `interval` (`10`, `<=0` = one-shot), `duration` (`0` = full round), `only_if_missing` (`true`), `immediate` (`true`), `max_grants` (`0` = unlimited), `radius` (`300`, for `nearby_teammates`), `message` |
 | `explosive_molotov` | Turns thrown Molotov/Incendiary grenades into high-speed exploding Fireballs with linear AoE falloff & fire trail/impact particles | `damage` (`80`), `radius` (`250`), `speed` (`1800`, `0` = normal grenade arc), `duration` (`0` = full round), `min_damage` (`5`), `include_incendiary` (`true`), `fireball_visuals` (`true`), `message` |
 | `poison_smoke` | Turns thrown Smoke Grenades into tinted volumetric toxic clouds dealing periodic AoE poison damage with optional screen fade & slow | `damage` / `damage_per_tick` (`5.0`), `interval` (`0.5`), `radius` (`150`), `color` (`"40,220,60"` RGB), `ignore_armor` (`false`), `can_kill` (`true`), `fade` (`true`), `slow_amount` (`0.0`, `0–0.75`), `affect_self` (`false`), `hit_allies` (`false`), `duration` (`0` = until death/reset), `max_cloud_duration` (`22`, `3–30s`), `message` |
+| `decoy_teleport` | Turns thrown Decoy Grenades (passive on `PlayerSpawn` or timed via `duration`) into safe hull-traced teleports on landing (`EventDecoyStarted`) or detonation (`EventDecoyDetonate`) with beam VFX and optional decoy removal | `trigger_on` (`"land"` \| `"detonate"`), `remove_decoy` (`true`), `max_distance` (`2500`, `0` = unlimited, up to `10000`), `color` (`"160,100,255"` RGB), `sound`, `duration` (`0` = until death/reset), `message` |
 | `beam` | Draws a colored `CBeam` line between two players | `from` (`"attacker"`), `to` (`"victim"`), `r`, `g`, `b` (or `color`), `width`, `duration`, `z_offset` |
 | `beam_ring` | Draws one or more stacked `CBeam` rings around a player | `radius`, `r`, `g`, `b` (or `color`), `width`, `duration`, `z_offset`, `count` (`1–6`), `z_step` |
 | `sound` | Plays a CS2 sound event for a player or all players (`target: "all"`) | `sound_event` |
