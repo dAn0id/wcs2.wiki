@@ -1,6 +1,6 @@
-# Skill Primitives Reference (58 Built-In)
+# Skill Primitives Reference (59 Built-In)
 
-Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **58 built-in primitives** via `"type": "<primitive>"`.
+Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **59 built-in primitives** via `"type": "<primitive>"`.
 
 See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `params`, `trigger`, `target`, and message placeholders work.
 
@@ -76,7 +76,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 
 ---
 
-## Weapons & Visual/Audio Effects (9)
+## Weapons & Visual/Audio Effects (10)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -85,6 +85,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `set_clip_ammo` | Overrides active/matching weapon magazine clip and/or reserve ammo | `weapon` (e.g. `"weapon_p250"` or `"secondary"`), `clip`, `reserve` |
 | `instant_restock` | Grants/restocks a weapon on a repeating interval (or one-shot if `interval <= 0`) for self or teammates | `weapon` (`"weapon_hegrenade"`), `interval` (`10`, `<=0` = one-shot), `duration` (`0` = full round), `only_if_missing` (`true`), `immediate` (`true`), `max_grants` (`0` = unlimited), `radius` (`300`, for `nearby_teammates`), `message` |
 | `explosive_molotov` | Turns thrown Molotov/Incendiary grenades into high-speed exploding Fireballs with linear AoE falloff & fire trail/impact particles | `damage` (`80`), `radius` (`250`), `speed` (`1800`, `0` = normal grenade arc), `duration` (`0` = full round), `min_damage` (`5`), `include_incendiary` (`true`), `fireball_visuals` (`true`), `message` |
+| `poison_smoke` | Turns thrown Smoke Grenades into tinted volumetric toxic clouds dealing periodic AoE poison damage with optional screen fade & slow | `damage` / `damage_per_tick` (`5.0`), `interval` (`0.5`), `radius` (`150`), `color` (`"40,220,60"` RGB), `ignore_armor` (`false`), `can_kill` (`true`), `fade` (`true`), `slow_amount` (`0.0`, `0–0.75`), `affect_self` (`false`), `hit_allies` (`false`), `duration` (`0` = until death/reset), `max_cloud_duration` (`22`, `3–30s`), `message` |
 | `beam` | Draws a colored `CBeam` line between two players | `from` (`"attacker"`), `to` (`"victim"`), `r`, `g`, `b` (or `color`), `width`, `duration`, `z_offset` |
 | `beam_ring` | Draws one or more stacked `CBeam` rings around a player | `radius`, `r`, `g`, `b` (or `color`), `width`, `duration`, `z_offset`, `count` (`1–6`), `z_step` |
 | `sound` | Plays a CS2 sound event for a player or all players (`target: "all"`) | `sound_event` |
