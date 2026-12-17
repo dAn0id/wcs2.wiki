@@ -63,15 +63,15 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `race_clan_tag` | `bool` | `true` | Displays the player's active race name (and `★N` Prestige badge if prestiged, truncated to 12 chars) as their scoreboard clan tag. |
 | `spawn_text` | `bool` | `true` | Prints a short chat hint on spawn with active race, level, and `!wcs`. |
 | `spawn_text_disable_level` | `int` | `20` | Stops printing `spawn_text` once a player's Total Level reaches this value. |
-| `level_up_effect` | `bool` | `true` | Plays a gold beam ring and `UI.XP.LevelUp` sound on level up. |
+| `level_up_effect` | `bool` | `true` | Plays a 3D gold level-up visual effect and `UI.XP.LevelUp` sound on level up. |
 | `top_announcement_enable` | `bool` | `true` | Broadcasts a chat banner when a top-ranked player connects. |
 | `top_announcement_limit` | `int` | `10` | Maximum rank that triggers the connect announcement (e.g. Top 10). |
 | `unlock_race_notification` | `bool` | `true` | Notifies players in chat when leveling up unlocks a higher-tier race. |
 | `default_menu_type` | `string` | `"wasd"` | Default menu style for new players: `"wasd"`, `"html"`, `"chat"`, or `"console"`. Players can change their own preference in `!settings` (or `!wcs -> Settings`). |
 | `allow_inspect_ultimate_bind` | `bool` | `true` | Allows players to opt in to triggering their Ultimate with `F` (`+lookatweapon`) in `!settings`. Automatically suppressed while a WCS menu is open. |
 | `ultimate_notifications` | `string` | `"infobox"` | Controls Ultimate/Ability cooldown & ready notifications: `"infobox"` (center toast + sounds, no chat spam) or `"chat"`. Can also be toggled live in `!wcsadmin -> Admin Settings` or overridden per player in `!settings`. |
-| `kill_recap_enabled` | `bool` | `true` | Enables the 5-second post-death HTML Kill Recap toast (`PrintToCenterHtml`) showing killer, weapon/headshot, race, level, prestige badge, remaining HP, and WCS bonus damage. Automatically yields to open WASD menus and respawns; players can toggle it individually via `!settings` -> **Kill Recap Toast**. |
-| `use_native_trace` | `bool` | `true` | Enables native Source 2 `TraceShape` collision tracing for teleport/prop placement. Set to `false` (+ `wcs_reload`) as an instant kill-switch to use the physics-based Dash-Teleport fallback. See [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing). |
+| `kill_recap_enabled` | `bool` | `true` | Enables the 7-second post-death HTML Kill Recap toast (`PrintToCenterHtml`) showing killer, weapon/headshot, race, level, prestige badge, remaining HP, and WCS bonus damage. Automatically yields to open WASD menus and respawns; players can toggle it individually via `!settings` -> **Kill Recap Toast**. |
+| `use_native_trace` | `bool` | `true` | Enables native Source 2 `TraceShape` collision tracing for teleport/prop placement. Set to `false` (+ `wcs_reload`) as an instant kill-switch to use the physics-based Dash-Teleport fallback (`wcs_tracetest` also respects this kill-switch). See [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing). |
 
 ### Bots
 
@@ -85,10 +85,12 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `admin_steam_ids` | `ulong[]` | `[]` | List of 17-digit SteamID64 integers granted **Root Admin** access (all `!wcsadmin` actions + in-game updates). |
+| `admin_steam_ids` | `ulong[]` | `[]` | Ships empty (`[]`) by default so no SteamID is pre-authorized. Add 17-digit SteamID64 integers to grant **Root Admin** access (all `!wcsadmin` actions, `wcs_tracetest`, config sync, and in-game updates). |
 | `update_check_enabled` | `bool` | `true` | Enables automatic once-per-map GitHub release checks for Root Admins on team join. |
 | `github_repo` | `string` | `"dAn0id/wcs2"` | GitHub repository (`owner/repo`) queried for latest releases. |
 | `github_token` | `string` | `""` | Optional read-only GitHub token. Leave empty for public repos; only needed for private forks or higher API rate limits. |
+
+> **Updater Integrity & Security:** In-game updates (`!wcsadmin -> [ROOT] WCS2 Updates`, `wcs_update` / `wcs_update_install`) enforce mandatory `SHA256SUMS.txt` verification against the GitHub release (aborting if `SHA256SUMS.txt` is missing, has no matching entry, or fails checksum verification), restrict downloads to official GitHub hosts, and enforce archive extraction entry/size caps.
 
 ### Stock CS2 Model Paths
 
@@ -165,8 +167,8 @@ CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/adm
 
 | Tier | How to Grant | Permissions |
 | --- | --- | --- |
-| **WCS Admin** | `@wcs/admin` flag in `admins.json` | Player management in `!wcsadmin` (XP, levels, bank levels, force race change, skill reset), `wcs_reload`, `wcs_tracetest` |
-| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install) and **`[ROOT] Sync Default Configs`** (`wcs_sync_defaults [list|all|<file>]` — install/update default races & `items.json` from `defaults/configs/`) |
+| **WCS Admin** | `@wcs/admin` flag in `admins.json` | Player management in `!wcsadmin` (XP, levels, bank levels, force race change, skill reset), `wcs_reload` |
+| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install), **`[ROOT] Sync Default Configs`** (`wcs_sync_defaults [list|all|<file>]` — install/update default races & `items.json` from `defaults/configs/`), and `wcs_tracetest` |
 
 ### Admin & Maintenance Console Commands (Server Console / RCON / Admin)
 
@@ -174,7 +176,7 @@ CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/adm
 | --- | --- | --- |
 | `wcs_reload` | WCS Admin / Console / RCON | Live-reloads `wcs.json`, `gamedata.json`, `items.json`, `races/*.json`, `CS2MenuManager/config.toml`, `sv_tags`, and timers. |
 | `wcs_update_check` | Root Admin / Console / RCON | Triggers an immediate async GitHub release check. |
-| `wcs_update` / `wcs_update_install` | Root Admin / Console / RCON | Checks GitHub (if no fresh update check is cached), downloads, SHA256-verifies, atomically installs the latest `WCS2` release (preserving `configs/` and `data/`), and triggers hot-reload. |
+| `wcs_update` / `wcs_update_install` | Root Admin / Console / RCON | Checks GitHub (if no fresh update check is cached), downloads, enforces mandatory `SHA256SUMS.txt` verification, atomically installs the latest `WCS2` release (preserving `configs/` and `data/`), and triggers hot-reload. |
 | `wcs_sync_defaults [list\|all\|<file>]` | Root Admin / Console / RCON | Lists pending `[NEW]`/`[UPDATED]` default configs (`list` / no args), installs all pending defaults (`all`), or installs a specific default race / `items.json` (e.g. `barbarian`, `barbarian.json`, `races/barbarian.json`, `items.json`) from `defaults/configs/` and live-reloads `WCS2`. |
-| `wcs_tracetest` | WCS Admin / Console / RCON | Runs a live Source 2 Line + Player-BBox Hull trace diagnostic self-test. |
+| `wcs_tracetest` | Root Admin / Console / RCON | Runs a live Source 2 Line + Player-BBox Hull trace diagnostic self-test (respects the `use_native_trace` kill-switch). |
 | `wcs2_version` | Any / Console / RCON | Prints the currently running `WCS2` version. |

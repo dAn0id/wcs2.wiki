@@ -20,7 +20,7 @@ If any symbol cannot be resolved dynamically, `"auto"` falls back to `linux_sign
 
 ## 2. Verifying After a CS2 Dedicated Server Update
 
-After updating CS2, run **`wcs_tracetest`** in the server console / RCON (or as a WCS admin):
+After updating CS2, run **`wcs_tracetest`** in the server console / RCON (or as a Root Admin):
 
 ```text
 wcs_tracetest
