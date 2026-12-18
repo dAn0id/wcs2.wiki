@@ -20,7 +20,7 @@ Server administrators can create new races (or edit existing ones) purely in JSO
 1. Create a new JSON file under `game/csgo/addons/counterstrikesharp/plugins/WCS2/configs/races/<race_key>.json` (for example `frost_assassin.json`).
    - Your custom `.json` files in `configs/races/` are **never overwritten** when updating `WCS2` (releases ship templates under `defaults/configs/` and only seed missing `.json` files).
    - Standard JSON plus **`//` line comments**, `/* ... */` block comments, and **trailing commas** (JSONC) are supported.
-2. Run **`wcs_reload`** in the server console (or via RCON / admin console) to load your new race live without restarting the server.
+2. Run **`wcs_reload validate`** first to dry-run your edits in a disposable registry (reports skipped/malformed files, unknown primitives/handlers, and clamped values with exact file/field paths without touching live state), then run **`wcs_reload`** in the server console (or via RCON / admin console) to load your new race live without restarting the server.
    - Check the server log for `[WCS2] Loaded <N> races across <M> categories.` to confirm your file parsed cleanly.
 
 ---
