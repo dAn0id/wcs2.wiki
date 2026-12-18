@@ -18,9 +18,11 @@ If any symbol cannot be resolved dynamically, `"auto"` falls back to `linux_sign
 
 ---
 
-## 2. Verifying After a CS2 Dedicated Server Update
+## 2. Automatic Self-Test & Verifying After a CS2 Dedicated Server Update
 
-After updating CS2, run **`wcs_tracetest`** in the server console / RCON (or as a Root Admin):
+Starting with **v1.7.2**, whenever `"use_native_trace"` is enabled, `WCS2` runs a **silent, lightweight once-per-map self-test** (`LineDown` + `HullClear` plausibility check) automatically at the first round start (`EventRoundStart`). If the probe fails, `WCS2` logs a warning, disables native tracing, and **automatically falls back to managed Dash-Teleport until `wcs_reload`**.
+
+You can also manually verify after updating CS2 by running **`wcs_tracetest`** in the server console / RCON (or as a Root Admin):
 
 ```text
 wcs_tracetest
