@@ -1,16 +1,17 @@
-# Skill Primitives Reference (63 Built-In)
+# Skill Primitives Reference (64 Built-In)
 
-Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **63 built-in primitives** via `"type": "<primitive>"`.
+Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **64 built-in primitives** via `"type": "<primitive>"`.
 
 See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `params`, `trigger`, `target`, and message placeholders work.
 
 ---
 
-## Health, Defense & Passive Buffs (23)
+## Health, Defense & Passive Buffs (24)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
 | `health` | Add or set HP (supports penalties via negative `amount`) | `amount`, `mode` (`"add"` \| `"set"`), `max_cap` (`0` = none), `min_hp` (`1`), `update_max_health` (`true`), `message` |
+| `armor` | Add or set armor (keeps bonus pools above vanilla 100 up to engine clamp `250`; positive `"add"` preserves higher existing armor if already above `max_cap`) | `amount`, `mode` (`"add"` \| `"set"`, default `"add"`), `max_cap` (`0` = engine clamp `250`), `helmet` (`false`), `message` |
 | `regen` | Periodic self or team-aura health regeneration | `amount` or `min_heal` + `max_heal`, `interval` or `min_interval` + `max_interval`, `max_cap` (`0` = capture current HP on start), `radius` (`0` = self only, `>0` = self + allies), `tag` |
 | `aura` | Moving player-centered aura (`burn`, `poison`, `freeze`, `heal`, or `slow` with exact personal-speed restore) targeting `self`, `team`, or `enemy` with periodic ground ripple FX | `effect` (`"burn"` \| `"poison"` \| `"freeze"` \| `"heal"` \| `"slow"`), `radius` (`220`), `value` (or `damage`/`amount`/`freeze_duration`/`slow_factor`), `chance` (`100`), `interval` (`1.0`), `duration` (`0` = full round), `include_self` (`true`), `overheal` (`false`), `particle`, `particle_interval` (`3.0`), `particle_duration` (`2.5`), `message` |
 | `evasion` | Passive (round) or timed dodge chance (`0–100%`) | `chance`, `mode` (`"set"` \| `"add"` — `"add"` stacks onto base evasion up to 85%), `duration` (`0` = full round), `warn_before_end`, `message`, `center_message`, `fading_message`, `ended_message` |
