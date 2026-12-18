@@ -15,6 +15,7 @@ All `WCS2` configuration files live under `game/csgo/addons/counterstrikesharp/p
 | --- | --- | --- | --- |
 | `default_race` | `string` | `"undead_scourge"` | Race key assigned to brand-new players (and fallback if a player's saved race was removed). |
 | `database_file` | `string` | `"wcs2.sqlite"` | SQLite database filename created inside `plugins/WCS2/data/`. Uses WAL mode (`synchronous=NORMAL`, `busy_timeout=5000`). |
+| `database_backup_keep` | `int` | `5` | Number of `wcs_db_backup` snapshots retained next to the database (`>= 1`; oldest matching backups are pruned first). |
 | `chat_prefix` | `string` | `"[WCS]"` | Prefix printed before chat notifications. |
 | `server_tag` | `string` | `"wcs2"` | Enables automatic server discovery tagging in `sv_tags` on load, map start, and `wcs_reload`. When non-empty, `WCS2` ensures both `wcs` and `wcs2` (plus any additional comma-separated tag(s) configured here) are present in `sv_tags` while preserving existing tags. Set to `""` to disable. |
 
@@ -91,7 +92,7 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `github_repo` | `string` | `"dAn0id/wcs2"` | GitHub repository (`owner/repo`) queried for latest releases. |
 | `github_token` | `string` | `""` | Optional read-only GitHub token. Leave empty for public repos; only needed for private forks or higher API rate limits. |
 
-> **Updater Integrity & Security:** In-game updates (`!wcsadmin -> [ROOT] WCS2 Updates`, `wcs_update` / `wcs_update_install`) enforce mandatory `SHA256SUMS.txt` verification against the GitHub release (aborting if `SHA256SUMS.txt` is missing, has no matching entry, or fails checksum verification), restrict downloads to official GitHub hosts, and enforce archive extraction entry/size caps.
+> **Updater Integrity & Security:** In-game updates (`!wcsadmin -> [ROOT] WCS2 Updates`, `wcs_update` / `wcs_update_install`) enforce mandatory `SHA256SUMS.txt` verification against the GitHub release (aborting if `SHA256SUMS.txt` is missing, has no matching entry, or fails checksum verification), restrict downloads to official GitHub hosts, enforce archive extraction entry/size caps, and back up existing files to `.bak` with automatic rollback on mid-install failure (`configs/` and `data/` remain untouched).
 
 ### Stock CS2 Model Paths
 
@@ -170,13 +171,14 @@ CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/adm
 | Tier | How to Grant | Permissions |
 | --- | --- | --- |
 | **WCS Admin** | `@wcs/admin` flag in `admins.json` | Player management in `!wcsadmin` (XP, levels, bank levels, force race change, skill reset), `wcs_reload [validate]` |
-| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install), **`[ROOT] Sync Default Configs`** (`wcs_sync_defaults [list|all|<file>]` — install/update default races & `items.json` from `defaults/configs/`), `wcs_race_stats`, and `wcs_tracetest` |
+| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install), **`[ROOT] Sync Default Configs`** (`wcs_sync_defaults [list|all|<file>]` — install/update default races & `items.json` from `defaults/configs/`), `wcs_db_backup`, `wcs_race_stats`, and `wcs_tracetest` |
 
 ### Admin & Maintenance Console Commands (Server Console / RCON / Admin)
 
 | Command | Permission | Description |
 | --- | --- | --- |
 | `wcs_reload [validate]` | WCS Admin / Console / RCON | Live-reloads `wcs.json`, `gamedata.json`, `items.json`, `races/*.json`, `CS2MenuManager/config.toml`, `sv_tags`, and timers. Pass `validate` for a side-effect-free dry-run reporting skipped files, unknown primitives/handlers, and clamped values with file/field paths. |
+| `wcs_db_backup` | Root Admin / Console / RCON | Flushes pending writes and creates a consistent timestamped online SQLite backup (`wcs2.backup-<UTC>.sqlite` via `VACUUM INTO`) next to the database, pruning older snapshots beyond `database_backup_keep` (default `5`). |
 | `wcs_race_stats` | Root Admin / Console / RCON | Prints per-race balance statistics (picks = human spawns, human-vs-human kills/deaths/K-D; bots/suicides/world deaths excluded) from the local SQLite `race_stats` table. |
 | `wcs_update_check` | Root Admin / Console / RCON | Triggers an immediate async GitHub release check. |
 | `wcs_update` / `wcs_update_install` | Root Admin / Console / RCON | Checks GitHub (if no fresh update check is cached), downloads, enforces mandatory `SHA256SUMS.txt` verification, atomically installs the latest `WCS2` release (preserving `configs/` and `data/`), and triggers hot-reload. |
