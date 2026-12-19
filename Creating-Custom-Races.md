@@ -32,6 +32,7 @@ Save as `plugins/WCS2/configs/races/frost_assassin.json`:
 ```jsonc
 {
   "key": "frost_assassin",
+  "enabled": true,          // Optional (default true); set false to disable a race without deleting its file
   "name": "Frost Assassin",
   "author": "ServerAdmin",
   "description": "Fast, stealthy striker with frost slows and an electric dash.",
