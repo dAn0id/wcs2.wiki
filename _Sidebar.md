@@ -1,6 +1,27 @@
 ### WCS2 Wiki
 
 - **[Home](Home)**
+- **[Standard Races (20)](Races)**
+  - [Archmage Proudmoore](Archmage-Proudmoore)
+  - [Archon Sorcerer](Archon-Sorcerer)
+  - [Barbarian](Barbarian)
+  - [Blood Mage](Blood-Mage)
+  - [Chronomancer](Chronomancer)
+  - [Cryomancer](Cryomancer)
+  - [Crypt Lord](Crypt-Lord)
+  - [Cyclone Strike Monk](Cyclone-Strike-Monk)
+  - [Field Medic](Field-Medic)
+  - [Flame Predator](Flame-Predator)
+  - [Human Alliance](Human-Alliance)
+  - [Night Elf](Night-Elf)
+  - [Orcish Horde](Orcish-Horde)
+  - [Pyromancer](Pyromancer)
+  - [Shadow Hunter](Shadow-Hunter)
+  - [Succubus Hunter](Succubus-Hunter)
+  - [Trickster](Trickster)
+  - [Undead Scourge](Undead-Scourge)
+  - [Warden](Warden)
+  - [Witch Doctor](Witch-Doctor)
 - **Custom Races & Skills**
   - [Creating Custom Races](Creating-Custom-Races)
   - [Skill Primitives Reference](Skill-Primitives-Reference)
