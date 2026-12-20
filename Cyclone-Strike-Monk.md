@@ -1,62 +1,72 @@
+[← Back to All Races](Races)
+
 # Cyclone Strike Monk
 
-Agile martial artist (+20% speed, silent steps) — Exploding Palm, Dashing Strike, Blinding Flash & Cyclone Strike
+> Agile martial artist (+20% speed, silent steps) — Exploding Palm, Dashing Strike, Blinding Flash & Cyclone Strike
 
-Required total level: 70 · Max race level: 32 · Skills: 4 · Categories: Standard races, All races · Author: dAn!EL
+## Overview
+
+| Property | Value |
+| --- | --- |
+| **Unlock Requirement** | Total Level 70 |
+| **Max Level** | 32 (uncapped) |
+| **Skills** | 4 |
+| **Categories** | Standard races |
+| **Innate Passives** | **+20% Movement Speed**, **Silent Footsteps** |
+| **Config Key** | `cyclone_strike_monk` (`configs/races/cyclone_strike_monk.json`) |
 
 ## Skills
 
-### Exploding Palm
+### 1. Exploding Palm
 
 On kill: victim explodes for 25-65 AoE dmg (220u).
 
-- Trigger: On kill · Max level: 8
-- Effects:
-  - **aoe damage** (target: victim)
-    - damage per level: 25, 30, 36, 42, 48, 54, 60, 65
-    - radius: 220
-    - max targets: 10
+**Trigger:** On Kill · **Max Level:** 8
 
-### Dashing Strike
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **AoE Damage** | 25 | 30 | 36 | 42 | 48 | 54 | 60 | 65 |
+
+- Radius: **220u**
+
+### 2. Dashing Strike
 
 Double-jump air dash (650-950 force, 5-2s CD).
 
-- Trigger: On spawn · Max level: 8
-- Effects:
-  - **air dash** (target: self)
-    - force per level: 650, 700, 750, 800, 840, 880, 920, 950
-    - cooldown per level: 5, 4.6, 4.2, 3.8, 3.4, 2.9, 2.5, 2
-    - min z: 0.28
+**Trigger:** On Spawn (Passive) · **Max Level:** 8
 
-### Blinding Flash
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Force** | 650 | 700 | 750 | 800 | 840 | 880 | 920 | 950 |
+| **Cooldown** | 5 | 4.6 | 4.2 | 3.8 | 3.4 | 2.9 | 2.5 | 2 |
+
+### 3. Blinding Flash
 
 14-42% when hit: blind attacker 0.9-2.0s (6-2.5s CD).
 
-- Trigger: When hit (victim) · Max level: 8
-- Chance per level (%): 14, 18, 22, 26, 30, 34, 38, 42
-- Cooldown per level (s): 6, 5.5, 5, 4.5, 4, 3.5, 3, 2.5
-- Effects:
-  - **fade** (target: attacker)
-    - duration per level: 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 2
-    - hold ratio: 0.6
+**Trigger:** When Hit (Victim) · **Max Level:** 8
 
-### Cyclone Strike (Ultimate)
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 14% | 18% | 22% | 26% | 30% | 34% | 38% | 42% |
+| **Cooldown** | 6s | 5.5s | 5s | 4.5s | 4s | 3.5s | 3s | 2.5s |
+| **Duration** | 0.9 | 1.05 | 1.2 | 1.35 | 1.5 | 1.65 | 1.8 | 2 |
+
+### 4. Cyclone Strike (Ultimate)
 
 Pull enemies in 400u at crosshair (0.5-2s vortex).
 
-- Trigger: Ultimate (key bind) · Max level: 8 · Required race level: 8
-- Cooldown per level (s): 20, 18.5, 17, 15.5, 14, 12.5, 11, 10
-- Effects:
-  - **vortex** (target: self)
-    - force per level: 450, 495, 540, 585, 625, 665, 710, 750
-    - duration per level: 0.5, 0.75, 1, 1.25, 1.45, 1.65, 1.85, 2
-    - damage per level: 2, 2, 3, 3, 4, 4, 5, 5
-    - mode: crosshair
-    - radius: 400
-    - max distance: 1400
-    - z lift: 175
-    - interval: 0.25
+**Trigger:** Ultimate (`ultimate` bind) · **Max Level:** 8 · **Required Race Level:** 8
+
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 20s | 18.5s | 17s | 15.5s | 14s | 12.5s | 11s | 10s |
+| **Pull Damage** | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 5 |
+
+- Pull radius: **400u**
 
 ---
 
-Values generated from the bundled race config (`cyclone_strike_monk.json`), wcs2 v2.0.0. Server admins may override them in their own config.
+← [Chronomancer](Chronomancer) · [All Races](Races) · [Trickster](Trickster) →
+
+*Generated from `configs/races/cyclone_strike_monk.json` (WCS2 v2.0.0). Server admins may customize values.*

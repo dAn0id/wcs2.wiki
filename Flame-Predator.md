@@ -1,78 +1,91 @@
+[← Back to All Races](Races)
+
 # Flame Predator
 
-Hunting down his prey to kill it for the fun
+> Hunting down his prey to kill it for the fun
 
-Required total level: 300 · Max race level: 30 · Skills: 6 · Categories: Standard races, Knife races, All races · Author: Kryptonite, Fast.Food & Manifest
+## Overview
 
-**Allowed weapons:** weapon_knife, weapon_hegrenade, weapon_flashbang, weapon_smokegrenade, weapon_molotov, weapon_incgrenade, weapon_decoy, weapon_c4
+| Property | Value |
+| --- | --- |
+| **Unlock Requirement** | Total Level 300 |
+| **Max Level** | 30 (uncapped) |
+| **Skills** | 6 |
+| **Categories** | Standard races, Knife races |
+| **Innate Passives** | Spawns with **Knife** |
+| **Allowed Weapons** | Knife, HE Grenade, Flashbang, Smoke Grenade, Molotov, Incendiary, Decoy Grenade, C4 |
+| **Config Key** | `flame_predator` (`configs/races/flame_predator.json`) |
 
 ## Skills
 
-### Berserk (You will need it)
+### 1. Berserk (You will need it)
 
 Gain +20-60% movement speed and +10-50 HP.
 
-- Trigger: On spawn · Max level: 5
-- Effects:
-  - **speed** (target: self)
-    - value per level: 0.2, 0.3, 0.4, 0.5, 0.6
-    - mode: add
-  - **health** (target: self)
-    - amount per level: 10, 20, 30, 40, 50
-    - mode: add
-    - update max health: yes
+**Trigger:** On Spawn (Passive) · **Max Level:** 5
 
-### Cloak of Invisibility
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Move Speed** | +20% | +30% | +40% | +50% | +60% |
+| **Bonus HP** | +10 HP | +20 HP | +30 HP | +40 HP | +50 HP |
+
+### 2. Cloak of Invisibility
 
 Become 10-52% invisible on spawn.
 
-- Trigger: On spawn · Max level: 5
-- Effects:
-  - **invisibility** (target: self), delay 0.5s
-    - alpha per level: 230, 204, 171, 133, 122
+**Trigger:** On Spawn (Passive) · **Max Level:** 5
 
-### Levitation
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Invisibility** | 10% | 20% | 33% | 48% | 52% |
+
+### 3. Levitation
 
 Reduces your gravity by 30-70%.
 
-- Trigger: On spawn · Max level: 5
-- Effects:
-  - **gravity** (target: self), delay 0.2s
-    - value per level: 0.3, 0.4, 0.5, 0.6, 0.7
-    - mode: subtract
+**Trigger:** On Spawn (Passive) · **Max Level:** 5
 
-### Claw Attack
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Gravity Reduction** | -30% | -40% | -50% | -60% | -70% |
+
+### 4. Claw Attack
 
 5-15% chance on knife hit to drop enemy's primary.
 
-- Trigger: On hit (attacker) · Max level: 5 · Weapons: weapon_knife
-- Chance per level (%): 5, 8, 10, 13, 15
-- Effects:
-  - **drop weapon** (target: victim)
-    - primary only: yes
+**Trigger:** On Hit (Attacker) · **Max Level:** 5 · **Weapons:** Knife
 
-### Burning Blade
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 5% | 8% | 10% | 13% | 15% |
+
+- Forces enemy to drop their primary weapon
+
+### 5. Burning Blade
 
 Knife hits deal +8-35 bonus fire damage.
 
-- Trigger: On hit (attacker) · Max level: 5 · Weapons: weapon_knife
-- Effects:
-  - **bonus damage** (target: victim)
-    - damage per level: 8, 16, 21, 28, 35
+**Trigger:** On Hit (Attacker) · **Max Level:** 5 · **Weapons:** Knife
 
-### Burning Inferno
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Bonus Damage** | +8 | +16 | +21 | +28 | +35 |
+
+### 6. Burning Inferno
 
 50% chance on death to explode for 90-135 AoE dmg.
 
-- Trigger: On death · Max level: 5 · Required race level: 8
-- Chance per level (%): 50
-- Effects:
-  - **aoe damage** (target: nearby_enemies)
-    - damage per level: 90, 100, 110, 120, 135
-    - radius: 255
-    - max targets: 20
-    - refund if none: no
+**Trigger:** On Death · **Max Level:** 5 · **Required Race Level:** 8
+
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **AoE Damage** | 90 | 100 | 110 | 120 | 135 |
+
+- Proc chance: **50%** (all levels)
+- Radius: **255u**
 
 ---
 
-Values generated from the bundled race config (`flame_predator.json`), wcs2 v2.0.0. Server admins may override them in their own config.
+← [Archon Sorcerer](Archon-Sorcerer) · [All Races](Races)
+
+*Generated from `configs/races/flame_predator.json` (WCS2 v2.0.0). Server admins may customize values.*

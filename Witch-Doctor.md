@@ -1,82 +1,87 @@
+[← Back to All Races](Races)
+
 # Witch Doctor
 
-Diablo 3 inspired voodoo caster — toxic smoke clouds, chicken hex, spirit walk escape and a soul-harvesting ultimate
+> Diablo 3 inspired voodoo caster — toxic smoke clouds, chicken hex, spirit walk escape and a soul-harvesting ultimate
 
-Required total level: 50 · Max race level: 32 · Skills: 4 · Categories: Standard races, All races · Author: dAn!EL
+## Overview
+
+| Property | Value |
+| --- | --- |
+| **Unlock Requirement** | Total Level 50 |
+| **Max Level** | 32 (uncapped) |
+| **Skills** | 4 |
+| **Categories** | Standard races |
+| **Config Key** | `witch_doctor` (`configs/races/witch_doctor.json`) |
 
 ## Skills
 
-### Toxic Cloud
+### 1. Toxic Cloud
 
 Smokes bloom into toxic clouds: 2-6 poison dmg/0.5s, 5-20% slow (130-200u). Smoke restocks every 14-7s.
 
-- Trigger: On spawn · Max level: 8
-- Effects:
-  - **poison smoke** (target: self)
-    - damage per level: 2, 2.5, 3, 3.5, 4, 4.5, 5, 6
-    - radius per level: 130, 140, 150, 160, 170, 180, 190, 200
-    - slow amount per level: 0.05, 0.07, 0.09, 0.11, 0.13, 0.15, 0.17, 0.2
-    - affect self: no
-    - can kill: yes
-    - duration: 0
-    - fade: yes
-    - hit allies: no
-    - ignore armor: no
-    - interval: 0.5
-    - max cloud duration: 18
-  - **instant restock** (target: self)
-    - interval per level: 14, 13, 12, 11, 10, 9, 8, 7
-    - duration: 0
-    - immediate: yes
-    - max grants: 0
-    - only if missing: yes
-    - weapon: weapon_smokegrenade
+**Trigger:** On Spawn (Passive) · **Max Level:** 8
 
-### Hex
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Poison Dmg / Tick** | 2 | 2.5 | 3 | 3.5 | 4 | 4.5 | 5 | 6 |
+| **Cloud Radius** | 130u | 140u | 150u | 160u | 170u | 180u | 190u | 200u |
+| **Cloud Slow** | 5% | 7% | 9% | 11% | 13% | 15% | 17% | 20% |
+| **Smoke Grenade Restock** | Every 14s | Every 13s | Every 12s | Every 11s | Every 10s | Every 9s | Every 8s | Every 7s |
+
+- Ticks every **0.5s** (cloud lasts up to **18s**)
+
+### 2. Hex *(Ability)*
 
 Aim at an enemy ('ability' bind): turn them into a knife-only chicken taking +10-30% damage for 1.2-2.6s.
 
-- Trigger: Ability (key bind) · Max level: 8
-- Cooldown per level (s): 24, 22, 21, 19, 18, 16, 15, 14
-- Effects:
-  - **hex chicken** (target: victim)
-    - damage amp per level: 1.1, 1.13, 1.16, 1.19, 1.22, 1.25, 1.28, 1.3
-    - duration per level: 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6
-    - range per level: 800, 850, 900, 950, 1000, 1050, 1100, 1100
-    - knife only: yes
-    - require los: yes
+**Trigger:** Ability (`ability` bind) · **Max Level:** 8
 
-### Spirit Walk
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 24s | 22s | 21s | 19s | 18s | 16s | 15s | 14s |
+| **Hex Duration** | 1.2s | 1.4s | 1.6s | 1.8s | 2s | 2.2s | 2.4s | 2.6s |
+| **Extra Damage Taken** | +10% | +13% | +16% | +19% | +22% | +25% | +28% | +30% |
+| **Cast Range** | 800u | 850u | 900u | 950u | 1000u | 1050u | 1100u | 1100u |
+
+- Target is locked to knife only while hexed
+- Requires line of sight
+
+### 3. Spirit Walk
 
 12-26% when hit: phase into the spirit realm for 1.2-2.4s with +20-45% speed and near-invisibility.
 
-- Trigger: When hit (victim) · Max level: 8
-- Chance per level (%): 12, 14, 16, 18, 20, 22, 24, 26
-- Cooldown per level (s): 20, 19, 18, 17, 16, 15, 13, 12
-- Effects:
-  - **spirit walk** (target: self)
-    - duration per level: 1.2, 1.4, 1.6, 1.7, 1.9, 2, 2.2, 2.4
-    - speed multiplier per level: 1.2, 1.24, 1.27, 1.31, 1.34, 1.38, 1.41, 1.45
-    - alpha: 40
-    - break on attack: yes
+**Trigger:** When Hit (Victim) · **Max Level:** 8
 
-### Soul Harvest (Ultimate)
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 12% | 14% | 16% | 18% | 20% | 22% | 24% | 26% |
+| **Cooldown** | 20s | 19s | 18s | 17s | 16s | 15s | 13s | 12s |
+| **Phase Duration** | 1.2s | 1.4s | 1.6s | 1.7s | 1.9s | 2s | 2.2s | 2.4s |
+| **Move Speed** | +20% | +24% | +27% | +31% | +34% | +38% | +41% | +45% |
+
+- Ends early if you attack
+
+### 4. Soul Harvest (Ultimate)
 
 Drain up to 3-5 nearby enemies (325-500u) for 8-20 dmg each; gain temp HP and +3-7% damage per soul for 5s.
 
-- Trigger: Ultimate (key bind) · Max level: 8 · Required race level: 8
-- Cooldown per level (s): 30, 29, 27, 26, 24, 23, 21, 20
-- Effects:
-  - **soul harvest** (target: self)
-    - damage per level: 8, 10, 11, 13, 15, 16, 18, 20
-    - damage bonus per stack per level: 0.03, 0.04, 0.04, 0.05, 0.05, 0.06, 0.06, 0.07
-    - hp per stack per level: 8, 9, 11, 12, 14, 15, 17, 18
-    - max stacks per level: 3, 3, 4, 4, 4, 5, 5, 5
-    - radius per level: 325, 350, 375, 400, 425, 450, 475, 500
-    - duration: 5
-    - ignore armor: no
-    - speed bonus per stack: 0.03
+**Trigger:** Ultimate (`ultimate` bind) · **Max Level:** 8 · **Required Race Level:** 8
+
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 30s | 29s | 27s | 26s | 24s | 23s | 21s | 20s |
+| **Drain Damage** | 8 | 10 | 11 | 13 | 15 | 16 | 18 | 20 |
+| **Max Souls** | 3 | 3 | 4 | 4 | 4 | 5 | 5 | 5 |
+| **Temp HP / Soul** | +8 HP | +9 HP | +11 HP | +12 HP | +14 HP | +15 HP | +17 HP | +18 HP |
+| **Damage / Soul** | +3% | +4% | +4% | +5% | +5% | +6% | +6% | +7% |
+| **Harvest Radius** | 325u | 350u | 375u | 400u | 425u | 450u | 475u | 500u |
+
+- Buff duration: **5s**
+- Bonus speed per soul: **+3%**
 
 ---
 
-Values generated from the bundled race config (`witch_doctor.json`), wcs2 v2.0.0. Server admins may override them in their own config.
+← [Succubus Hunter](Succubus-Hunter) · [All Races](Races) · [Cryomancer](Cryomancer) →
+
+*Generated from `configs/races/witch_doctor.json` (WCS2 v2.0.0). Server admins may customize values.*

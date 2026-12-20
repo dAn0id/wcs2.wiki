@@ -1,55 +1,67 @@
+[← Back to All Races](Races)
+
 # Warden
 
-The main Warden and prison keeper of The Vault of the Wardens
+> The main Warden and prison keeper of The Vault of the Wardens
 
-Required total level: 30 · Max race level: 32 · Skills: 4 · Categories: Standard races, All races · Author: Kryptonite & Manifest
+## Overview
+
+| Property | Value |
+| --- | --- |
+| **Unlock Requirement** | Total Level 30 |
+| **Max Level** | 32 (uncapped) |
+| **Skills** | 4 |
+| **Categories** | Standard races |
+| **Config Key** | `warden` (`configs/races/warden.json`) |
 
 ## Skills
 
-### Fan of knives
+### 1. Fan of knives
 
 1-8% on hit: 8-19 AoE damage to enemies within 225u.
 
-- Trigger: On hit (attacker) · Max level: 8
-- Chance per level (%): 1, 2, 3, 4, 5, 6, 7, 8
-- Effects:
-  - **aoe damage** (target: nearby_enemies)
-    - radius: 225
-    - min damage: 8
-    - max damage: 19
-    - max targets: 20
-    - refund if none: no
+**Trigger:** On Hit (Attacker) · **Max Level:** 8
 
-### Resistance
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 1% | 2% | 3% | 4% | 5% | 6% | 7% | 8% |
+
+- Radius: **225u**
+
+### 2. Resistance
 
 15-100% chance for enemy ultimate immunity.
 
-- Trigger: On spawn · Max level: 8
-- Chance per level (%): 15, 30, 45, 60, 70, 80, 90, 100
-- Effects:
-  - **ultimate immunity** (target: self)
+**Trigger:** On Spawn (Passive) · **Max Level:** 8
 
-### Shadow strike
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 15% | 30% | 45% | 60% | 70% | 80% | 90% | 100% |
+
+### 3. Shadow strike
 
 5-15% on hit: poison target for 4 dmg/s over 4s.
 
-- Trigger: On hit (attacker) · Max level: 8
-- Chance per level (%): 5, 7, 9, 11, 12, 13, 14, 15
-- Effects:
-  - **burn dot** (target: victim)
-    - duration: 4
-    - damage per tick: 4
-    - interval: 1
-    - ignore burn immunity: yes
+**Trigger:** On Hit (Attacker) · **Max Level:** 8
 
-### Restoration
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 5% | 7% | 9% | 11% | 12% | 13% | 14% | 15% |
+
+### 4. Restoration *(Ultimate)*
 
 Restore health below 175 HP (stronger at low HP).
 
-- Trigger: Ultimate (key bind) · Max level: 8 · Required race level: 8
-- Cooldown per level (s): 35, 32, 30, 28, 26, 24, 22, 20
-- Implemented by custom handler `warden_restoration`; exact values are defined in code, see the description above.
+**Trigger:** Ultimate (`ultimate` bind) · **Max Level:** 8 · **Required Race Level:** 8
+
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 35s | 32s | 30s | 28s | 26s | 24s | 22s | 20s |
+
+- Custom handler: grants a chance on death to respawn with your previous weapons intact.
 
 ---
 
-Values generated from the bundled race config (`warden.json`), wcs2 v2.0.0. Server admins may override them in their own config.
+← [Crypt Lord](Crypt-Lord) · [All Races](Races) · [Barbarian](Barbarian) →
+
+*Generated from `configs/races/warden.json` (WCS2 v2.0.0). Server admins may customize values.*

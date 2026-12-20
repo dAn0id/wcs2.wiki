@@ -1,60 +1,70 @@
+[← Back to All Races](Races)
+
 # Chronomancer
 
-Time-bending caster — accelerates movement and fire rate, slows enemies on hit, locks foes in a stasis field, and rewinds through time.
+> Time-bending caster — accelerates movement and fire rate, slows enemies on hit, locks foes in a stasis field, and rewinds through time.
 
-Required total level: 65 · Max race level: 32 · Skills: 4 · Categories: Standard races, All races · Author: dAn!EL
+## Overview
+
+| Property | Value |
+| --- | --- |
+| **Unlock Requirement** | Total Level 65 |
+| **Max Level** | 32 (uncapped) |
+| **Skills** | 4 |
+| **Categories** | Standard races |
+| **Config Key** | `chronomancer` (`configs/races/chronomancer.json`) |
 
 ## Skills
 
-### Temporal Haste
+### 1. Temporal Haste
 
 Accelerates your movement speed (+4-18%) and weapon fire rate (+4-18%) on spawn.
 
-- Trigger: On spawn · Max level: 8
-- Effects:
-  - **speed** (target: self)
-    - value per level: 1.04, 1.06, 1.08, 1.1, 1.12, 1.14, 1.16, 1.18
-    - mode: set
-  - **attack speed** (target: self)
-    - multiplier per level: 1.04, 1.06, 1.08, 1.1, 1.12, 1.14, 1.16, 1.18
-    - duration: 0
+**Trigger:** On Spawn (Passive) · **Max Level:** 8
 
-### Chrono Bullets
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Move Speed** | +104% | +106% | +108% | +110% | +112% | +114% | +116% | +118% |
+| **Fire Rate** | +4% | +6% | +8% | +10% | +12% | +14% | +16% | +18% |
+
+### 2. Chrono Bullets
 
 14-35% chance on hit to slow your target to 85-65% speed for 0.9-2.0s.
 
-- Trigger: On hit (attacker) · Max level: 8
-- Chance per level (%): 14, 17, 20, 23, 26, 29, 32, 35
-- Effects:
-  - **speed** (target: victim)
-    - value per level: 0.85, 0.82, 0.79, 0.76, 0.73, 0.7, 0.67, 0.65
-    - duration per level: 0.9, 1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 2
-    - mode: set
+**Trigger:** On Hit (Attacker) · **Max Level:** 8
 
-### Time Distortion (Ability)
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 14% | 17% | 20% | 23% | 26% | 29% | 32% | 35% |
+| **Move Speed** | +85% | +82% | +79% | +76% | +73% | +70% | +67% | +65% |
+| **Speed Duration** | 0.9s | 1.05s | 1.2s | 1.35s | 1.5s | 1.65s | 1.8s | 2s |
+
+### 3. Time Distortion (Ability)
 
 AoE stasis field (200-340u): 0.8-1.5s freeze + 10-25 dmg (22-12s CD).
 
-- Trigger: Ability (key bind) · Max level: 8 · Required race level: 4
-- Cooldown per level (s): 22, 20.6, 19.1, 17.7, 16.3, 14.9, 13.4, 12
-- Effects:
-  - **aoe freeze** (target: self)
-    - radius per level: 200, 220, 240, 260, 280, 300, 320, 340
-    - duration per level: 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5
-    - damage per level: 10, 12, 14, 16, 18, 20, 22, 25
+**Trigger:** Ability (`ability` bind) · **Max Level:** 8 · **Required Race Level:** 4
 
-### Temporal Rewind (Ultimate)
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 22s | 20.6s | 19.1s | 17.7s | 16.3s | 14.9s | 13.4s | 12s |
+| **Freeze Radius** | 200u | 220u | 240u | 260u | 280u | 300u | 320u | 340u |
+| **Freeze Duration** | 0.8s | 0.9s | 1s | 1.1s | 1.2s | 1.3s | 1.4s | 1.5s |
+| **Nova Damage** | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 25 |
+
+### 4. Temporal Rewind (Ultimate)
 
 Rewind position and higher HP back 2.0-5.5s in time (26-14s CD).
 
-- Trigger: Ultimate (key bind) · Max level: 8 · Required race level: 8
-- Cooldown per level (s): 26, 24.3, 22.6, 20.9, 19.1, 17.4, 15.7, 14
-- Effects:
-  - **rewind** (target: self)
-    - seconds per level: 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5
-    - restore health: yes
-    - only higher health: yes
+**Trigger:** Ultimate (`ultimate` bind) · **Max Level:** 8 · **Required Race Level:** 8
+
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 26s | 24.3s | 22.6s | 20.9s | 19.1s | 17.4s | 15.7s | 14s |
+| **Rewind Time** | 2s | 2.5s | 3s | 3.5s | 4s | 4.5s | 5s | 5.5s |
 
 ---
 
-Values generated from the bundled race config (`chronomancer.json`), wcs2 v2.0.0. Server admins may override them in their own config.
+← [Pyromancer](Pyromancer) · [All Races](Races) · [Cyclone Strike Monk](Cyclone-Strike-Monk) →
+
+*Generated from `configs/races/chronomancer.json` (WCS2 v2.0.0). Server admins may customize values.*

@@ -1,56 +1,69 @@
+[← Back to All Races](Races)
+
 # Shadow Hunter
 
-Will not rest until his prey has fallen
+> Will not rest until his prey has fallen
 
-Required total level: 0 · Max race level: 20 · Skills: 4 · Categories: Standard races, All races · Author: Kryptonite & Manifest
+## Overview
+
+| Property | Value |
+| --- | --- |
+| **Unlock Requirement** | Starter (Total Level 0) |
+| **Max Level** | 20 (uncapped) |
+| **Skills** | 4 |
+| **Categories** | Standard races |
+| **Config Key** | `shadow_hunter` (`configs/races/shadow_hunter.json`) |
 
 ## Skills
 
-### Healing Wave
+### 1. Healing Wave
 
 Heal yourself & allies within 250u (up to 175 HP).
 
-- Trigger: On spawn · Max level: 5
-- Effects:
-  - **regen** (target: self)
-    - min heal per level: 2, 3, 4, 5, 6
-    - max heal: 10
-    - min interval: 5
-    - max interval: 8
-    - max cap: 175
-    - radius: 250
+**Trigger:** On Spawn (Passive) · **Max Level:** 5
 
-### Hex
+- Team aura radius: **250u**
+
+### 2. Hex
 
 10% on hit: slow enemy to 85-65% for 1-3s.
 
-- Trigger: On hit (attacker) · Max level: 5
-- Chance per level (%): 10
-- Effects:
-  - **speed** (target: victim)
-    - value per level: 0.85, 0.8, 0.75, 0.7, 0.65
-    - duration per level: 1, 1.5, 2, 2.5, 3
-    - mode: set
+**Trigger:** On Hit (Attacker) · **Max Level:** 5
 
-### Serpent ward
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Move Speed** | +85% | +80% | +75% | +70% | +65% |
+| **Speed Duration** | 1s | 1.5s | 2s | 2.5s | 3s |
+
+- Proc chance: **10%** (all levels)
+
+### 3. Serpent ward *(Ability)*
 
 Place up to 3 wards: 10-20 DPS + slow ('ability' bind).
 
-- Trigger: Ability (key bind) · Max level: 5
-- Cooldown per level (s): 6, 5, 4, 3, 2
-- Implemented by custom handler `shadow_hunter_ward`; exact values are defined in code, see the description above.
+**Trigger:** Ability (`ability` bind) · **Max Level:** 5
 
-### Big bad voodoo
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 6s | 5s | 4s | 3s | 2s |
+| **Duration** | 10 | 12 | 13 | 14 | 15 |
+| **Damage** | 10 | 13 | 16 | 18 | 20 |
+| **Radius** | 150 | 155 | 160 | 165 | 175 |
+
+- Custom handler: places a stationary Serpent Ward beam trap that damages nearby enemies.
+
+### 4. Big bad voodoo *(Ultimate)*
 
 75% chance to dodge all attacks for 1-3s.
 
-- Trigger: Ultimate (key bind) · Max level: 5 · Required race level: 8
-- Cooldown per level (s): 30, 28, 27, 26, 25
-- Effects:
-  - **evasion** (target: self)
-    - duration per level: 1, 1.5, 2, 2.5, 3
-    - chance: 75
+**Trigger:** Ultimate (`ultimate` bind) · **Max Level:** 5 · **Required Race Level:** 8
+
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 30s | 28s | 27s | 26s | 25s |
 
 ---
 
-Values generated from the bundled race config (`shadow_hunter.json`), wcs2 v2.0.0. Server admins may override them in their own config.
+← [Orcish Horde](Orcish-Horde) · [All Races](Races) · [Undead Scourge](Undead-Scourge) →
+
+*Generated from `configs/races/shadow_hunter.json` (WCS2 v2.0.0). Server admins may customize values.*

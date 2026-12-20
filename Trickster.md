@@ -1,61 +1,73 @@
+[← Back to All Races](Races)
+
 # Trickster
 
-Elusive illusionist — blinks to thrown decoys, steps behind targets on hit, fades into mirage stealth, and swaps places while locking onto the victim.
+> Elusive illusionist — blinks to thrown decoys, steps behind targets on hit, fades into mirage stealth, and swaps places while locking onto the victim.
 
-Required total level: 75 · Max race level: 32 · Skills: 4 · Categories: Standard races, All races · Author: dAn!EL
+## Overview
+
+| Property | Value |
+| --- | --- |
+| **Unlock Requirement** | Total Level 75 |
+| **Max Level** | 32 (uncapped) |
+| **Skills** | 4 |
+| **Categories** | Standard races |
+| **Config Key** | `trickster` (`configs/races/trickster.json`) |
 
 ## Skills
 
-### Decoy Blink (Ability)
+### 1. Decoy Blink (Ability)
 
 Equips a Decoy Grenade and teleports you where it lands (900-2000u, 24-14s CD).
 
-- Trigger: Ability (key bind) · Max level: 8
-- Cooldown per level (s): 24, 22.6, 21.1, 19.7, 18.3, 16.9, 15.4, 14
-- Effects:
-  - **give weapon** (target: self)
-    - weapon: weapon_decoy
-  - **decoy teleport** (target: self)
-    - max distance per level: 900, 1050, 1200, 1350, 1500, 1650, 1825, 2000
-    - duration per level: 10, 10.5, 11, 11.5, 12, 12.5, 13, 14
-    - trigger on: land
+**Trigger:** Ability (`ability` bind) · **Max Level:** 8
 
-### Shadow Step
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 24s | 22.6s | 21.1s | 19.7s | 18.3s | 16.9s | 15.4s | 14s |
+| **Max Teleport Distance** | 900u | 1050u | 1200u | 1350u | 1500u | 1650u | 1825u | 2000u |
+
+- Grants **Decoy Grenade**
+- Triggers when decoy **lands**
+
+### 2. Shadow Step
 
 8-22% chance on hit to step behind your aimed target (500-1050u, LOS required).
 
-- Trigger: On hit (attacker) · Max level: 8
-- Chance per level (%): 8, 10, 12, 14, 16, 18, 20, 22
-- Effects:
-  - **shadow step** (target: self)
-    - max distance per level: 500, 575, 650, 725, 800, 875, 950, 1050
-    - back distance: 64
-    - aim cone degrees: 15
-    - require los: yes
+**Trigger:** On Hit (Attacker) · **Max Level:** 8
 
-### Mirage Veil
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 8% | 10% | 12% | 14% | 16% | 18% | 20% | 22% |
+| **Max Step Range** | 500u | 575u | 650u | 725u | 800u | 875u | 950u | 1050u |
+
+- Teleports behind the target enemy
+
+### 3. Mirage Veil
 
 Cloaks you in partial stealth on spawn (alpha 230-125).
 
-- Trigger: On spawn · Max level: 8
-- Effects:
-  - **invisibility** (target: self), delay 0.5s
-    - alpha per level: 230, 215, 200, 185, 170, 155, 140, 125
+**Trigger:** On Spawn (Passive) · **Max Level:** 8
 
-### Position Swap (Ultimate)
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Invisibility** | 10% | 16% | 22% | 27% | 33% | 39% | 45% | 51% |
+
+### 4. Position Swap (Ultimate)
 
 Swap places with the enemy in your crosshair (750-1450u, 26-12s CD) and face them immediately.
 
-- Trigger: Ultimate (key bind) · Max level: 8 · Required race level: 8
-- Cooldown per level (s): 26, 24, 22, 20, 18, 16, 14, 12
-- Effects:
-  - **swap position** (target: victim)
-    - range per level: 750, 850, 950, 1050, 1150, 1250, 1350, 1450
-    - aim cone degrees: 15
-    - require los: yes
-    - swap angles: no
-    - face target: yes
+**Trigger:** Ultimate (`ultimate` bind) · **Max Level:** 8 · **Required Race Level:** 8
+
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 26s | 24s | 22s | 20s | 18s | 16s | 14s | 12s |
+| **Swap Range** | 750u | 850u | 950u | 1050u | 1150u | 1250u | 1350u | 1450u |
+
+- Turns you to face the swapped enemy immediately
 
 ---
 
-Values generated from the bundled race config (`trickster.json`), wcs2 v2.0.0. Server admins may override them in their own config.
+← [Cyclone Strike Monk](Cyclone-Strike-Monk) · [All Races](Races) · [Archon Sorcerer](Archon-Sorcerer) →
+
+*Generated from `configs/races/trickster.json` (WCS2 v2.0.0). Server admins may customize values.*

@@ -1,45 +1,69 @@
+[← Back to All Races](Races)
+
 # Succubus Hunter
 
-A hunter striving to catch succubi demons
+> A hunter striving to catch succubi demons
 
-Required total level: 50 · Max race level: 32 · Skills: 4 · Categories: Standard races, All races · Author: Kryptonite & Manifest
+## Overview
+
+| Property | Value |
+| --- | --- |
+| **Unlock Requirement** | Total Level 50 |
+| **Max Level** | 32 (uncapped) |
+| **Skills** | 4 |
+| **Categories** | Standard races |
+| **Config Key** | `succubus_hunter` (`configs/races/succubus_hunter.json`) |
 
 ## Skills
 
-### Head hunter
+### 1. Head hunter
 
 2-10% on hit: +9-15 bonus dmg & collect skull (max 5).
 
-- Trigger: On hit (attacker) · Max level: 8
-- Chance per level (%): 2, 4, 5, 6, 7, 8, 9, 10
-- Implemented by custom handler `succubus_skulls`; exact values are defined in code, see the description above.
+**Trigger:** On Hit (Attacker) · **Max Level:** 8
 
-### Incantation
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 2% | 4% | 5% | 6% | 7% | 8% | 9% | 10% |
+
+- Custom handler: consumes collected enemy skulls for temporary health and damage bonuses.
+
+### 2. Incantation
 
 15-100% on spawn: +10-50 HP & $150-$750 per skull.
 
-- Trigger: On spawn · Max level: 8
-- Chance per level (%): 15, 30, 45, 60, 70, 80, 90, 100
-- Implemented by custom handler `succubus_skulls`; exact values are defined in code, see the description above.
+**Trigger:** On Spawn (Passive) · **Max Level:** 8
 
-### Tackle
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Proc Chance** | 15% | 30% | 45% | 60% | 70% | 80% | 90% | 100% |
+
+- Custom handler: consumes collected enemy skulls for temporary health and damage bonuses.
+
+### 3. Tackle
 
 Increases your jumping length.
 
-- Trigger: On spawn · Max level: 8
-- Effects:
-  - **longjump** (target: self)
-    - multiplier per level: 0.5, 0.9, 1.3, 1.7, 2.1, 2.4, 2.7, 3
-    - mode: add
+**Trigger:** On Spawn (Passive) · **Max Level:** 8
 
-### Transformation
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Multiplier** | 0.5 | 0.9 | 1.3 | 1.7 | 2.1 | 2.4 | 2.7 | 3 |
+
+### 4. Transformation *(Ultimate)*
 
 Spend 1 skull: +25% speed, +25 HP & 50% gravity.
 
-- Trigger: Ultimate (key bind) · Max level: 8 · Required race level: 8
-- Cooldown per level (s): 30, 28, 25, 22, 19, 16, 13, 10
-- Implemented by custom handler `succubus_skulls`; exact values are defined in code, see the description above.
+**Trigger:** Ultimate (`ultimate` bind) · **Max Level:** 8 · **Required Race Level:** 8
+
+| Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cooldown** | 30s | 28s | 25s | 22s | 19s | 16s | 13s | 10s |
+
+- Custom handler: consumes collected enemy skulls for temporary health and damage bonuses.
 
 ---
 
-Values generated from the bundled race config (`succubus_hunter.json`), wcs2 v2.0.0. Server admins may override them in their own config.
+← [Field Medic](Field-Medic) · [All Races](Races) · [Witch Doctor](Witch-Doctor) →
+
+*Generated from `configs/races/succubus_hunter.json` (WCS2 v2.0.0). Server admins may customize values.*
