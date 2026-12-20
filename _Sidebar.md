@@ -1,6 +1,7 @@
 ### WCS2 Wiki
 
 - **[Home](Home)**
+- **[Shop Items (18)](Shop-Items)**
 - **[Standard Races (20)](Races)**
   - [Archmage Proudmoore](Archmage-Proudmoore)
   - [Archon Sorcerer](Archon-Sorcerer)
