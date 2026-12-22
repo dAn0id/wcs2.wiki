@@ -1,6 +1,8 @@
 ### WCS2 Wiki
 
 - **[Home](Home)**
+- **[Upgrade to 3.0](Upgrading-to-3.0)**
+- **[Panorama HUD and Menus](Panorama-HUD-and-Menus)**
 - **[Shop Items (18)](Shop-Items)**
 - **[Standard Races (20)](Races)**
   - [Archmage Proudmoore](Archmage-Proudmoore)

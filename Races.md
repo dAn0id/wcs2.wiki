@@ -1,6 +1,6 @@
 # Standard Races
 
-**WCS2** ships with **20 standard races** and **83 skills** (`v2.0.0`).
+**WCS2** ships with **20 standard races** and **83 skills** (`v3.0.0`).
 Use `!changerace` (`!cr`) to pick a race, `!spendskills` (`!spend`) to allocate skill points, `!myinfo <race>` to inspect your progress on any race, and `!wcstop <race>` to view a race's Top 10 leaderboard.
 
 > **Unlock Requirement** is your **Total Level** across all races (preserved across `!prestige`).

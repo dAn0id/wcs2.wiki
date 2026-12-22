@@ -82,17 +82,17 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `ffa_enabled` | `bool` | `false` | Free-For-All mode: allows skills, combat triggers, AoE, and kill XP against same-team players. |
 | `changerace_next_round` | `bool` | `false` | `false` = race change applies immediately; `true` = queued until next spawn when alive. |
 | `resetskills_next_round` | `bool` | `false` | `false` = `!resetskills` applies immediately; `true` = queued until next spawn when alive. |
-| `race_clan_tag` | `bool` | `true` | Displays the player's active race name (and `★N` Prestige badge if prestiged, truncated to 12 chars) as their scoreboard clan tag. |
+| `race_clan_tag` | `bool` | `true` | Show the total prestige badge in the scoreboard clan field. The skill bar shows prestige for the active race. |
 | `spawn_text` | `bool` | `true` | Prints a short chat hint on spawn with active race, level, and `!wcs`. |
 | `spawn_text_disable_level` | `int` | `20` | Stops printing `spawn_text` once a player's Total Level reaches this value. |
 | `level_up_effect` | `bool` | `true` | Plays a 3D gold level-up visual effect and `UI.XP.LevelUp` sound on level up. |
 | `top_announcement_enable` | `bool` | `true` | Broadcasts a chat banner when a top-ranked player connects. |
 | `top_announcement_limit` | `int` | `10` | Maximum rank that triggers the connect announcement (e.g. Top 10). |
 | `unlock_race_notification` | `bool` | `true` | Notifies players in chat when leveling up unlocks a higher-tier race. |
-| `default_menu_type` | `string` | `"wasd"` | Default menu style for new players: `"wasd"`, `"html"`, `"chat"`, or `"console"`. Players can change their own preference in `!settings` (or `!wcs -> Settings`). |
-| `allow_inspect_ultimate_bind` | `bool` | `true` | Allows players to opt in to triggering their Ultimate with `F` (`+lookatweapon`) in `!settings`. Automatically suppressed while a WCS menu is open. |
-| `ultimate_notifications` | `string` | `"infobox"` | Controls Ultimate/Ability cooldown & ready notifications: `"infobox"` (center toast + sounds, no chat spam), `"chat"` (chat messages + ready sound when Ultimate Sounds are enabled), or `"off"`. Can also be toggled live in `!wcsadmin -> Admin Settings` or overridden per player in `!settings`. |
-| `kill_recap_enabled` | `bool` | `true` | Enables the deferred 7-second post-death HTML Kill Recap toast (`PrintToCenterHtml`, delayed `0.4s` past death-tick messages) showing killer, weapon/headshot, race, level, prestige badge, remaining HP, and WCS skill damage share/source. Automatically yields to open WASD menus and instant respawns; players can toggle it individually via `!settings` -> **Kill Recap Toast**. |
+| `default_menu_type` | `string` | `"wasd"` | Classic fallback renderer only. Values are `wasd`, `html`, `chat` and `console`. Panorama opens by default. |
+| `allow_inspect_ultimate_bind` | `bool` | `true` | Allow opt-in activation with the Inspect key (default F) once per press outside menus. |
+| `ultimate_notifications` | `string` | `"infobox"` | Skill feedback mode (`infobox`, `chat`, `off`). Off suppresses passive alerts. Direct key presses still receive feedback. The live HUD replaces the passive ultimate-ready notification and sound. |
+| `kill_recap_enabled` | `bool` | `true` | Enable the post-death recap. Per-player settings control visibility and duration (3, 5, 7, 10 or 15 seconds). Respawn clears the Panorama recap. Classic fallback uses center HTML. |
 | `shop_gift_enabled` | `bool` | `false` | Enables opt-in shop item gifting via `!gift` (2-stage menu or `!gift <teammate> <item>` shortcut; max 1 gift per payer per round). |
 | `use_native_trace` | `bool` | `true` | Enables native Source 2 `TraceShape` collision tracing for teleport/prop placement. Set to `false` (+ `wcs_reload`) as an instant kill-switch to use the physics-based Dash-Teleport fallback (`wcs_tracetest` also respects this kill-switch). See [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing). |
 
@@ -156,7 +156,7 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 - **`!shop [item]`**, **`!shopinfo [item]`**, **`!rebuy`** & **`!gift [player] [item]`**: `!shop` stays flat with currently buyable items sorted first and unavailable items at the bottom; `!shop <query>` quick-buys a unique matching item directly; `!shopinfo <query>` inspects one item's full details in chat; `!rebuy` (or `>> Rebuy Last Items` in `!shop`) re-purchases your last non-instant shop items, **Shop Auto-Buy** in `!shop` or `!settings` automatically rebuys on spawn, and `!gift` (when `shop_gift_enabled` is `true`) gifts a shop item to a teammate.
 - **`!quest`**, **`!predict [t|ct]`** (`!twin` / `!ctwin`) & **`!wcssession`**: `!quest` displays today's Daily Multi-Objective Quest progress (paired with a 5-second round-start HTML toast when `daily_quest_xp > 0`); `!predict` / `!twin` / `!ctwin` lets dead players and spectators lock one round-winner prediction per round (when `prediction_xp > 0`); `!wcssession` shows your personal map-session kills, deaths, K/D, XP earned, and level-ups.
 - **`!myraceinfo`** / **`!raceinfo [name]`**: Displays race skills along with your persistent per-race **Mastery Tier** (Bronze / Silver / Gold) and kill progress.
-- **`!settings`** / **`!wcssettings`**: Persists per-player preferences in SQLite — Menu Style, Menu Confirm Key (`F`/`E`), Inspect Ultimate Bind, Ultimate Notifications (`infobox` / `chat` / `off`), Ultimate Sounds, **Kill Recap Toast** (`ON`/`OFF`), **Spawn Text** (`ON`/`OFF`), **Spectator Info** (`ON`/`OFF`), and **Shop Auto-Buy** (`ON`/`OFF`).
+- **`!settings` / `!wcssettings`** saves Inspect activation, notifications, sounds, recap visibility and duration, auto-buy, spawn text and spectator information. Classic style is available during fallback. Only WASD shows the confirmation key.
 
 ---
 
@@ -224,6 +224,8 @@ CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/adm
 | `wcs_admin_log [n]` | Root Admin / Console / RCON | Displays the latest `n` entries from the local SQLite `admin_log` audit table. |
 | `wcs_db_backup` | Root Admin / Console / RCON | Flushes pending writes (aborting safely if flush cannot be confirmed) and creates a consistent timestamped online SQLite backup (`wcs2.backup-<UTC>.sqlite` via `VACUUM INTO`) next to the database, pruning older snapshots beyond `database_backup_keep` (default `5`). |
 | `wcs_race_stats [csv\|reset]` | Root Admin / Console / RCON | Prints per-race balance statistics (picks = human spawns, human-vs-human kills/deaths/K-D; bots/suicides/world deaths excluded) from the local SQLite `race_stats` table, exports as CSV (`csv`), or clears counters (`reset`). |
+| `wcs_hud_status` | Server console | Check the HUD and menu entities, race and skill counts, current menus and clicks. |
+| `wcs_update stable` / `wcs_update preview` | Root Admin / Console / RCON | Explicit channel switch. Preview requires a published pre-release. See [upgrade instructions](Upgrading-to-3.0). |
 | `wcs_update_check` | Root Admin / Console / RCON | Triggers an immediate async GitHub release check. |
 | `wcs_update` / `wcs_update_install` | Root Admin / Console / RCON | Checks GitHub (if no fresh update check is cached), downloads, enforces mandatory `SHA256SUMS.txt` verification, atomically installs the latest `WCS2` release (preserving `configs/` and `data/`), and triggers hot-reload. |
 | `wcs_sync_defaults [list\|patch\|all\|<file>]` | Root Admin / Console / RCON | Lists pending `[NEW]`/`[UPDATED]` default configs (`list` / no args), patches missing top-level keys into `wcs.json` while preserving comments/values (`patch`, writes `wcs.json.bak` first), installs all pending defaults (`all`), or installs a specific default race / `items.json` from `defaults/configs/` and live-reloads `WCS2`. |

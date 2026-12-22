@@ -1,6 +1,8 @@
 # Shop Items
 
-**WCS2** ships with **18 shop items** (`v2.1.0`), purchased with in-game CS2 cash (`$`).
+**WCS2** ships with **18 shop items** (`v3.0.0`), purchased with in-game CS2 cash (`$`).
+
+During warmup you can browse the shop. Purchases, gifts, rebuys and automatic purchases resume after warmup. Existing servers keep their customized item list. Review `wcs_sync_defaults list` before applying changes.
 
 - Open the shop menu with **`!shop`** (or **`!shopmenu`**) — currently buyable items are automatically sorted to the top, while owned, limit-capped, or unaffordable items move to the bottom.
 - Quick-buy directly from chat with **`!shop <item>`** (e.g. `!shop boots`, `!shop tome`, `!shop plate`).
@@ -40,7 +42,7 @@
 
 | Item | Cost | Duration | Buy Mode | Limits | Effect | Key |
 | --- | ---: | --- | --- | --- | --- | --- |
-| **Extended Magazine** | `$3,000` | Until Death | Alive Only | Max 1 · 1/round | `+50%` magazine size on primary & secondary weapons (persists across reloads until death, drawn from reserve ammo). | `extended_magazine` |
+| **Extended Magazine** | `$3,000` | Until Death | Alive Only | Max 1 · 1/round | `+50%` magazine size on primary & secondary weapons. Full magazines receive the bonus on purchase and after completed manual or empty reloads, including the final spare. CS2 manages spare magazines. | `extended_magazine` |
 | **Vampire Dagger** | `$4,000` | Until Death | Alive Only | Max 1 | `50%` chance on weapon hit to heal `15%` of damage dealt (up to `150` dmg per hit, capped at max HP). | `vampire_dagger` |
 | **Orb of Frost** | `$4,500` | Until Death | Alive Only | Max 1 | `35%` chance on hit to slow the enemy by `30%` for `2s`. | `orb_of_frost` |
 
