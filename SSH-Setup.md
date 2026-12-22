@@ -1,6 +1,16 @@
 # Install WCS2 over SSH
 
-Stop CS2 and automatic restarts. Back up the server. Open the server root or its `game` directory as the server owner or root. From another directory, the wizard asks for the path.
+Stop the target CS2 server and automatic restarts. Back up the server. Run the command from any directory as the server owner or root.
+
+## Select a server
+
+The wizard uses the current directory if it is a CS2 server root or its `game` directory. Otherwise, it checks running CS2 processes and common installation locations, including home directories, `/srv`, `/opt`, and common hosting panel volumes. No particular server manager is required.
+
+Use the arrow keys to select a server and press Enter. Check the owner and full path before confirming. **RUNNING** means the wizard detected a live CS2 process. Stop it through your usual manager and rescan. Other entries show **WCS2** if the plugin DLL is present or **CS2** otherwise. The wizard never stops a server during discovery.
+
+The scan has time, depth and entry limits. For missing instances, select **Enter a game path manually**. Use a server root or a game directory containing both `csgo/gameinfo.gi` and `bin/linuxsteamrt64/cs2`. Leave the path blank to rescan.
+
+## Run setup
 
 When started as root the wizard asks before permanently switching to the owner of `game/csgo` for the remainder of setup. Check that the account is correct. If the server itself belongs to root, set up a dedicated owner first. A different unprivileged user can sign in as the server owner or run the launcher with `sudo sh` if authorized.
 
