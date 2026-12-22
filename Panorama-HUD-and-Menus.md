@@ -1,4 +1,6 @@
-﻿# WCS2 Panorama HUD and skill allocation (3.0.0)
+# WCS2 Panorama HUD and skill allocation (3.0.1)
+
+Refresh Workshop item 3861001356 before upgrading the plugin to 3.0.1. The shared layout reported by `wcs_hud_status` is now `panorama/layout/custom_game/wcs2_hud.xml` for every race. The same Workshop item still supports 3.0.0. Restart CS2 if the client has cached older assets.
 
 Install [MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager/releases) and add the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) to `mm_client_extra_addons` in `game/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`. Preserve existing IDs in a comma-separated list. Apply the same setting to the running server and reconnect. Verify with `meta list`, `mm_client_extra_addons` and `wcs_hud_status`.
 
