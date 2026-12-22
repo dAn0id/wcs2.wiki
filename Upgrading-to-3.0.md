@@ -20,6 +20,12 @@ SQLite migration runs on load. The new `players.kill_recap_seconds` column defau
 
 For rollback, stop the server, preserve the failed installation separately, restore the matched plugin, configuration and database backup together, then restart. A channel switch alone does not revert database changes. Use `wcs_update preview` only when a preview is published.
 
+### Automatic configuration updates from 3.0.4
+
+On the first plugin load after a version change, WCS2 automatically adds missing top-level keys from the bundled defaults to `configs/wcs.json`. Existing values and comments stay intact. No admin confirmation is required.
+
+WCS2 creates `wcs.json.bak` before changing the file. If parsing or backup fails, the file is left unchanged and the check runs again on the next plugin load. Use `wcs_sync_defaults patch` for a manual check at any time. This does not merge shop items or race files.
+
 ### Verified upgrade paths
 
 We tested direct updates from 2.1.0 and 2.1.1 to 3.0.0 on a Linux x64 game server using the built-in updater. Each test started with a separate copy of the same 2.1.0 SQLite backup. Both installations passed checksum verification and hot reload. All rows and values in the original columns of all six tables matched the backup. SQLite checks passed, the new recap duration defaulted to 7 seconds, and all existing JSON files were unchanged. Versions before 2.1.0 were not tested.
