@@ -19,3 +19,7 @@ Wait for checksum verification and installation. Restart if hot reload is disabl
 SQLite migration runs on load. The new `players.kill_recap_seconds` column defaults to 7. Existing recap preferences and progression remain in place. No manual SQL or intermediate release is needed for 2.1.x. Customized JSON remains in place and the bundled HTML builder refreshes automatically. Review `wcs_sync_defaults list` before merging new items. Installing a default file can replace custom edits.
 
 For rollback, stop the server, preserve the failed installation separately, restore the matched plugin, configuration and database backup together, then restart. A channel switch alone does not revert database changes. Use `wcs_update preview` only when a preview is published.
+
+### Verified upgrade paths
+
+We tested direct updates from 2.1.0 and 2.1.1 to 3.0.0 on a Linux x64 game server using the built-in updater. Each test started with a separate copy of the same 2.1.0 SQLite backup. Both installations passed checksum verification and hot reload. All rows and values in the original columns of all six tables matched the backup. SQLite checks passed, the new recap duration defaulted to 7 seconds, and all existing JSON files were unchanged. Versions before 2.1.0 were not tested.
