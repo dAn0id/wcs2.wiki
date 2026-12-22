@@ -1,4 +1,6 @@
-# WCS2 Panorama HUD and skill allocation (3.1.0)
+# WCS2 Panorama HUD and skill allocation (3.2.0)
+
+Use `!settings` to adjust effect quality and sound independently. Nearby skill sounds fade to silence at 800 units. High uses engine visibility, Medium limits effects to 1,000 units, Low to 450 and Off hides WCS2 beams and particles. See the [two-player test](https://github.com/dAn0id/wcs2/blob/main/hud/Skill-Effects.md).
 
 Workshop item 3861001356 supplies both HUD and particle resources. The shared layout reported by `wcs_hud_status` is now `panorama/layout/custom_game/wcs2_hud.xml` for every race. The same Workshop item still supports 3.0.0. Restart CS2 if the client has cached older assets.
 

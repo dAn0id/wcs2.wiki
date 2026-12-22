@@ -1,24 +1,26 @@
 # Install WCS2 over SSH
 
-Stop the CS2 dedicated server, disable automatic restarts and back up your installation. Log in as the account that owns the server files. On managed hosts, check the instance path and service account first. No root privileges are required.
-
-Use Linux x86-64, a working CS2 installation, Python 3.9 or newer, curl, trusted CA certificates and a writable game directory. PuTTY and OpenSSH work with a normal interactive terminal. Do not pipe answers into the wizard.
-
-> **Tip:** Check your Python version with `python3 --version` (3.9 or newer required). On Debian or Ubuntu, install missing prerequisites with `sudo apt update && sudo apt install python3 curl ca-certificates`. Run the wizard as the server owner without `sudo`.
-
-Run the WCS2 setup wizard from your SSH terminal.
+Stop CS2 and automatic restarts. Back up the server. Sign in as the account that owns the server files and open the server root or its `game` directory. From another directory, the wizard asks for the path.
 
 ```sh
-(setup=$(curl -fsSL https://raw.githubusercontent.com/dAn0id/wcs2/main/setup.py) && python3 -I -c "$setup")
+(setup=$(curl -fsSL https://raw.githubusercontent.com/dAn0id/wcs2/main/setup.sh) && sh -c "$setup")
 ```
 
-This downloads the [installer](https://github.com/dAn0id/wcs2/blob/main/setup.py) from main into memory and runs it only after curl reports a successful download. Review the script first. For a reproducible installation, substitute a reviewed commit SHA for main in the URL.
+Use an interactive terminal such as PuTTY with `curl` and CA certificates installed. The [shell launcher](https://github.com/dAn0id/wcs2/blob/main/setup.sh) checks for Python 3.9+ and offers to install it on supported systems. Only that package installation may need `sudo`. You can review the [wizard](https://github.com/dAn0id/wcs2/blob/main/setup.py) before running it.
 
-## Choose a target and components
+1. Press **Enter** for Recommended to check Metamod, CounterStrikeSharp with .NET 10, CS2MenuManager, MultiAddonManager and WCS2. Use **C** for Custom, then the **arrow keys** and **Space** to select components.
+2. Confirm the download. Review the file changes and type **INSTALL** to apply them.
+3. Start CS2. Check `meta list`, `css_plugins list` and `wcs_hud_status` in the server console. Join and type `!wcs`.
 
-1. Start inside the server root or its game directory for automatic detection. Otherwise enter the path containing `csgo/gameinfo.gi`, for example `/srv/cs2/game`. Verify the displayed path. Enter **q** to quit if it points to another instance.
-2. Review the scan. Press **Enter** or **R** for Recommended, **C** for Custom or **Q** to quit. Numbers appear only inside Custom. Press **B** there to return to mode selection. Custom accepts a comma-separated list. For example, choose **5** for WCS2 alone on a prepared server or **6,7** to repair both registrations. Skipped dependencies must already be available.
-3. Confirm that CS2 is stopped with **y**. The wizard downloads the selected packages, checks pinned SHA-256 hashes and prepares the changes. Type **INSTALL** to apply them.
+The wizard registers [Workshop item 3861001356](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) in `mm_extra_addons` for the server and clients. Players normally receive the HUD and particles when they connect.
+
+The launcher supports apt-get, dnf, pacman and zypper. Only package management uses sudo when needed. On restricted hosts ask an administrator to install Python first. System package changes are separate from WCS2 rollback.
+
+## Keyboard controls
+
+Press **C** for an empty Custom selection or **Space** to adjust the recommended list. Use **Up/Down** and **Space** to toggle individual components. **R** restores the recommended list. **Q** cancels. Scroll through the plan with the arrow keys or **Page Up/Down** before confirming.
+
+For the full checklist use at least 68 columns and 19 rows. Small terminals and systems without curses use line prompts. In that mode, **C** accepts component numbers such as **5** for WCS2 alone or **6,7** for both registrations. Use **B** to go back. Verify skipped dependencies yourself.
 
 | Option | Recommended installation |
 | --- | --- |
@@ -26,11 +28,11 @@ This downloads the [installer](https://github.com/dAn0id/wcs2/blob/main/setup.py
 | 2 | CounterStrikeSharp 1.0.381 with the .NET 10 runtime |
 | 3 | CS2MenuManager 1.0.43 shared library only |
 | 4 | MultiAddonManager 1.7.5 for SteamRT3 |
-| 5 | WCS2 3.1.0 Linux x64 |
+| 5 | WCS2 3.2.0 Linux x64 |
 | 6 | Register Metamod before Game csgo in gameinfo.gi |
 | 7 | Move Workshop item 3861001356 to mm_extra_addons while keeping other IDs |
 
-For SteamRT4, install the matching [MultiAddonManager build](https://github.com/Source2ZE/MultiAddonManager/releases) separately and skip option 4. The wizard does not install OS packages, change admin permissions or start the server.
+For SteamRT4, install the matching [MultiAddonManager build](https://github.com/Source2ZE/MultiAddonManager/releases) separately and skip option 4. The wizard leaves admin permissions and server startup to the operator.
 
 ## Understand the scan
 

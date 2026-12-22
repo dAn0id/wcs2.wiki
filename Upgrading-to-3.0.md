@@ -1,8 +1,8 @@
-# Upgrading to WCS2 3.1.0
+# Upgrading to WCS2 3.2.0
 
-Back up WCS2 and SQLite before switching channels. Run `wcs_update stable` from 3.0.x or 3.1 previews. The updater or first plugin load moves existing registrations to the server mount. Confirm that `3861001356` occurs once in `mm_extra_addons`. Other IDs stay in place. Changed files have a sibling `multiaddonmanager.cfg.wcs2-*.bak` backup. Missing registrations require manual setup or the SSH installer.
+Back up WCS2 and SQLite before switching channels. Run `wcs_update stable` from 3.0.x, 3.1.x or a 3.1 preview. The updater or first plugin load moves existing registrations to the server mount. Confirm that `3861001356` occurs once in `mm_extra_addons`. Other IDs stay in place. Changed files have a sibling `multiaddonmanager.cfg.wcs2-*.bak` backup. Missing registrations require manual setup or the SSH installer.
 
-Restart CS2 after a mount change and reconnect. If the migration ran at startup, restart once more to apply it. Both 3.1 channels share this mount. Use `wcs_update preview` to switch back. SQLite schema 11 keeps audio preferences. See [particle checks](https://github.com/dAn0id/wcs2/blob/main/hud/Skill-Effects.md).
+Restart CS2 after a mount change and reconnect. If the migration ran at startup, restart once more to apply it. Version 3.2 uses the same server mount as 3.1. SQLite schema 12 stores effect quality per player. Keep a matching database backup before rolling back. See [particle checks](https://github.com/dAn0id/wcs2/blob/main/hud/Skill-Effects.md).
 
 ### Before updating
 
