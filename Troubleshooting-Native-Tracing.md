@@ -80,7 +80,7 @@ It helps to distinguish two different kinds of CS2 update breakages:
 2. **C++ struct layout or function ABI changes (requires a `WCS2` release):**
    - Example: A major CS2 physics/subtick update shifts field offsets inside `CGameTrace`, `CTraceFilter`, `Ray_t`, or changes `MaskPlayerSolid` (`0x1C300B`) or the `TraceShape` signature.
    - Dynamic ELF64 resolution may still find all three addresses, but calling `TraceShape` with outdated struct offsets can return invalid values (caught by `float.IsFinite` checks) or cause a crash on trace.
-   - **Admin fix:** Immediately set `"use_native_trace": false` in `configs/wcs.json` + `wcs_reload`, then update `WCS2` via **`!wcsadmin` -> `[ROOT] WCS2 Updates`**, **`wcs_update`** (console / RCON / Root Admin), or [GitHub Releases](https://github.com/dAn0id/wcs2/releases) once a compatible release is published.
+   - **Admin fix:** Immediately set `"use_native_trace": false` in `configs/wcs.json` + `wcs_reload`, then update `WCS2` via **`!wcsadmin` -> `WCS2 Updates`**, **`wcs_update`** (console / RCON / Root Admin), or [GitHub Releases](https://github.com/dAn0id/wcs2/releases) once a compatible release is published.
 
 ---
 

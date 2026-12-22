@@ -26,7 +26,7 @@ This downloads the [installer](https://github.com/dAn0id/wcs2/blob/main/setup.py
 | 2 | CounterStrikeSharp 1.0.381 with the .NET 10 runtime |
 | 3 | CS2MenuManager 1.0.43 shared library only |
 | 4 | MultiAddonManager 1.7.5 for SteamRT3 |
-| 5 | WCS2 3.0.6 Linux x64 |
+| 5 | WCS2 3.0.7 Linux x64 |
 | 6 | Register Metamod before Game csgo in gameinfo.gi |
 | 7 | Append Workshop item 3861001356 to mm_client_extra_addons while keeping existing IDs |
 
