@@ -1,6 +1,8 @@
 # Install WCS2 over SSH
 
-Stop CS2 and automatic restarts. Back up the server. Sign in as the account that owns the server files and open the server root or its `game` directory. From another directory, the wizard asks for the path.
+Stop CS2 and automatic restarts. Back up the server. Open the server root or its `game` directory as the server owner or root. From another directory, the wizard asks for the path.
+
+When started as root the wizard asks before permanently switching to the owner of `game/csgo` for the remainder of setup. Check that the account is correct. If the server itself belongs to root, set up a dedicated owner first. A different unprivileged user can sign in as the server owner or run the launcher with `sudo sh` if authorized.
 
 ```sh
 (setup=$(curl -fsSL https://raw.githubusercontent.com/dAn0id/wcs2/main/setup.sh) && sh -c "$setup")
@@ -10,11 +12,23 @@ Use an interactive terminal such as PuTTY with `curl` and CA certificates instal
 
 1. Press **Enter** for Recommended to check Metamod, CounterStrikeSharp with .NET 10, CS2MenuManager, MultiAddonManager and WCS2. Use **C** for Custom, then the **arrow keys** and **Space** to select components.
 2. Confirm the download. Review the file changes and type **INSTALL** to apply them.
-3. Start CS2. Check `meta list`, `css_plugins list` and `wcs_hud_status` in the server console. Join and type `!wcs`.
+3. Optionally configure admin access as described below.
+4. Start CS2. Check `meta list`, `css_plugins list` and `wcs_hud_status` in the server console. Join and type `!wcs`.
 
 The wizard registers [Workshop item 3861001356](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) in `mm_extra_addons` for the server and clients. Players normally receive the HUD and particles when they connect.
 
 The launcher supports apt-get, dnf, pacman and zypper. Only package management uses sudo when needed. On restricted hosts ask an administrator to install Python first. System package changes are separate from WCS2 rollback.
+
+## Admin access
+
+Skip this step to leave permissions unchanged. If CounterStrikeSharp is already installed, you can rerun the wizard with CS2 stopped and select **Admin setup only**.
+
+1. Enter a SteamID64 directly, or select **Identify me by joining this server**. The second option reads recent connections from the default WCS2 SQLite database. Use direct entry for other database paths.
+2. With any server manager, start the server when prompted, connect, check that `!wcs` opens, disconnect and stop the server. An optional automatic start and stop is available for detected, stopped AMP instances configured to start the application. No server manager is required.
+3. Select your account by SteamID64. Verify the complete ID against your Steam account. Other players can copy your name.
+4. Choose **WCS Admin only** for `@wcs/admin` or **CounterStrikeSharp Root + WCS Admin** for full access including updates. Existing permissions are retained. Enter the final six digits to confirm. The wizard backs up existing `addons/counterstrikesharp/configs/admins.json` before editing. Start the server and check `!wcsadmin`.
+
+Admin setup is separate from package installation. Cancelling it leaves installed components in place.
 
 ## Keyboard controls
 
@@ -32,7 +46,7 @@ For the full checklist use at least 68 columns and 19 rows. Small terminals and 
 | 6 | Register Metamod before Game csgo in gameinfo.gi |
 | 7 | Move Workshop item 3861001356 to mm_extra_addons while keeping other IDs |
 
-For SteamRT4, install the matching [MultiAddonManager build](https://github.com/Source2ZE/MultiAddonManager/releases) separately and skip option 4. The wizard leaves admin permissions and server startup to the operator.
+For SteamRT4, install the matching [MultiAddonManager build](https://github.com/Source2ZE/MultiAddonManager/releases) separately and skip option 4.
 
 ## Understand the scan
 
