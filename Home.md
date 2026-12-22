@@ -1,5 +1,7 @@
 # Welcome to the WCS2 Wiki
 
+- **[Install WCS2 over SSH](SSH-Setup)**
+
 **WCS2** is a **CounterStrikeSharp** (`.NET 10.0`) port of **Warcraft:Source (WCS)** for **Counter-Strike 2** Linux x64 dedicated servers.
 
 Use this wiki to create custom races, look up all built-in skill primitives and custom handlers, or compile `WCS2` from source.

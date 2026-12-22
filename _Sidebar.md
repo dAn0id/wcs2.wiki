@@ -1,5 +1,7 @@
 ### WCS2 Wiki
 
+- **[Install WCS2 over SSH](SSH-Setup)**
+
 - **[Home](Home)**
 - **[Upgrade to 3.0](Upgrading-to-3.0)**
 - **[Panorama HUD and Menus](Panorama-HUD-and-Menus)**
