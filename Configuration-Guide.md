@@ -4,7 +4,9 @@ All `WCS2` configuration files live under `game/csgo/addons/counterstrikesharp/p
 
 The bundled `wcs.json` now includes short English comments for every setting. WCS2 adds missing descriptions on upgrade and with `wcs_sync_defaults patch`. Existing inline notes take priority. Compact lines with several settings are left intact when a comment would hide another value.
 
-WCS Admin edits only the selected setting and preserves comments and custom keys. The template now documents the optional `telemetry.bind_ip` setting. Leave it empty for automatic routing.
+WCS Admin edits only the selected setting and preserves comments and custom keys. Set `"telemetry_enabled": false` to disable server statistics and run `wcs_reload`. Reporting defaults to on. The old nested enabled flag migrates automatically. The plugin uses automatic routing, a 300-second reporting interval, `telemetry_key.pkcs8` and `https://wcs2stats.tactical-waiting.com/api/v1/report`.
+
+**Audio settings** in `!wcsadmin` control `ultimate_ready_sound` and `skill_sounds` (both on by default) and `skill_sound_volume` (100%). Players can mute either category in `!settings` or choose a personal volume. Server switches take priority.
 
 - **WCS Admin:** Open **WCS2 Updates** to check GitHub. Panorama refreshes the status automatically. **Compare Default Configs** lists differences. Confirm a single file to install it or replace local edits, or select **Cancel** to return. These actions require root permissions.
 
