@@ -4,11 +4,15 @@ Stop the CS2 dedicated server, disable automatic restarts and back up your insta
 
 Use Linux x86-64, a working CS2 installation, Python 3.9 or newer, curl, trusted CA certificates and a writable game directory. PuTTY and OpenSSH work with a normal interactive terminal. Do not pipe answers into the wizard.
 
+> **Tip:** Check your Python version with `python3 --version` (3.9 or newer required). On Debian or Ubuntu, install missing prerequisites with `sudo apt update && sudo apt install python3 curl ca-certificates`. Run the wizard as the server owner without `sudo`.
+
+Run the WCS2 setup wizard from your SSH terminal.
+
 ```sh
-(f=$(mktemp) && trap 'rm -f "$f"' EXIT && curl -qfsSL --proto '=https' https://raw.githubusercontent.com/dAn0id/wcs2/main/setup.py -o "$f" && python3 -I "$f")
+(setup=$(curl -fsSL https://raw.githubusercontent.com/dAn0id/wcs2/main/setup.py) && python3 -I -c "$setup")
 ```
 
-This downloads the [installer](https://github.com/dAn0id/wcs2/blob/main/setup.py) from main into a temporary file, runs it after a successful download and removes it on exit. Review the script first. For a reproducible installation, substitute a reviewed commit SHA for main in the URL.
+This downloads the [installer](https://github.com/dAn0id/wcs2/blob/main/setup.py) from main into memory and runs it only after curl reports a successful download. Review the script first. For a reproducible installation, substitute a reviewed commit SHA for main in the URL.
 
 ## Choose a target and components
 
