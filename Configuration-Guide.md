@@ -2,7 +2,7 @@
 
 All `WCS2` configuration files live under `game/csgo/addons/counterstrikesharp/plugins/WCS2/configs/` and support **JSONC** (`//` line comments, `/* ... */` block comments, and trailing commas).
 
-- **Safe Updates:** Release archives only ship templates under `defaults/configs/` and never overwrite existing `.json` files in `configs/`. Root Admins and server console / RCON can install or update shipped default races and `items.json` on demand via `!wcsadmin` -> **`[ROOT] Sync Default Configs`** or **`wcs_sync_defaults [list|all|<file>]`**.
+- **Safe Updates & Patching:** Release archives only ship templates under `defaults/configs/` and never overwrite existing `.json` files in `configs/`. Root Admins and server console / RCON can install or update shipped default races and `items.json` on demand via `!wcsadmin` -> **`[ROOT] Sync Default Configs`** or **`wcs_sync_defaults [list|patch|all|<file>]`**. Running **`wcs_sync_defaults patch`** safely appends missing top-level default keys into `configs/wcs.json` while preserving comments, formatting, and existing values (backing up to `wcs.json.bak` first with automatic rollback on validation failure). `SaveConfig` also writes an atomic `wcs.json.bak` snapshot before overwriting a valid `wcs.json`.
 - **Live Reload & Dry-Run Validation:** Run **`wcs_reload validate`** first to dry-run `wcs.json`, `gamedata.json`, `items.json`, and `races/*.json` in a disposable registry — reporting skipped/malformed files, unknown primitives/handlers, and clamped values with exact file/field paths without mutating live state or player sessions. Apply changes live without restarting via **`wcs_reload`** in the server console / RCON (or as a WCS Admin). If a file contains a JSON syntax error during `wcs_reload`, `WCS2` logs the error and keeps the previous valid config active.
 
 ---
@@ -18,6 +18,7 @@ All `WCS2` configuration files live under `game/csgo/addons/counterstrikesharp/p
 | `database_backup_keep` | `int` | `5` | Number of `wcs_db_backup` snapshots retained next to the database (`>= 1`; oldest matching backups are pruned first). |
 | `chat_prefix` | `string` | `"[WCS]"` | Prefix printed before chat notifications. |
 | `server_tag` | `string` | `"wcs2"` | Enables automatic server discovery tagging in `sv_tags` on load, map start, and `wcs_reload`. When non-empty, `WCS2` ensures both `wcs` and `wcs2` (plus any additional comma-separated tag(s) configured here) are present in `sv_tags` while preserving existing tags. Set to `""` to disable. |
+| `log_level` | `string` | `"info"` | Minimum internal log level (`"debug"`, `"info"`, `"warn"`, or `"error"`). Updates live on `wcs_reload`; explicit console command output and 1-line startup/reload summaries remain visible. |
 
 ### XP & Leveling
 
@@ -36,6 +37,18 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `bonus_xp_level_cap` | `int` | `40` | Maximum level difference counted for `bonus_xp_per_level_diff`. |
 | `nemesis_kills` | `int` | `3` | Consecutive human-vs-human kills of the same victim (without dying to them in between) to mark the attacker as their nemesis (`<= 0` disables the feature completely). |
 | `nemesis_bonus_xp` | `int` | `25` | Flat bonus XP awarded for killing your nemesis (added before the runtime XP multiplier; clamped to `[0, 1000]`). |
+| `bounty_streak_threshold` | `int` | `0` | Opt-in Most-Wanted map kill-streak threshold on human enemies (`0` = disabled). |
+| `bounty_xp` | `int` | `50` | Bonus XP awarded for claiming a Most-Wanted bounty (clamped to `[0, 1000]`; no event-multiplier stacking). |
+| `featured_race_enabled` | `bool` | `false` | Enables deterministic weekly Featured Race rotation (ISO-8601 week), highlighted in `!changerace` and spawn summaries. |
+| `featured_race_xp_factor` | `float` | `1.25` | XP multiplier applied to the weekly Featured Race (clamped to `[1.0, 2.0]`; combined cap with runtime XP events is `3.0x`). |
+| `featured_race_max_required_level` | `int` | `60` | Maximum `required_level` for races eligible to be selected as the weekly Featured Race. |
+| `mvp_xp` | `int` | `0` | Opt-in bonus XP awarded to the round MVP (`0` = disabled; clamped to `[0, 200]`; skipped in warmup). |
+| `revive_contract_xp` | `int` | `0` | Opt-in support contract XP awarded once per round to a reviver whose revived human teammate survives to round end on the same team (`0` = disabled; clamped to `[0, 100]`; no event-multiplier stacking). |
+| `prediction_xp` | `int` | `0` | Opt-in bonus XP for dead players and spectators who correctly predict the round winner via `!predict [t\|ct]` / `!twin` / `!ctwin` (`0` = disabled; clamped to `[0, 200]`; no event-multiplier stacking). |
+| `daily_quest_xp` | `int` | `0` | Opt-in XP reward paid once per UTC day upon completing all 4 Daily Quest objectives via `!quest` (5 headshots, 1 plant/defuse, 5 assists, 1 knife kill; `0` = disabled; clamped to `[0, 1000]`; no event-multiplier stacking). |
+| `team_diversity_bonus` | `bool` | `false` | Enables the opt-in round-end Team Race-Diversity XP bonus (based on each player's first spawn race of the round). |
+| `team_diversity_bonus_xp` | `int` | `10` | Bonus XP per qualifying player when `team_diversity_bonus` triggers (clamped to `[0, 200]`; no event-multiplier stacking). |
+| `team_diversity_min_races` | `int` | `4` | Minimum distinct races fielded by a team to earn `team_diversity_bonus_xp` (clamped to `[2, 10]`). |
 | `round_survival_xp` | `int` | `10` | XP awarded at round end to surviving players on the losing team. |
 | `round_win_xp` | `int` | `20` | XP awarded at round end to players on the winning team. |
 | `comeback_xp` | `int` | `0` | Opt-in comeback XP awarded at round end to human players on a losing streak (`0` = disabled; clamped to `[0, 200]`; disabled in FFA). |
@@ -59,6 +72,8 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `new_player_bank_bonus` | `int` | `15` | Free levels placed into `!wcsbank` when a brand-new player connects for the first time. |
 | `prestige_bank_bonus` | `int` | `10` | Levels awarded into `!wcsbank` each time a player prestiges a maxed-out race via `!prestige` (or `!wcs -> Prestige Race`). `TotalLevel` is preserved across prestiges so unlocked races are never lost. |
 | `prestige_max` | `int` | `0` | Maximum Prestige tier (`★N`) allowed per race (`0` = unlimited). |
+| `mastery_kill_thresholds` | `int[]` | `[100, 500, 2000]` | Cumulative human-vs-human kills per race required to unlock Bronze, Silver, and Gold Mastery tiers (shown in `!myraceinfo` / `!raceinfo`). |
+| `mastery_bank_rewards` | `int[]` | `[1, 3, 5]` | One-time `!wcsbank` level rewards granted when reaching each corresponding Mastery tier. |
 
 ### Gameplay, Menus & UX
 
@@ -78,6 +93,7 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `allow_inspect_ultimate_bind` | `bool` | `true` | Allows players to opt in to triggering their Ultimate with `F` (`+lookatweapon`) in `!settings`. Automatically suppressed while a WCS menu is open. |
 | `ultimate_notifications` | `string` | `"infobox"` | Controls Ultimate/Ability cooldown & ready notifications: `"infobox"` (center toast + sounds, no chat spam), `"chat"` (chat messages + ready sound when Ultimate Sounds are enabled), or `"off"`. Can also be toggled live in `!wcsadmin -> Admin Settings` or overridden per player in `!settings`. |
 | `kill_recap_enabled` | `bool` | `true` | Enables the deferred 7-second post-death HTML Kill Recap toast (`PrintToCenterHtml`, delayed `0.4s` past death-tick messages) showing killer, weapon/headshot, race, level, prestige badge, remaining HP, and WCS skill damage share/source. Automatically yields to open WASD menus and instant respawns; players can toggle it individually via `!settings` -> **Kill Recap Toast**. |
+| `shop_gift_enabled` | `bool` | `false` | Enables opt-in shop item gifting via `!gift` (2-stage menu or `!gift <teammate> <item>` shortcut; max 1 gift per payer per round). |
 | `use_native_trace` | `bool` | `true` | Enables native Source 2 `TraceShape` collision tracing for teleport/prop placement. Set to `false` (+ `wcs_reload`) as an instant kill-switch to use the physics-based Dash-Teleport fallback (`wcs_tracetest` also respects this kill-switch). See [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing). |
 
 ### Bots
@@ -96,7 +112,7 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `admin_steam_ids` | `ulong[]` | `[]` | Ships empty (`[]`) by default so no SteamID is pre-authorized. Add 17-digit SteamID64 integers to grant **Root Admin** access (all `!wcsadmin` actions, `wcs_tracetest`, config sync, and in-game updates). |
 | `update_check_enabled` | `bool` | `true` | Enables automatic once-per-map GitHub release checks for Root Admins on team join. |
 | `github_repo` | `string` | `"dAn0id/wcs2"` | GitHub repository (`owner/repo`) queried for latest releases. |
-| `github_token` | `string` | `""` | Optional read-only GitHub token. Leave empty for public repos; only needed for private forks or higher API rate limits. |
+| `github_token` | `string` | `""` | Optional read-only GitHub token. Leave empty for public repos; only needed for private forks or higher API rate limits. Startup and `wcs_reload` log a warning if `wcs.json` contains a token while group- or world-readable (`chmod 600` recommended). |
 
 > **Updater Integrity & Security:** In-game updates (`!wcsadmin -> [ROOT] WCS2 Updates`, `wcs_update` / `wcs_update_install`) enforce mandatory `SHA256SUMS.txt` verification against the GitHub release (aborting if `SHA256SUMS.txt` is missing, has no matching entry, or fails checksum verification), restrict downloads to official GitHub hosts, enforce archive extraction entry/size caps, and back up existing files to `.bak` with automatic rollback on mid-install failure (`configs/` and `data/` remain untouched).
 
@@ -137,7 +153,9 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 - **`!bank <amount|all>`** / **`!wcsbank <amount|all>`**: Withdraws banked levels directly without opening the menu; `!bank all` (and *Withdraw All Needed* in `!wcsbank`) withdraws at most the open skill points still needed to max every skill on your current race.
 - **`!changerace [name]`** / **`!cr [name]`**: Includes **Favorites** (`Manage Favorites`), **Recently Played** (last 3 races), search filtering, and `[Req N, you: M]` unlock progress on locked races.
 - **`!wcstop [race]`** & **`!myinfo [race]`**: `!wcstop` shows the global Top 10 (with an automatic own-rank footer when outside Top 10) or Top 10 for a specific race (`!wcstop undead`); `!myinfo <race>` peeks your own level, XP, prestige, and skills on any race without switching.
-- **`!shop [item]`** & **`!rebuy`**: `!shop` stays flat with currently buyable items sorted first and unavailable items at the bottom; `!shop <query>` quick-buys a unique matching item directly; `!rebuy` (or `>> Rebuy Last Items` in `!shop`) re-purchases your last non-instant shop items, and **Shop Auto-Buy** in `!shop` or `!settings` automatically rebuys on spawn.
+- **`!shop [item]`**, **`!shopinfo [item]`**, **`!rebuy`** & **`!gift [player] [item]`**: `!shop` stays flat with currently buyable items sorted first and unavailable items at the bottom; `!shop <query>` quick-buys a unique matching item directly; `!shopinfo <query>` inspects one item's full details in chat; `!rebuy` (or `>> Rebuy Last Items` in `!shop`) re-purchases your last non-instant shop items, **Shop Auto-Buy** in `!shop` or `!settings` automatically rebuys on spawn, and `!gift` (when `shop_gift_enabled` is `true`) gifts a shop item to a teammate.
+- **`!quest`**, **`!predict [t|ct]`** (`!twin` / `!ctwin`) & **`!wcssession`**: `!quest` displays today's Daily Multi-Objective Quest progress (paired with a 5-second round-start HTML toast when `daily_quest_xp > 0`); `!predict` / `!twin` / `!ctwin` lets dead players and spectators lock one round-winner prediction per round (when `prediction_xp > 0`); `!wcssession` shows your personal map-session kills, deaths, K/D, XP earned, and level-ups.
+- **`!myraceinfo`** / **`!raceinfo [name]`**: Displays race skills along with your persistent per-race **Mastery Tier** (Bronze / Silver / Gold) and kill progress.
 - **`!settings`** / **`!wcssettings`**: Persists per-player preferences in SQLite — Menu Style, Menu Confirm Key (`F`/`E`), Inspect Ultimate Bind, Ultimate Notifications (`infobox` / `chat` / `off`), Ultimate Sounds, **Kill Recap Toast** (`ON`/`OFF`), **Spawn Text** (`ON`/`OFF`), **Spectator Info** (`ON`/`OFF`), and **Shop Auto-Buy** (`ON`/`OFF`).
 
 ---
@@ -179,8 +197,8 @@ CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/adm
 
 | Tier | How to Grant | Permissions |
 | --- | --- | --- |
-| **WCS Admin** | `@wcs/admin` flag in `admins.json` | Player management in `!wcsadmin` (XP, levels, bank levels, force race change, skill reset, Admin Settings, Validate Configs Dry-Run), `wcs_reload [validate]`, `wcs_playerinfo`, `wcs_list_races`, `wcs_give_xp`, `wcs_give_bank`, `wcs_set_race`, `wcs_reset_skills` |
-| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install), **`[ROOT] Sync Default Configs`** (`wcs_sync_defaults [list|all|<file>]`), **`[ROOT] Backup SQLite Database`** (`wcs_db_backup`), **`[ROOT] XP Multiplier Event`** (`wcs_xp_multiplier`), `wcs_race_stats [csv|reset]`, `wcs_admin_log`, `wcs_status`, `wcs_forget_player`, `wcs_export_player`, and `wcs_tracetest` |
+| **WCS Admin** | `@wcs/admin` flag in `admins.json` | Player management in `!wcsadmin` (XP, levels, bank levels, force race change, skill reset, Admin Settings, Validate Configs Dry-Run), `wcs_reload [validate]`, `wcs_playerinfo`, `wcs_top`, `wcs_list_races`, `wcs_list_items`, `wcs_give_xp`, `wcs_give_bank`, `wcs_set_race`, `wcs_set_level`, `wcs_set_bank`, `wcs_reset_skills`, `wcs_export_race`, `wcs_dump_player` |
+| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`[ROOT] WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install), **`[ROOT] Sync Default Configs`** (`wcs_sync_defaults [list|patch|all|<file>]`), **`[ROOT] Backup SQLite Database`** (`wcs_db_backup`), **`[ROOT] XP Multiplier Event`** (`wcs_xp_multiplier`), `wcs_race_stats [csv|reset]`, `wcs_admin_log`, `wcs_status`, `wcs_forget_player`, `wcs_export_player`, and `wcs_tracetest` |
 
 ### Admin & Maintenance Console Commands (Server Console / RCON / Admin)
 
@@ -190,18 +208,24 @@ CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/adm
 | `wcs_status` | Root Admin / Console / RCON | Prints a compact support/diagnostic summary (plugin version, races/categories/items, `default_race` check, database file & size, native tracer state, and loaded/total sessions; excludes secrets and SteamIDs). |
 | `wcs_xp_multiplier [<0.1..10.0> [minutes]\|reset]` | Root Admin / Console / RCON | Queries, sets, or resets a temporary runtime XP multiplier event with optional UTC auto-expiry (presets also available in `!wcsadmin` -> **`[ROOT] XP Multiplier Event`**). |
 | `wcs_playerinfo <name\|steamid64>` | WCS Admin / Console / RCON | Inspects an online or offline player's active race, level, prestige, total level, bank, and race breakdown. |
+| `wcs_top [limit\|race] [limit]` | WCS Admin / Console / RCON | Prints the global or per-race leaderboard (`1..50`) to the console without exposing SteamID64s. |
 | `wcs_list_races` | WCS Admin / Console / RCON | Lists all active and `[DISABLED]` races without truncation (exact keys, categories, required levels, and skill counts). |
+| `wcs_list_items` | WCS Admin / Console / RCON | Lists all loaded shop items and reports any skipped invalid item entries. |
 | `wcs_give_xp <name\|steamid64> <amount>` | WCS Admin / Console / RCON | Grants `1..100000` XP (without event multiplier) to a uniquely matched online player and writes an `admin_log` entry. |
 | `wcs_give_bank <name\|steamid64> <levels>` | WCS Admin / Console / RCON | Grants `1..1000` Level Bank levels to a uniquely matched online player and writes an `admin_log` entry. |
 | `wcs_set_race <name\|steamid64> <race_key>` | WCS Admin / Console / RCON | Force-changes a uniquely matched online player's active race and writes a `set_race` `admin_log` entry. |
+| `wcs_set_level <name\|steamid64> <level>` | WCS Admin / Console / RCON | Sets an online player's active race level exactly (clamped to race cap, zeroes XP, trims skills if needed) and writes a `set_level` `admin_log` entry. |
+| `wcs_set_bank <name\|steamid64> <levels>` | WCS Admin / Console / RCON | Sets an online player's Level Bank balance directly (`0..10000`) and writes a `set_bank` `admin_log` entry. |
 | `wcs_reset_skills <name\|steamid64>` | WCS Admin / Console / RCON | Immediately resets a uniquely matched online player's skills (deliberate admin override ignoring `resetskills_next_round`) and writes a `reset_skills` `admin_log` entry. |
 | `wcs_forget_player <steamid64> [confirm]` | Root Admin / Console / RCON | Previews (without `confirm`) or transactionally deletes (with `confirm`) all stored SQLite rows (`players`, `races`, `skills`) for a player, unloading any online session with a disconnect tombstone and logging `forget_player` with target SteamID in `admin_log`. |
-| `wcs_export_player <steamid64>` | Root Admin / Console / RCON | Read-only JSON export of one player's stored profile, races, and skills to the console. |
+| `wcs_export_player <steamid64>` | Root Admin / Console / RCON | Read-only JSON export of one player's stored profile, races, mastery, and skills to the console. |
+| `wcs_export_race <race_key>` | WCS Admin / Console / RCON | Read-only JSON export of a loaded race definition (including skills and actions) for diagnostics. |
+| `wcs_dump_player <name\|steamid64>` | WCS Admin / Console / RCON | Read-only JSON dump of an online player's live race, invested skills, and active shop items. |
 | `wcs_admin_log [n]` | Root Admin / Console / RCON | Displays the latest `n` entries from the local SQLite `admin_log` audit table. |
-| `wcs_db_backup` | Root Admin / Console / RCON | Flushes pending writes and creates a consistent timestamped online SQLite backup (`wcs2.backup-<UTC>.sqlite` via `VACUUM INTO`) next to the database, pruning older snapshots beyond `database_backup_keep` (default `5`). |
+| `wcs_db_backup` | Root Admin / Console / RCON | Flushes pending writes (aborting safely if flush cannot be confirmed) and creates a consistent timestamped online SQLite backup (`wcs2.backup-<UTC>.sqlite` via `VACUUM INTO`) next to the database, pruning older snapshots beyond `database_backup_keep` (default `5`). |
 | `wcs_race_stats [csv\|reset]` | Root Admin / Console / RCON | Prints per-race balance statistics (picks = human spawns, human-vs-human kills/deaths/K-D; bots/suicides/world deaths excluded) from the local SQLite `race_stats` table, exports as CSV (`csv`), or clears counters (`reset`). |
 | `wcs_update_check` | Root Admin / Console / RCON | Triggers an immediate async GitHub release check. |
 | `wcs_update` / `wcs_update_install` | Root Admin / Console / RCON | Checks GitHub (if no fresh update check is cached), downloads, enforces mandatory `SHA256SUMS.txt` verification, atomically installs the latest `WCS2` release (preserving `configs/` and `data/`), and triggers hot-reload. |
-| `wcs_sync_defaults [list\|all\|<file>]` | Root Admin / Console / RCON | Lists pending `[NEW]`/`[UPDATED]` default configs (`list` / no args), installs all pending defaults (`all`), or installs a specific default race / `items.json` (e.g. `barbarian`, `barbarian.json`, `races/barbarian.json`, `items.json`) from `defaults/configs/` and live-reloads `WCS2`. |
+| `wcs_sync_defaults [list\|patch\|all\|<file>]` | Root Admin / Console / RCON | Lists pending `[NEW]`/`[UPDATED]` default configs (`list` / no args), patches missing top-level keys into `wcs.json` while preserving comments/values (`patch`, writes `wcs.json.bak` first), installs all pending defaults (`all`), or installs a specific default race / `items.json` from `defaults/configs/` and live-reloads `WCS2`. |
 | `wcs_tracetest` | Root Admin / Console / RCON | Runs a live Source 2 Line + Player-BBox Hull trace diagnostic self-test (respects the `use_native_trace` kill-switch). |
 | `wcs2_version` | Any / Console / RCON | Prints the currently running `WCS2` version. |

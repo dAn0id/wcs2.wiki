@@ -6,8 +6,8 @@ Use this wiki to create custom races, look up all built-in skill primitives and 
 
 ## Guides & Reference
 
-- **[Standard Races (20 Races, 83 Skills)](Races)** — Full overview and individual reference pages for all **20 bundled races** with every skill, trigger, cooldown, and level-scaled value (`v2.0.0`).
-- **[Shop Items (18 Items)](Shop-Items)** — Complete reference of all **18 shop items** with costs, durations, buy modes, limits, effects, and `!shop` / `!rebuy` shortcuts (`v2.0.0`).
+- **[Standard Races (20 Races, 83 Skills)](Races)** — Full overview and individual reference pages for all **20 bundled races** with every skill, trigger, cooldown, and level-scaled value (`v2.1.0`).
+- **[Shop Items (18 Items)](Shop-Items)** — Complete reference of all **18 shop items** with costs, durations, buy modes, limits, effects, and `!shop` / `!shopinfo` / `!rebuy` / `!gift` shortcuts (`v2.1.0`).
 - **[Creating Custom Races](Creating-Custom-Races)** — How to build and hot-reload custom races using the offline HTML Race Editor (`wcs2-race-builder.html`) or hand-written JSONC files, including a complete copy-paste example, triggers, targets, level scaling, and message placeholders.
 - **[Skill Primitives Reference](Skill-Primitives-Reference)** — Complete parameter reference for all **64 built-in skill primitives** across Health/Defense, Combat/Economy, Control/Teleport/Respawn, and Weapons/FX.
 - **[Custom Handlers Reference](Custom-Handlers-Reference)** — Reference for all **6 reusable multi-state custom handlers** (`archmage_lift_off`, `blood_mage_phoenix`, `shadow_hunter_ward`, `warden_restoration`, `succubus_skulls`, `defiladed_destructor`).

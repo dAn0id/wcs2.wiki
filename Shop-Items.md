@@ -1,11 +1,12 @@
 # Shop Items
 
-**WCS2** ships with **18 shop items** (`v2.0.0`), purchased with in-game CS2 cash (`$`).
+**WCS2** ships with **18 shop items** (`v2.1.0`), purchased with in-game CS2 cash (`$`).
 
 - Open the shop menu with **`!shop`** (or **`!shopmenu`**) — currently buyable items are automatically sorted to the top, while owned, limit-capped, or unaffordable items move to the bottom.
 - Quick-buy directly from chat with **`!shop <item>`** (e.g. `!shop boots`, `!shop tome`, `!shop plate`).
 - Re-purchase your previous non-instant items with **`!rebuy`** or enable **Auto-Buy on Spawn** inside `!shop` / `!settings`.
-- Inspect item descriptions in chat with **`!shopinfo`**.
+- Inspect all item descriptions with **`!shopinfo`** or inspect a single item's full details with **`!shopinfo <item>`**.
+- Gift an item to a teammate with **`!gift`** (2-stage menu) or **`!gift <teammate> <item>`** when `shop_gift_enabled` is enabled in `configs/wcs.json` (max 1 gift per payer per round).
 
 > **Duration rules:**
 > - **Until Death** items persist across rounds as long as you stay alive and are eligible for `!rebuy` / Auto-Buy.
