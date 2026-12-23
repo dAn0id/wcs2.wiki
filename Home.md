@@ -2,7 +2,7 @@
 
 Choose a race, spend skill points and carry your progress across matches. WCS2 includes **20 races, 83 skills and 18 shop items** for Linux x64 dedicated servers.
 
-[Install over SSH](SSH-Setup) · [Upgrade to 3.2.0](Upgrading-to-3.0) · [Release files](https://github.com/dAn0id/wcs2/releases/latest) · [Screenshots](Screenshots)
+**[Official website](https://wcs2.org/)** · [Install over SSH](SSH-Setup) · [Upgrade to 3.2.0](Upgrading-to-3.0) · [Release files](https://github.com/dAn0id/wcs2/releases/latest) · [Screenshots](Screenshots)
 
 <p>
   <a href="https://github.com/dAn0id/wcs2/wiki/Skill-Effects"><img width="32%" src="https://raw.githubusercontent.com/dAn0id/wcs2/main/assets/screenshots/previews/teleport.webp" alt="Human Alliance teleport"></a>

@@ -1,5 +1,6 @@
 ### WCS2 · 3.2.0
 
+- [Official website · wcs2.org](https://wcs2.org/)
 - [Home](Home)
 - [Install over SSH](SSH-Setup)
 - [Manual installation](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md)
