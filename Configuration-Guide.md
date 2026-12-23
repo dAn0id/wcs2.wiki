@@ -8,7 +8,7 @@ WCS Admin edits only the selected setting and preserves comments and custom keys
 
 **Audio settings** in `!wcsadmin` control `ultimate_ready_sound` and `skill_sounds` (both on by default) and `skill_sound_volume` (100%). Players can mute either category in `!settings` or choose a personal volume. Server switches take priority.
 
-- **WCS Admin:** Open **WCS2 Updates** to check GitHub. Panorama refreshes the status automatically. **Compare Default Configs** lists differences. Confirm a single file to install it or replace local edits, or select **Cancel** to return. These actions require root permissions.
+- **Root admins:** Open **WCS2 Updates** to check GitHub. Panorama refreshes the status automatically. **Compare Default Configs** lists differences. Confirm a single file to install it or replace local edits, or select **Cancel** to return. These actions require root permissions.
 
 - **Safe Updates & Patching:** Starting with 3.0.4, the first plugin load after a version change adds missing top-level keys to `configs/wcs.json`. Existing values and comments remain intact. WCS2 records the last successfully checked version in `configs/.wcs-config-version`. If a check fails it is retried at the next plugin load. Ordinary restarts of the same version skip successful checks. Root Admins and server console / RCON can install or update shipped default races and `items.json` on demand via `!wcsadmin` -> **`Compare Default Configs`** or **`wcs_sync_defaults [list|patch|all|<file>]`**. Running **`wcs_sync_defaults patch`** safely appends missing top-level default keys into `configs/wcs.json` while preserving comments, formatting, and existing values (backing up to `wcs.json.bak` first with automatic rollback on validation failure). `SaveConfig` also writes an atomic `wcs.json.bak` snapshot before overwriting a valid `wcs.json`.
 - **Live Reload & Dry-Run Validation:** Run **`wcs_reload validate`** first to dry-run `wcs.json`, `gamedata.json`, `items.json`, and `races/*.json` in a disposable registry — reporting skipped/malformed files, unknown primitives/handlers, and clamped values with exact file/field paths without mutating live state or player sessions. Apply changes live without restarting via **`wcs_reload`** in the server console / RCON (or as a WCS Admin). If a file contains a JSON syntax error during `wcs_reload`, `WCS2` logs the error and keeps the previous valid config active.
@@ -21,6 +21,7 @@ WCS Admin edits only the selected setting and preserves comments and custom keys
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
+| `telemetry_enabled` | `bool` | `true` | Report server statistics every five minutes. Set to `false` and run `wcs_reload` to opt out. |
 | `default_race` | `string` | `"undead_scourge"` | Race key assigned to brand-new players (and fallback if a player's saved race was removed). |
 | `database_file` | `string` | `"wcs2.sqlite"` | SQLite database filename created inside `plugins/WCS2/data/`. Uses WAL mode (`synchronous=NORMAL`, `busy_timeout=5000`). |
 | `database_backup_keep` | `int` | `5` | Number of `wcs_db_backup` snapshots retained next to the database (`>= 1`; oldest matching backups are pruned first). |
@@ -99,9 +100,12 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 | `unlock_race_notification` | `bool` | `true` | Notifies players in chat when leveling up unlocks a higher-tier race. |
 | `default_menu_type` | `string` | `"wasd"` | Classic fallback renderer only. Values are `wasd`, `html`, `chat` and `console`. Panorama opens by default. |
 | `allow_inspect_ultimate_bind` | `bool` | `true` | Allow opt-in activation with the Inspect key (default F) once per press outside menus. |
-| `ultimate_notifications` | `string` | `"infobox"` | Skill feedback mode (`infobox`, `chat`, `off`). Off suppresses passive alerts. Direct key presses still receive feedback. The live HUD replaces the passive ultimate-ready notification and sound. |
+| `ultimate_ready_sound` | `bool` | `true` | Allow the personal ultimate ready chime independently of text notifications. |
+| `skill_sounds` | `bool` | `true` | Allow skill effects and ability feedback sounds. Players can mute them in `!settings`. |
+| `skill_sound_volume` | `int` | `100` | Default skill volume in percent. Personal choices range from 0 to 100 in steps of 10. |
+| `ultimate_notifications` | `string` | `"infobox"` | Skill feedback mode (`infobox`, `chat`, `off`). Off suppresses passive alerts. Direct key presses still receive feedback. The live HUD replaces the passive text alert. The chime has a separate switch. |
 | `damage_numbers_size` | `float` | `100` | Server-wide font size from 1 to 250. Choose **!wcsadmin > Admin Settings > Damage Number Size** for 28 (legacy), 50, 75, 100, 125, 150, 200 or 250. Changes apply on the next hit. Run `wcs_reload` after manual edits. |
-| `damage_numbers_enabled` | `bool` | `true` | Show floating damage to the attacker. Toggle globally in **!wcsadmin > Admin Settings > Damage Numbers**. Players can opt out under **!settings** until plugin restart. Disable standalone DmgNumbers to avoid duplicates. |
+| `damage_numbers_enabled` | `bool` | `true` | Show floating damage to the attacker. Critical damage is gold and healing numbers are green. Toggle globally in **!wcsadmin > Admin Settings > Damage Numbers**. Players can opt out under **!settings** until plugin restart. Disable standalone DmgNumbers to avoid duplicates. |
 | `kill_recap_enabled` | `bool` | `true` | Enable the post-death recap. Per-player settings control visibility and duration (3, 5, 7, 10 or 15 seconds). Respawn clears the Panorama recap. Classic fallback uses center HTML. |
 | `shop_gift_enabled` | `bool` | `false` | Enables opt-in shop item gifting via `!gift` (2-stage menu or `!gift <teammate> <item>` shortcut; max 1 gift per payer per round). |
 | `use_native_trace` | `bool` | `true` | Enables native Source 2 `TraceShape` collision tracing for teleport/prop placement. Set to `false` (+ `wcs_reload`) as an instant kill-switch to use the physics-based Dash-Teleport fallback (`wcs_tracetest` also respects this kill-switch). See [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing). |
@@ -166,7 +170,7 @@ Required XP for the next race level is `xp_interval * max(1, current_level)`.
 - **`!shop [item]`**, **`!shopinfo [item]`**, **`!rebuy`** & **`!gift [player] [item]`**: `!shop` stays flat with currently buyable items sorted first and unavailable items at the bottom; `!shop <query>` quick-buys a unique matching item directly; `!shopinfo <query>` inspects one item's full details in chat; `!rebuy` (or `>> Rebuy Last Items` in `!shop`) re-purchases your last non-instant shop items, **Shop Auto-Buy** in `!shop` or `!settings` automatically rebuys on spawn, and `!gift` (when `shop_gift_enabled` is `true`) gifts a shop item to a teammate.
 - **`!quest`**, **`!predict [t|ct]`** (`!twin` / `!ctwin`) & **`!wcssession`**: `!quest` displays today's Daily Multi-Objective Quest progress (paired with a 5-second round-start HTML toast when `daily_quest_xp > 0`); `!predict` / `!twin` / `!ctwin` lets dead players and spectators lock one round-winner prediction per round (when `prediction_xp > 0`); `!wcssession` shows your personal map-session kills, deaths, K/D, XP earned, and level-ups.
 - **`!myraceinfo`** / **`!raceinfo [name]`**: Displays race skills along with your persistent per-race **Mastery Tier** (Bronze / Silver / Gold) and kill progress.
-- **`!settings` / `!wcssettings`** saves Inspect activation, notifications, sounds, recap visibility and duration, auto-buy, spawn text and spectator information. Classic style is available during fallback. Only WASD shows the confirmation key.
+- **`!settings` / `!wcssettings`** saves Inspect activation, notifications, sounds, [skill volume and effect quality](Skill-Effects), recap visibility and duration, auto-buy, spawn text and spectator information. Classic style is available during fallback. Only WASD shows the confirmation key.
 
 ---
 
@@ -176,7 +180,7 @@ Controls how `Source2TraceEngine` resolves `libserver.so` symbols on Linux x64 (
 
 ---
 
-## 4. `shared/CS2MenuManager/config.toml` — Menu Controls
+## 4. `shared/CS2MenuManager/config.toml` — Classic fallback controls
 
 `CS2MenuManager` stores its global menu config outside the `WCS2` folder at `game/csgo/addons/counterstrikesharp/shared/CS2MenuManager/config.toml`. `WCS2` automatically reloads it on startup and on `wcs_reload`.
 
@@ -203,12 +207,16 @@ The footer hint at the bottom of `WasdMenu` uses `[Lang.en] SelectKey = "{0} - S
 
 ## 5. `configs/admins.json` — Admin Permission Tiers
 
+The [SSH wizard](SSH-Setup#admin-access) can grant access during installation or later through **Admin setup only**. Check the selected SteamID64 before choosing a role. Test access in game with `!wcsadmin`.
+
 CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/admins.json`):
 
 | Tier | How to Grant | Permissions |
 | --- | --- | --- |
 | **WCS Admin** | `@wcs/admin` flag in `admins.json` | Player management in `!wcsadmin` (XP, levels, bank levels, force race change, skill reset, Admin Settings, Validate Configs Dry-Run), `wcs_reload [validate]`, `wcs_playerinfo`, `wcs_top`, `wcs_list_races`, `wcs_list_items`, `wcs_give_xp`, `wcs_give_bank`, `wcs_set_race`, `wcs_set_level`, `wcs_set_bank`, `wcs_reset_skills`, `wcs_export_race`, `wcs_dump_player` |
-| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install), **`Compare Default Configs`** (`wcs_sync_defaults [list|patch|all|<file>]`), **`Backup SQLite Database`** (`wcs_db_backup`), **`XP Multiplier Event`** (`wcs_xp_multiplier`), `wcs_race_stats [csv|reset]`, `wcs_admin_log`, `wcs_status`, `wcs_forget_player`, `wcs_export_player`, and `wcs_tracetest` |
+| **Root Admin** | `@css/root` flag in `admins.json` **or** SteamID64 in `configs/wcs.json` (`admin_steam_ids`) | All WCS Admin permissions **plus** exclusive access to **WCS2 In-Game Updates** (`WCS2 Updates`, update alert on team join, `wcs_update_check`, `wcs_update` / `wcs_update_install`, download & install), **`Compare Default Configs`** (`wcs_sync_defaults [list\|patch\|all\|<file>]`), **`Backup SQLite Database`** (`wcs_db_backup`), **`XP Multiplier Event`** (`wcs_xp_multiplier`), `wcs_race_stats [csv\|reset]`, `wcs_admin_log`, `wcs_status`, `wcs_forget_player`, `wcs_export_player`, and `wcs_tracetest` |
+
+Root admins can also use [`!rifttest list`](Skill-Effects#try-a-skill-effect) in game while alive. See [the admin menu and updater](Screenshots#administration).
 
 ### Admin & Maintenance Console Commands (Server Console / RCON / Admin)
 
@@ -234,7 +242,7 @@ CounterStrikeSharp admin flags (`game/csgo/addons/counterstrikesharp/configs/adm
 | `wcs_admin_log [n]` | Root Admin / Console / RCON | Displays the latest `n` entries from the local SQLite `admin_log` audit table. |
 | `wcs_db_backup` | Root Admin / Console / RCON | Flushes pending writes (aborting safely if flush cannot be confirmed) and creates a consistent timestamped online SQLite backup (`wcs2.backup-<UTC>.sqlite` via `VACUUM INTO`) next to the database, pruning older snapshots beyond `database_backup_keep` (default `5`). |
 | `wcs_race_stats [csv\|reset]` | Root Admin / Console / RCON | Prints per-race balance statistics (picks = human spawns, human-vs-human kills/deaths/K-D; bots/suicides/world deaths excluded) from the local SQLite `race_stats` table, exports as CSV (`csv`), or clears counters (`reset`). |
-| `wcs_hud_status` | Server console | Check the HUD and menu entities, race and skill counts, current menus and clicks. |
+| `wcs_hud_status [race_key]` | Root Admin / Console / RCON | Check particle precache requests, HUD and menu state, race and skill counts, and clicks. Use `wcs_hud_status human_alliance` to inspect skill names and icons. |
 | `wcs_update stable` / `wcs_update preview` | Root Admin / Console / RCON | Explicit channel switch. Preview requires a published pre-release. See [upgrade instructions](Upgrading-to-3.0). |
 | `wcs_update_check` | Root Admin / Console / RCON | Triggers an immediate async GitHub release check. |
 | `wcs_update` / `wcs_update_install` | Root Admin / Console / RCON | Checks GitHub (if no fresh update check is cached), downloads, enforces mandatory `SHA256SUMS.txt` verification, atomically installs the latest `WCS2` release (preserving `configs/` and `data/`), and triggers hot-reload. |

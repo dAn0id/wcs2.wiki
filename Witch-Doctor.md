@@ -84,4 +84,6 @@ Drain up to 3-5 nearby enemies (325-500u) for 8-20 dmg each; gain temp HP and +3
 
 ← [Succubus Hunter](Succubus-Hunter) · [All Races](Races) · [Cryomancer](Cryomancer) →
 
-*Generated from `configs/races/witch_doctor.json` (WCS2 v2.0.0). Server admins may customize values.*
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/witch_doctor.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+
+Use `!skillpreview witch_doctor` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.

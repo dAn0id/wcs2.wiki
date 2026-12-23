@@ -78,11 +78,12 @@ Start CS2 and run these commands in the **server console**.
 meta list
 css_plugins list
 wcs2_version
+mm_extra_addons
 wcs_hud_status
 wcs_reload validate
 ```
 
-Check for CounterStrikeSharp, MultiAddonManager and WCS2. Join the server and open **!wcs** and **!settings**. See [Panorama setup](Panorama-HUD-and-Menus) if the interface is missing.
+Check for CounterStrikeSharp, MultiAddonManager and WCS2. Join and check **!wcsadmin** if you granted access, then test **!wcs** and **!settings**. See [Panorama setup](Panorama-HUD-and-Menus) if the interface is missing.
 
 ## Recovery and maintenance
 

@@ -61,8 +61,26 @@ Teleport to your crosshair (6-2.5s cooldown).
 
 - Collision-safe Source 2 hull-traced teleport
 
+## Human Rift
+
+Teleport shows a flash at the departure point and a portal with sparks at the destination. Root admins can preview both with `!rifttest teleport`. See [gameplay screenshots](Screenshots#gameplay).
+
+For custom races, merge the following fields into the `teleport` action's `params` object. Keep existing range and cooldown settings.
+
+```json
+{
+  "mode": "safe",
+  "effect_preset": "human_rift",
+  "sound": "Player.GhostKnifeSwish"
+}
+```
+
+The original `human_alliance` / `teleport` combination selects the preset automatically in safe mode if the field is missing. This also covers preserved race files from older installations.
+
 ---
 
 ← [Archmage Proudmoore](Archmage-Proudmoore) · [All Races](Races) · [Night Elf](Night-Elf) →
 
-*Generated from `configs/races/human_alliance.json` (WCS2 v2.0.0). Server admins may customize values.*
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/human_alliance.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+
+Use `!skillpreview human_alliance` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.

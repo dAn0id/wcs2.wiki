@@ -1,9 +1,11 @@
 # Standard Races
 
-**WCS2** ships with **20 standard races** and **83 skills** (`v3.0.0`).
+**WCS2** ships with **20 standard races** and **83 skills** (`v3.2.0`).
 Use `!changerace` (`!cr`) to pick a race, `!spendskills` (`!spend`) to allocate skill points, `!myinfo <race>` to inspect your progress on any race, and `!wcstop <race>` to view a race's Top 10 leaderboard.
 
 > **Unlock Requirement** is your **Total Level** across all races (preserved across `!prestige`).
+
+[Race selection screenshots](Screenshots#player-menus) · [Skill effects by race](Skill-Effects#effect-names-by-race)
 
 ## Starter Races (Level 0)
 
@@ -47,4 +49,4 @@ Use `!changerace` (`!cr`) to pick a race, `!spendskills` (`!spend`) to allocate 
 
 ---
 
-*All race stats are generated directly from the bundled `configs/races/*.json` templates (`WCS2 v2.0.0`). Server admins can customize any race or disable individual races with `"enabled": false`.*
+*Race stats refer to the [bundled 3.2.0 templates](https://github.com/dAn0id/wcs2/tree/v3.2.0/src/WCS2/configs/races). Server admins can customize any race or disable individual races with `"enabled": false`.*

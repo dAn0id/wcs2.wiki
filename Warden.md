@@ -64,4 +64,6 @@ Restore health below 175 HP (stronger at low HP).
 
 ← [Crypt Lord](Crypt-Lord) · [All Races](Races) · [Barbarian](Barbarian) →
 
-*Generated from `configs/races/warden.json` (WCS2 v2.0.0). Server admins may customize values.*
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/warden.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+
+Use `!skillpreview warden` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.

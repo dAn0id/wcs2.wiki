@@ -1,10 +1,16 @@
-### WCS2 Wiki
+### WCS2 · 3.2.0
 
-- **[Install WCS2 over SSH](SSH-Setup)**
+- [Home](Home)
+- [Install over SSH](SSH-Setup)
+- [Manual installation](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md)
+- [Upgrade and rollback](Upgrading-to-3.0)
+- [Set up admin access](SSH-Setup#admin-access)
 
-- **[Home](Home)**
-- **[Upgrade to 3.0](Upgrading-to-3.0)**
-- **[Panorama HUD and Menus](Panorama-HUD-and-Menus)**
+### Players
+
+- [Screenshots](Screenshots)
+- [Panorama HUD and menus](Panorama-HUD-and-Menus)
+- [Skill effects and sound](Skill-Effects)
 - **[Shop Items (18)](Shop-Items)**
 - **[Standard Races (20)](Races)**
   - [Archmage Proudmoore](Archmage-Proudmoore)
@@ -27,14 +33,18 @@
   - [Undead Scourge](Undead-Scourge)
   - [Warden](Warden)
   - [Witch Doctor](Witch-Doctor)
-- **Custom Races & Skills**
-  - [Creating Custom Races](Creating-Custom-Races)
-  - [Skill Primitives Reference](Skill-Primitives-Reference)
-  - [Custom Handlers Reference](Custom-Handlers-Reference)
-- **Administration & Development**
-  - [Configuration Guide](Configuration-Guide)
-  - [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing)
-  - [Building from Source](Building-from-Source)
+
+### Custom races and skills
+
+- [Creating Custom Races](Creating-Custom-Races)
+- [Skill Primitives Reference](Skill-Primitives-Reference)
+- [Custom Handlers Reference](Custom-Handlers-Reference)
+
+### Administration and development
+
+- [Configuration Guide](Configuration-Guide)
+- [Troubleshooting Native Tracing](Troubleshooting-Native-Tracing)
+- [Building from Source](Building-from-Source)
 
 ---
 

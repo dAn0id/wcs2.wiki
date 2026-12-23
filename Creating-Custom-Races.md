@@ -6,6 +6,8 @@ Server administrators can create new races (or edit existing ones) purely in JSO
 
 ## Skill icons and cooldowns
 
+[View the skill allocation menu](Screenshots#player-menus) · [Test particle effects](Skill-Effects) · [Use the Human Rift preset](Human-Alliance#human-rift)
+
 Expand **Skill Icon** on a skill card. Automatic selects the built-in artwork or derives an icon from the first action and trigger. A manual selection writes an optional field such as `"icon": "flame"` on the skill, alongside `key` and `trigger`. The same icon appears in the skill bar and point allocation menu. Choose Automatic to remove the override. Invalid keys fall back to automatic artwork.
 
 All 37 images are bundled with the editor and [Workshop add-on](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356). Use `PlayerAbility` or `PlayerUltimate` with per-level `cooldowns` in seconds. Keep skill keys unique. Five or six skills fit on one bar. Larger lists cycle every six seconds. Test a race with `!skillpreview race_key` after validation and reload.

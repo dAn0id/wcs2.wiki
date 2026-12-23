@@ -66,4 +66,6 @@ Place up to 3 wards: 10-20 DPS + slow ('ability' bind).
 
 ← [Orcish Horde](Orcish-Horde) · [All Races](Races) · [Undead Scourge](Undead-Scourge) →
 
-*Generated from `configs/races/shadow_hunter.json` (WCS2 v2.0.0). Server admins may customize values.*
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/shadow_hunter.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+
+Use `!skillpreview shadow_hunter` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.

@@ -1,23 +1,52 @@
-# WCS2 Panorama HUD and skill allocation (3.2.0)
+# Panorama HUD and menus
 
-Use `!settings` to adjust effect quality and sound independently. Nearby skill sounds fade to silence at 800 units. High uses engine visibility, Medium limits effects to 1,000 units, Low to 450 and Off hides WCS2 beams and particles. See the [two-player test](https://github.com/dAn0id/wcs2/blob/main/hud/Skill-Effects.md).
+[See the menus](Screenshots#player-menus) · [Effects and audio](Skill-Effects) · [Server setup](#server-setup)
 
-Workshop item 3861001356 supplies both HUD and particle resources. The shared layout reported by `wcs_hud_status` is now `panorama/layout/custom_game/wcs2_hud.xml` for every race. The same Workshop item still supports 3.0.0. Restart CS2 if the client has cached older assets.
+## Play with the skill bar
 
-Install [MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager/releases) and add the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) to `mm_extra_addons` and remove just that ID from `mm_client_extra_addons` in `game/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`. See [configuration examples for new and existing servers](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md#configure-multiaddonmanager). Preserve existing IDs in a comma-separated list. Apply the same setting to the running server and reconnect. Verify with `meta list`, `mm_extra_addons` and `wcs_hud_status`.
+Open `!wcs` for the main menu. The bar shows your active race, level, race prestige and XP progress. Chat and the scoreboard show total prestige across all races.
 
-All active races now use their configured skills in order. Up to six slots fit on one bar. Longer lists rotate every six seconds. Unknown skills use their configured name and an icon based on the action or trigger. No extra Workshop upload is needed for custom races. Use `!skillpreview [race_key]` for a 15-second sample without changing progression, or `!orcpreview` for Orcish Horde. The sample uses illustrative ranks and simulated ability and ultimate timers. Live play uses actual ranks and cooldowns.
+- **Skill ranks** appear in the corner of each tile. A highlight marks an upgrade and a special border marks a maxed skill.
+- **Cooldowns** appear over the icon. Abilities and ultimates count down independently. A highlight marks ultimate readiness. The ready chime has its own switch.
+- **Position** can be changed between bottom right and bottom center for the session. A 1.5-second preview shows the new location.
+- **More than six skills** are shown in rotating groups every six seconds. Five-skill and six-skill races fit on one bar.
 
-Open the Panorama main menu with `!wcs`. The HUD position button switches between bottom right (default) and bottom center for your session. Each click previews the new position for 1.5 seconds. The bar shows active race prestige and level. The scoreboard and chat show total prestige across races. All WCS menus use Panorama by default, including settings and admin tools. Only classic settings show the saved fallback style. Old interface preferences no longer override Panorama.
+## Spend skill points
 
-If the server detects a menu layout, rendering or input capture failure, WCS2 falls back to classic menus for that player until reconnect or map change. If the click listener cannot register, classic menus are used until plugin reload. Inactivity never switches the interface. Missing or broken client assets can go undetected when the server layout and cursor remain valid.
+Open `!spendskills` or `!spend`. Select **+1** to spend a point or **Spend Evenly** to distribute available points. **Refund Point** opens the refund menu. Close a Panorama menu with the upper-right button or `!wcsclose`. Escape opens CS2's own menu.
 
-Use `!spendskills` or `!spend` for the interactive skill menu. Each +1 button spends one real point. Spend evenly distributes available points. Refund opens the skill refund menu. Close with the top-right button or `!wcsclose`. Escape opens the native CS2 menu. Player menus release the mouse after 30 seconds of inactivity. Restart CS2 after Workshop updates.
+[![Human Alliance skill ranks and descriptions](https://raw.githubusercontent.com/dAn0id/wcs2/main/assets/screenshots/previews/spend-skills.webp)](Screenshots#player-menus)
 
-Build the Panorama resources with `./hud/build.ps1 -Cs2 '<CS2 installation folder>'` on Windows with Workshop Tools. Package only the compiled panorama subtree under game/csgo_addons/wcs2_preview into the Workshop VPK. Restart the client after asset updates.
+## Personal settings
 
-See the [upgrade guide](https://github.com/dAn0id/wcs2/wiki/Upgrading-to-3.0) before switching from a preview with `wcs_update stable`. To stop the Workshop download as well, remove only 3861001356 from the live and persistent client addon list.
+Open `!settings` to change [effect visibility and audio](Skill-Effects), enable Inspect activation where allowed, or adjust notifications. Kill Recap can be disabled or shown for 3, 5, 7, 10 or 15 seconds. The default is 7 seconds. Respawning closes the recap.
 
-Panorama notifications fade out automatically. In `!settings`, toggle Kill Recap and select 3, 5, 7 (default), 10 or 15 seconds. The recap closes on respawn. Skills and daily quests use a separate notification panel. The live skill HUD replaces the passive ultimate-ready alert. Update Workshop item 3861001356 and restart CS2 to load the new panels.
+Panorama is the default interface. Technical failures can activate classic menus. The classic menu style appears only during fallback, and the confirmation key applies to WASD navigation. Reading a menu without clicking does not trigger fallback.
 
-In the offline race builder, expand Skill Icon to select artwork for the skill bar and skill allocation menu. Automatic omits the optional `icon` field. A manual selection such as `"icon": "flame"` overrides the artwork only. Unknown keys fall back to automatic selection. Both abilities and ultimates display independent cooldowns in the live HUD and sample countdowns in the preview.
+## Server setup
+
+The [recommended SSH installer](SSH-Setup) configures the Workshop mount. For manual setup, install [MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager/releases) and edit `game/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`.
+
+If [WCS2](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) is the only Workshop add-on, use these lines.
+
+```cfg
+mm_extra_addons "3861001356"
+mm_client_extra_addons ""
+```
+
+**Already using other add-ons?** Keep every other ID. Move only `3861001356` to the shared list so the server can precache particles. See the [before and after example](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md#configure-multiaddonmanager). Restart the server and reconnect. Players normally receive the add-on when joining without subscribing manually.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| No menus or skill bar | Run `meta list`, `css_plugins list` and `mm_extra_addons` in the server console. Verify MultiAddonManager and WCS2 are loaded and the shared list contains the ID once. |
+| Server reports ready but the client shows nothing | `wcs_hud_status` should report `panorama/layout/custom_game/wcs2_hud.xml`. This cannot confirm client rendering. Restart the client and reconnect. Workshop approval or cached files can delay updates. |
+| Classic menus appeared unexpectedly | A detected layout, rendering or input failure can trigger fallback until reconnect or map change. A failed click listener registration requires a plugin reload. |
+| Menus work but effects are missing | Check the shared mount and restart the server after changing it. Check personal effect quality and follow the [two-player test](Skill-Effects#two-player-test). |
+
+## Custom races
+
+Use `!skillpreview human_alliance` or `!orcpreview` for a 15-second preview with sample ranks and cooldowns. Live play uses actual ranks and timers. To test your own race, substitute its key.
+
+The [race builder](Creating-Custom-Races) offers automatic icons and manual overrides such as `"icon": "flame"`. Custom races can use the existing artwork without a new Workshop upload.

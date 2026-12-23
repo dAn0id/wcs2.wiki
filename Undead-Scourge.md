@@ -62,4 +62,6 @@ Reduce gravity to 92-35% for high jumps.
 
 ← [Shadow Hunter](Shadow-Hunter) · [All Races](Races) · [Blood Mage](Blood-Mage) →
 
-*Generated from `configs/races/undead_scourge.json` (WCS2 v2.0.0). Server admins may customize values.*
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/undead_scourge.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+
+Use `!skillpreview undead_scourge` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.

@@ -70,4 +70,6 @@ Swap places with the enemy in your crosshair (750-1450u, 26-12s CD) and face the
 
 ← [Cyclone Strike Monk](Cyclone-Strike-Monk) · [All Races](Races) · [Archon Sorcerer](Archon-Sorcerer) →
 
-*Generated from `configs/races/trickster.json` (WCS2 v2.0.0). Server admins may customize values.*
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/trickster.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+
+Use `!skillpreview trickster` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.
