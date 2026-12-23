@@ -24,7 +24,7 @@ When started as root the wizard asks before permanently switching to the owner o
 
 Use an interactive terminal such as PuTTY with `curl` and CA certificates installed. The [shell launcher](https://github.com/dAn0id/wcs2/blob/main/setup.sh) checks for Python 3.9+ and offers to install it on supported systems. Only that package installation may need `sudo`. You can review the [wizard](https://github.com/dAn0id/wcs2/blob/main/setup.py) before running it.
 
-1. Press **Enter** for Recommended to check Metamod, CounterStrikeSharp with .NET 10, CS2MenuManager, MultiAddonManager and WCS2. Use **C** for Custom, then the **arrow keys** and **Space** to select components.
+1. Choose a [shared MultiAddonManager profile](#shared-multiaddonmanager-profiles). Press **Enter** to keep Preserve, then **Enter** for Recommended to check Metamod, CounterStrikeSharp with .NET 10, CS2MenuManager, MultiAddonManager and WCS2. Use **C** for Custom, then the **arrow keys** and **Space** to select components.
 2. Confirm the download. Review the file changes and type **INSTALL** to apply them.
 3. Optionally configure admin access as described below.
 4. Start CS2. Check `meta list`, `css_plugins list` and `wcs_hud_status` in the server console. Join and type `!wcsadmin` if you configured admin access, or `!wcs` to check Panorama.
@@ -32,6 +32,45 @@ Use an interactive terminal such as PuTTY with `curl` and CA certificates instal
 The wizard registers [Workshop item 3861001356](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) in `mm_extra_addons` for the server and clients. Players normally receive the HUD and particles when they connect.
 
 The launcher supports apt-get, dnf, pacman and zypper. Only package management uses sudo when needed. On restricted hosts ask an administrator to install Python first. System package changes are separate from WCS2 rollback.
+
+## Shared MultiAddonManager profiles
+
+WCS2 and [CS2-AdvancedAdmin](https://github.com/dAn0id/CS2-AdvancedAdmin) use the same `game/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`. Pick **Preserve** when another installer already configured the server. **Development** and **Production** change the following seven settings for every add-on on this server.
+
+| Setting | Preserve (default) | Development | Production |
+| --- | --- | ---: | ---: |
+| `mm_extra_addons_timeout` | Unchanged | 15 | 15 |
+| `mm_addon_connection_timeout` | Unchanged | 60 | 60 |
+| `mm_addon_mount_download` | Unchanged | 1 | 1 |
+| `mm_cache_clients_with_addons` | Unchanged | 0 | 1 |
+| `mm_cache_clients_duration` | Unchanged | 0 | 3600 |
+| `mm_block_disconnect_messages` | Unchanged | 1 | 1 |
+| `mm_addon_debug` | Unchanged | 1 | 0 |
+
+All three profiles register WCS2 `3861001356` once in `mm_extra_addons` and remove only that ID from `mm_client_extra_addons`. WCS2 keeps other IDs on their existing lists and never adds AdvancedAdmin `3861642963` on its own. If both are installed and no other items are present, the lists can look like this.
+
+```cfg
+mm_extra_addons "3861001356,3861642963"
+mm_client_extra_addons ""
+```
+
+In Custom mode, select **MultiAddonManager / WCS2** (option 7) to apply the profile. This is separate from installing the MultiAddonManager binaries (option 4). To change only the shared configuration, select option 7 alone. The wizard shows pending changes before you type **INSTALL**. Ambiguous settings require manual review.
+
+To preselect a profile, run `sh setup.sh install --game /srv/cs2/game --profile production` from a local checkout. This remains interactive. Omit the flag for the profile menu. The in-game updater migrates only existing WCS2 registrations and leaves the shared profile settings alone.
+
+## Diagnose Workshop downloads
+
+Run the following command from a checkout with Python 3.9 or newer. Substitute the server path and a current CS2 console log. The diagnostic runs without changing server files or starting the game.
+
+```sh
+python3 -I setup.py doctor --game /srv/cs2/game --profile development --console-log /path/to/console.log
+```
+
+Omit `--profile` to accept any shared settings. Use `--profile production` or `--profile development` to check the seven values. Without `--console-log`, the command checks installation files and registration only. The optional log check reads the last 4 MiB and looks for the WCS2 search path and unresolved failures.
+
+Before Steam login, a download can fail to start. MultiAddonManager retries after login. The diagnostic tracks each Workshop ID separately. A later **started** event clears the initial start failure. Only **completed** confirms a successful download in the supplied log. An unrelated ID cannot clear the failure.
+
+With `mm_addon_mount_download 1`, MultiAddonManager requests downloads on mount. Steam determines which version it delivers. An already installed add-on may update without an automatic map reload. Restart CS2 and reconnect to verify changes with `wcs_hud_status` and `!wcs`.
 
 ## Admin access
 
@@ -58,7 +97,7 @@ For the full checklist use at least 68 columns and 19 rows. Small terminals and 
 | 4 | MultiAddonManager 1.7.5 for SteamRT3 |
 | 5 | WCS2 3.2.0 Linux x64 |
 | 6 | Register Metamod before Game csgo in gameinfo.gi |
-| 7 | Move Workshop item 3861001356 to mm_extra_addons while keeping other IDs |
+| 7 | Register WCS2 in mm_extra_addons and apply the chosen shared settings |
 
 For SteamRT4, install the matching [MultiAddonManager build](https://github.com/Source2ZE/MultiAddonManager/releases) separately and skip option 4.
 
