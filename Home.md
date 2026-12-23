@@ -4,13 +4,18 @@ Choose a race, spend skill points and carry your progress across matches. WCS2 i
 
 **[Official website](https://wcs2.org/)** · [Install over SSH](SSH-Setup) · [Upgrade to 3.2.0](Upgrading-to-3.0) · [Release files](https://github.com/dAn0id/wcs2/releases/latest) · [Screenshots](Screenshots)
 
+<p align="center">
+  <a href="https://youtu.be/yRFQyK-6vAw"><img width="640" src="https://i.ytimg.com/vi/yRFQyK-6vAw/maxresdefault.jpg" alt="Watch the official WCS2 gameplay teaser on YouTube"></a><br>
+  <a href="https://youtu.be/yRFQyK-6vAw"><strong>▶ Watch the official gameplay teaser on YouTube</strong></a>
+</p>
+
+## Play
+
 <p>
   <a href="https://github.com/dAn0id/wcs2/wiki/Skill-Effects"><img width="32%" src="https://raw.githubusercontent.com/dAn0id/wcs2/main/assets/screenshots/previews/teleport.webp" alt="Human Alliance teleport"></a>
   <a href="https://github.com/dAn0id/wcs2/wiki/Panorama-HUD-and-Menus"><img width="32%" src="https://raw.githubusercontent.com/dAn0id/wcs2/main/assets/screenshots/previews/spend-skills.webp" alt="Spend skill points"></a>
   <a href="https://github.com/dAn0id/wcs2/wiki/Screenshots"><img width="32%" src="https://raw.githubusercontent.com/dAn0id/wcs2/main/assets/screenshots/previews/spiked-carapace.webp" alt="Spiked Carapace in action"></a>
 </p>
-
-## Play
 
 | I want to… | Start here |
 | --- | --- |
