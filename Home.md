@@ -21,6 +21,8 @@ Choose a race, spend skill points and carry your progress across matches. WCS2 i
 
 ## Run a server
 
+**[List your server on wcs2.org](Configuration-Guide#community-server-listing)** — Keep telemetry enabled (the default) so players can find your public server in the community server list.
+
 - **New installation** — The [SSH wizard](SSH-Setup) finds server directories, checks dependencies and can grant admin access. [Manual setup](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md) is available for managed hosts.
 - **Existing installation** — [Back up and upgrade](Upgrading-to-3.0) before changing versions. Check the [Workshop mount](Panorama-HUD-and-Menus#server-setup) if menus or particles are missing.
 - **Administration** — Open `!wcsadmin` and use the [configuration and command reference](Configuration-Guide). See [native tracing diagnostics](Troubleshooting-Native-Tracing) for movement and collision issues.

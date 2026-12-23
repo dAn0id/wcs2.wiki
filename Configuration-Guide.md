@@ -4,7 +4,7 @@ All `WCS2` configuration files live under `game/csgo/addons/counterstrikesharp/p
 
 The bundled `wcs.json` now includes short English comments for every setting. WCS2 adds missing descriptions on upgrade and with `wcs_sync_defaults patch`. Existing inline notes take priority. Compact lines with several settings are left intact when a comment would hide another value.
 
-WCS Admin edits only the selected setting and preserves comments and custom keys. Set `"telemetry_enabled": false` to disable server statistics and run `wcs_reload`. Reporting defaults to on. The old nested enabled flag migrates automatically. The plugin uses automatic routing, a 300-second reporting interval, `telemetry_key.pkcs8` and `https://wcs2stats.tactical-waiting.com/api/v1/report`.
+WCS Admin edits only the selected setting and preserves comments and custom keys.
 
 **Audio settings** in `!wcsadmin` control `ultimate_ready_sound` and `skill_sounds` (both on by default) and `skill_sound_volume` (100%). Players can mute either category in `!settings` or choose a personal volume. Server switches take priority.
 
@@ -17,11 +17,27 @@ WCS Admin edits only the selected setting and preserves comments and custom keys
 
 ## 1. `configs/wcs.json` — Main Plugin Configuration
 
+### Community server listing
+
+Players can find public WCS2 servers on [wcs2.org](https://wcs2.org/). **Telemetry is on by default.** Keep the following setting in `configs/wcs.json` to participate. Password-protected servers are excluded from the public list.
+
+```json
+"telemetry_enabled": true
+```
+
+Set the value to `false` to opt out of both public listing and statistics reporting. After changing the setting, run `wcs_reload` in the server console or restart CS2.
+
+**If your server is missing**, check that it is public and run `wcs_telemetry_status`. Look for `enabled=true`, the last report time and any HTTP error. With telemetry enabled, `wcs_telemetry_report` requests a report without waiting for the next five-minute interval. A successful report does not guarantee an immediate website refresh.
+
+Reports use a stable server key. The public listing can show the server name, address, game port, map and player count. See [what WCS2 reports](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md#public-community-server-listing-and-statistics).
+
+The old nested switch migrates automatically. The plugin manages routing, the 300-second interval, `telemetry_key.pkcs8` and the endpoint `https://wcs2stats.tactical-waiting.com/api/v1/report`.
+
 ### Core & Identity
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `telemetry_enabled` | `bool` | `true` | Report server statistics every five minutes. Set to `false` and run `wcs_reload` to opt out. |
+| `telemetry_enabled` | `bool` | `true` | Enable [public listing on wcs2.org](#community-server-listing) and send server statistics every five minutes. |
 | `default_race` | `string` | `"undead_scourge"` | Race key assigned to brand-new players (and fallback if a player's saved race was removed). |
 | `database_file` | `string` | `"wcs2.sqlite"` | SQLite database filename created inside `plugins/WCS2/data/`. Uses WAL mode (`synchronous=NORMAL`, `busy_timeout=5000`). |
 | `database_backup_keep` | `int` | `5` | Number of `wcs_db_backup` snapshots retained next to the database (`>= 1`; oldest matching backups are pruned first). |
@@ -249,3 +265,5 @@ Root admins can also use [`!rifttest list`](Skill-Effects#try-a-skill-effect) in
 | `wcs_sync_defaults [list\|patch\|all\|<file>]` | Root Admin / Console / RCON | Lists pending `[NEW]`/`[UPDATED]` default configs (`list` / no args), patches missing top-level keys into `wcs.json` while preserving comments/values (`patch`, writes `wcs.json.bak` first), installs all pending defaults (`all`), or installs a specific default race / `items.json` from `defaults/configs/` and live-reloads `WCS2`. |
 | `wcs_tracetest` | Root Admin / Console / RCON | Runs a live Source 2 Line + Player-BBox Hull trace diagnostic self-test (respects the `use_native_trace` kill-switch). |
 | `wcs2_version` | Any / Console / RCON | Prints the currently running `WCS2` version. |
+| `wcs_telemetry_status` | Root Admin / Console / RCON | Show reporting state, last report and available error details. |
+| `wcs_telemetry_report` | Root Admin / Console / RCON | Request an immediate report when telemetry is enabled. |
