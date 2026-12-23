@@ -7,7 +7,7 @@ Restart CS2 after a mount change and reconnect. If the migration ran at startup,
 ### Before updating
 
 1. Keep CS2MenuManager installed for classic fallback. Check Metamod, CounterStrikeSharp 1.0.381+ with the .NET 10 runtime and CS2MenuManager 1.0.43+.
-2. Install [MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager/releases). Add [Workshop item 3861001356](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) to `mm_extra_addons` and remove just that ID from `mm_client_extra_addons` in `game/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`. Append the ID to existing comma-separated entries. Apply the same value to the running server or restart. Players receive the add-on when joining a correctly configured server.
+2. Install [MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager/releases). Add [Workshop item 3861001356](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) to `mm_extra_addons` and remove just that ID from `mm_client_extra_addons` in `game/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`. See [configuration examples for new and existing servers](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md#configure-multiaddonmanager). Append the ID to existing comma-separated entries. Apply the same value to the running server or restart. Players receive the add-on when joining a correctly configured server.
 3. Schedule a quiet period. Run `wcs_db_backup` on supported versions and keep a copy outside the plugin directory. For a full recovery point stop the server, copy the entire `plugins/WCS2/` folder including `configs/` and `data/`, then start it again. A live copy of the SQLite file alone may omit changes from its WAL.
 
 ### Install and verify
