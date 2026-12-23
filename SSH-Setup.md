@@ -6,7 +6,11 @@ Stop the target CS2 server and automatic restarts. Back up the server. Run the c
 
 The wizard uses the current directory if it is a CS2 server root or its `game` directory. Otherwise, it checks running CS2 processes and common installation locations, including home directories, `/srv`, `/opt`, and common hosting panel volumes. No particular server manager is required.
 
-Use the arrow keys to select a server and press Enter. Check the owner and full path before confirming. **RUNNING** means the wizard detected a live CS2 process. Stop it through your usual manager and rescan. Other entries show **WCS2** if the plugin DLL is present or **CS2** otherwise. The wizard never stops a server during discovery.
+Use the arrow keys to select a server and press Enter. The first line shows status, game port and hostname. The second shows the owner and installation path. Check the full path before confirming.
+
+The wizard reads the hostname and game port independently. Launch arguments of the matching CS2 process take priority, followed by AMP instance settings when present and then direct settings in `csgo/cfg/server.cfg`. **Unknown server** and **:?** indicate missing information. Runtime changes, external port mappings and settings loaded from other files may differ. The wizard makes no network queries to game servers.
+
+**RUNNING** means the wizard detected a live CS2 process. Stop it through your usual manager and rescan. Other entries show **WCS2** if the plugin DLL is present or **CS2** otherwise. The wizard never stops a server during discovery.
 
 The scan has time, depth and entry limits. For missing instances, select **Enter a game path manually**. Use a server root or a game directory containing both `csgo/gameinfo.gi` and `bin/linuxsteamrt64/cs2`. Leave the path blank to rescan.
 
