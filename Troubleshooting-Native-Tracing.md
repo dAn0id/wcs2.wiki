@@ -20,7 +20,7 @@ If any symbol cannot be resolved dynamically, `"auto"` falls back to `linux_sign
 
 ## 2. Automatic Self-Test & Verifying After a CS2 Dedicated Server Update
 
-Starting with **v1.7.2**, whenever `"use_native_trace"` is enabled, `WCS2` runs a **silent, lightweight once-per-map self-test** (`LineDown` + `HullClear` plausibility check) automatically at the first round start (`EventRoundStart`). If the probe fails, `WCS2` logs a warning, disables native tracing, and **automatically falls back to managed Dash-Teleport until `wcs_reload`**.
+With `use_native_trace` enabled, verification uses living T or CT players or bots. Empty servers wait for a spawn. The plugin checks alternative positions and retries before switching to Dash-Teleport. A switch after failed checks or a configuration reload triggers a server-wide chat notice. Individual retries stay silent. For `wcs_tracetest`, make sure a player or bot is alive on a playing team.
 
 You can also manually verify after updating CS2 by running **`wcs_tracetest`** in the server console / RCON (or as a Root Admin):
 

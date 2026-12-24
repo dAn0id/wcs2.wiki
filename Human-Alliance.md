@@ -34,7 +34,7 @@ Gain +15-50 bonus health on spawn.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Bonus HP** | +15 HP | +20 HP | +25 HP | +30 HP | +35 HP | +40 HP | +45 HP | +50 HP |
+| **Health change (HP)** | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 |
 
 ### 3. Bash
 
@@ -44,7 +44,7 @@ Gain +15-50 bonus health on spawn.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proc Chance** | 5% | 7% | 9% | 11% | 12% | 13% | 14% | 15% |
+| **Chance (%)** | 5 | 7 | 9 | 11 | 12 | 13 | 14 | 15 |
 
 - Freeze duration: **1s**
 
@@ -56,8 +56,8 @@ Teleport to your crosshair (6-2.5s cooldown).
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Cooldown** | 6s | 5.5s | 5s | 4.5s | 4s | 3.5s | 3s | 2.5s |
-| **Max Range** | 2000u | 2200u | 2500u | 3000u | 3500u | 4000u | 4500u | 5000u |
+| **Cooldown (s)** | 6.0 | 5.5 | 5.0 | 4.5 | 4.0 | 3.5 | 3.0 | 2.5 |
+| **Teleport · range (units)** | 2000 | 2200 | 2500 | 3000 | 3500 | 4000 | 4500 | 5000 |
 
 - Collision-safe Source 2 hull-traced teleport
 
@@ -81,6 +81,6 @@ The original `human_alliance` / `teleport` combination selects the preset automa
 
 ← [Archmage Proudmoore](Archmage-Proudmoore) · [All Races](Races) · [Night Elf](Night-Elf) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/human_alliance.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/human_alliance.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview human_alliance` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.
+Use `!skillpreview human_alliance` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.

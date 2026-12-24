@@ -11,6 +11,14 @@ Open `!wcs` for the main menu. The bar shows your active race, level, race prest
 - **Position** can be changed between bottom right and bottom center for the session. A 1.5-second preview shows the new location.
 - **More than six skills** are shown in rotating groups every six seconds. Five-skill and six-skill races fit on one bar.
 
+The bar shows unspent points for the active race. Automatic hit, defense and kill skills flash when triggered. Rapid hits share a flash. The bar hides during the final match panel and returns for living players after a revive or a new round.
+
+A shield bar above XP shows remaining protection. Blue feedback indicates shield hits. Skill damage numbers appear on hits and green numbers show personal healing.
+
+## Shop categories
+
+Open [`!shop`](Shop-Items) and choose a category in the sidebar. Classic menus use submenus. Equipment at its ownership limit disappears until it leaves your inventory.
+
 ## Spend skill points
 
 Open `!spendskills` or `!spend`. Select **+1** to spend a point or **Spend Evenly** to distribute available points. **Refund Point** opens the refund menu. Close a Panorama menu with the upper-right button or `!wcsclose`. Escape opens CS2's own menu.

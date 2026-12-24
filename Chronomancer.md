@@ -9,7 +9,7 @@
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Total Level 65 |
-| **Max Level** | 32 (uncapped) |
+| **Max Level** | 32 |
 | **Skills** | 4 |
 | **Categories** | Standard races |
 | **Config Key** | `chronomancer` (`configs/races/chronomancer.json`) |
@@ -24,8 +24,8 @@ Accelerates your movement speed (+4-18%) and weapon fire rate (+4-18%) on spawn.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Move Speed** | +104% | +106% | +108% | +110% | +112% | +114% | +116% | +118% |
-| **Fire Rate** | +4% | +6% | +8% | +10% | +12% | +14% | +16% | +18% |
+| **Move speed change** | +4% | +6% | +8% | +10% | +12% | +14% | +16% | +18% |
+| **Attack speed · multiplier** | 1.04 | 1.06 | 1.08 | 1.1 | 1.12 | 1.14 | 1.16 | 1.18 |
 
 ### 2. Chrono Bullets
 
@@ -35,22 +35,22 @@ Accelerates your movement speed (+4-18%) and weapon fire rate (+4-18%) on spawn.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proc Chance** | 14% | 17% | 20% | 23% | 26% | 29% | 32% | 35% |
-| **Move Speed** | +85% | +82% | +79% | +76% | +73% | +70% | +67% | +65% |
-| **Speed Duration** | 0.9s | 1.05s | 1.2s | 1.35s | 1.5s | 1.65s | 1.8s | 2s |
+| **Chance (%)** | 14 | 17 | 20 | 23 | 26 | 29 | 32 | 35 |
+| **Move speed change** | -15% | -18% | -21% | -24% | -27% | -30% | -33% | -35% |
+| **Speed · duration (s)** | 0.9 | 1.05 | 1.2 | 1.35 | 1.5 | 1.65 | 1.8 | 2.0 |
 
 ### 3. Time Distortion (Ability)
 
 AoE stasis field (200-340u): 0.8-1.5s freeze + 10-25 dmg (22-12s CD).
 
-**Trigger:** Ability (`ability` bind) · **Max Level:** 8 · **Required Race Level:** 4
+**Trigger:** Ability (`ability` bind) · **Max Level:** 8 · **Required Race Level:** 4 · **Damage type** ice
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Cooldown** | 22s | 20.6s | 19.1s | 17.7s | 16.3s | 14.9s | 13.4s | 12s |
-| **Freeze Radius** | 200u | 220u | 240u | 260u | 280u | 300u | 320u | 340u |
-| **Freeze Duration** | 0.8s | 0.9s | 1s | 1.1s | 1.2s | 1.3s | 1.4s | 1.5s |
-| **Nova Damage** | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 25 |
+| **Cooldown (s)** | 22.0 | 20.6 | 19.1 | 17.7 | 16.3 | 14.9 | 13.4 | 12.0 |
+| **Area freeze · radius (units)** | 200 | 220 | 240 | 260 | 280 | 300 | 320 | 340 |
+| **Area freeze · duration (s)** | 0.8 | 0.9 | 1.0 | 1.1 | 1.2 | 1.3 | 1.4 | 1.5 |
+| **Area freeze · damage** | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 25 |
 
 ### 4. Temporal Rewind (Ultimate)
 
@@ -60,13 +60,13 @@ Rewind position and higher HP back 2.0-5.5s in time (26-14s CD).
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Cooldown** | 26s | 24.3s | 22.6s | 20.9s | 19.1s | 17.4s | 15.7s | 14s |
-| **Rewind Time** | 2s | 2.5s | 3s | 3.5s | 4s | 4.5s | 5s | 5.5s |
+| **Cooldown (s)** | 26.0 | 24.3 | 22.6 | 20.9 | 19.1 | 17.4 | 15.7 | 14.0 |
+| **Rewind · seconds** | 2.0 | 2.5 | 3.0 | 3.5 | 4.0 | 4.5 | 5.0 | 5.5 |
 
 ---
 
 ← [Pyromancer](Pyromancer) · [All Races](Races) · [Cyclone Strike Monk](Cyclone-Strike-Monk) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/chronomancer.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/chronomancer.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview chronomancer` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.
+Use `!skillpreview chronomancer` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.

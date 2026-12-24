@@ -1,12 +1,12 @@
-# Skill Primitives Reference (64 Built-In)
+# Skill Primitives Reference (72 Built-In)
 
-Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **64 built-in primitives** via `"type": "<primitive>"`.
+Every `action` entry inside a skill's `actions[]` array (or race-level `spawn_actions`, `death_actions`, `round_start_actions`, `round_end_actions`) selects one of the **72 built-in primitives** via `"type": "<primitive>"`.
 
 See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `params`, `trigger`, `target`, and message placeholders work.
 
 ---
 
-## Health, Defense & Passive Buffs (24)
+## Health, Defense & Passive Buffs (27)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -34,10 +34,13 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `attack_speed` | Boosts weapon fire rate (`1.0–2.5x`, permanent until death/reset or timed) | `multiplier` (`1.25`), `duration` (`0` = full round), `message` |
 | `no_recoil` | Suppresses weapon recoil/aim punch until death/reset or for a timed duration | `duration` (`0` = full round), `message` |
 | `headshot_block` | Grants consumable headshot-block charges that negate incoming headshots one by one | `charges` (`1`), `message` |
+| `cleanse` | Clear active harmful WCS effects. Clear freeze, temporary slows, burns and poison ticks. Leaving an active cloud or aura prevents reapplication. |  |
+| `energy_shield` | Absorb enemy and skill damage before armor. One shield at a time. Recasting replaces the old shield. Set regeneration to zero for a finite barrier. | `capacity`, `regen_delay`, `regen_per_second`, `duration` |
+| `damage_resistance` | Resist one type of skill damage. Use on spawn for passive resistance or set a duration for a temporary shield. Only the strongest active resistance per type applies. | `damage_type`, `resistance`, `duration` |
 
 ---
 
-## Combat, Damage & Economy (13)
+## Combat, Damage & Economy (17)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -54,6 +57,10 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `aim_explosion` | Detonates a fiery AoE blast beneath the enemy in your crosshair with linear falloff (refunds cooldown if none in crosshair/LOS) | `damage` (`60`), `min_damage` (`10`), `radius` (`220`), `max_distance` (`1500`), `aim_cone_degrees` (`8.0`), `require_los` (`true`), `impact_particle_1`, `impact_particle_2`, `sound`, `message` |
 | `chain_lightning` | Arcs lightning to an initial target (victim or crosshair/nearest enemy) and jumps hop-to-hop across unvisited nearby enemies with decaying damage & chest beams | `damage` (`25`), `max_jumps` (`1–8`, default `3`), `jump_radius` (`350`), `damage_decay` (`0.1–1.0`, default `0.80`), `range` (`1200`), `ignore_armor` (`false`), `respect_immunity` (`true`), `color` (`[80,180,255]`), `sound`, `message` |
 | `soul_harvest` | Siphons up to `max_stacks` nearest valid non-immune enemies within `radius`, dealing optional damage per target and granting stack-scaled temporary HP (clamped `>= 1 HP` on rollback), bonus damage, and bonus speed (refunds cooldown if 0 enemies in range) | `radius` (`400`, `100–1200`), `max_stacks` (`5`, `1–10`), `damage` (`15`, `0–150`), `duration` (`6.0`, `1.0–20.0`), `hp_per_stack` (`15`, `0–50`), `damage_bonus_per_stack` (`0.06`, `0–0.5`), `speed_bonus_per_stack` (`0.05`, `0–0.3`), `ignore_armor` (`false`), `respect_immunity` (`true`), `color` (`"140,255,100"` RGB), `sound`, `message` |
+| `elemental_weapon` | Add typed damage to bullet hits. Use on PlayerAttacker. Applies to bullets only. Chance is configured on the skill. | `damage`, `below_hp`, `damage_type`, `ignore_armor` |
+| `ground_slam` | Jump and slam the ground, launching enemies on landing. Cast while grounded. Impact follows the caster. Damage falls linearly to 25% at the edge. | `radius`, `damage`, `force`, `shake_duration`, `respect_immunity`, `cast_message`, `miss_message`, `damage_type`, `ignore_armor` |
+| `bounty_contract` | Multiply the enemy weapon kill reward. Use on PlayerKill for weapon kills. Respects the server money cap. | `multiplier` |
+| `pickpocket` | Steal cash on weapon hits. Use on PlayerAttacker. Victim losses are shared across attackers for the round. | `amount`, `cooldown`, `victim_limit` |
 
 ---
 
@@ -80,7 +87,7 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 
 ---
 
-## Weapons & Visual/Audio Effects (11)
+## Weapons & Visual/Audio Effects (12)
 
 | `type` | Description | Key `level_values` / `params` |
 | --- | --- | --- |
@@ -95,3 +102,4 @@ See [Creating Custom Races](Creating-Custom-Races) for how `level_values`, `para
 | `beam_ring` | Draws stacked `CBeam` rings or 3D geometric formations around a player | `style` (`"ring"` \| `"shockwave"` \| `"helix"` \| `"cage"` \| `"pillar"`), `radius`, `end_radius` (shockwave, default `radius * 2`), `waves` (`1–6`, default `3`, shockwave), `height` (`20–260`, default `85`, helix/cage/pillar), `pillars` (`3–12`, default `6`, cage/pillar), `secondary_color` (helix), `r`, `g`, `b` (or `color`), `width`, `duration`, `z_offset`, `count` (`1–6`, ring), `z_step` (ring) |
 | `sound` | Plays a CS2 sound event for a player or all players (`target: "all"`) | `sound_event` |
 | `message` | Prints a formatted chat or center-screen message | `text`, `center` (`false`) |
+| `skill_fx` | Play a Workshop effect on a player. Add a cosmetic effect to another action. Select self, victim or attacker. Damage, status and cooldowns come from the skill. | `effect` |

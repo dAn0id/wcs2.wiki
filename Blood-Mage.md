@@ -9,7 +9,7 @@
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Total Level 30 |
-| **Max Level** | 30 (uncapped) |
+| **Max Level** | 30 |
 | **Skills** | 5 |
 | **Categories** | Standard races |
 | **Config Key** | `blood_mage` (`configs/races/blood_mage.json`) |
@@ -24,7 +24,7 @@
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proc Chance** | 15% | 30% | 45% | 60% | 75% | 90% |
+| **Chance (%)** | 15 | 30 | 45 | 60 | 75 | 90 |
 
 - Custom handler: revives fallen teammates (up to level-scaled count) at your location or spawn.
 
@@ -36,7 +36,8 @@
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Duration** | 1 | 1.4 | 1.8 | 2.2 | 2.6 | 3 |
+| **Chance (%)** | 10 | 10 | 10 | 10 | 10 | 10 |
+| **Fade · duration (s)** | 1.0 | 1.4 | 1.8 | 2.2 | 2.6 | 3.0 |
 
 - Proc chance: **10%** (all levels)
 
@@ -48,7 +49,8 @@
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Amount** | 50 | 75 | 100 | 125 | 150 | 175 |
+| **Chance (%)** | 8 | 8 | 8 | 8 | 8 | 8 |
+| **Steal cash · amount** | 50 | 75 | 100 | 125 | 150 | 175 |
 
 - Proc chance: **8%** (all levels)
 
@@ -56,11 +58,11 @@
 
 5-15% chance on hit to ignite enemy for 3s.
 
-**Trigger:** On Hit (Attacker) · **Max Level:** 6
+**Trigger:** On Hit (Attacker) · **Max Level:** 6 · **Damage type** fire
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proc Chance** | 5% | 7% | 9% | 11% | 13% | 15% |
+| **Chance (%)** | 5 | 7 | 9 | 11 | 13 | 15 |
 
 ### 5. Curing ritual *(Ultimate)*
 
@@ -70,13 +72,13 @@ Spend $100 to heal 15-25 HP (usable <= 175 HP).
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Cooldown** | 15s | 14s | 13s | 12s | 11s | 10s |
-| **Amount** | 15 | 17 | 19 | 21 | 23 | 25 |
+| **Cooldown (s)** | 15 | 14 | 13 | 12 | 11 | 10 |
+| **Cash to health · amount** | 15 | 17 | 19 | 21 | 23 | 25 |
 
 ---
 
 ← [Undead Scourge](Undead-Scourge) · [All Races](Races) · [Crypt Lord](Crypt-Lord) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/blood_mage.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/blood_mage.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview blood_mage` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.
+Use `!skillpreview blood_mage` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.

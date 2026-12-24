@@ -9,7 +9,7 @@
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Total Level 300 |
-| **Max Level** | 30 (uncapped) |
+| **Max Level** | 30 |
 | **Skills** | 6 |
 | **Categories** | Standard races, Knife races |
 | **Innate Passives** | Spawns with **Knife** |
@@ -26,8 +26,8 @@ Gain +20-60% movement speed and +10-50 HP.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Move Speed** | +20% | +30% | +40% | +50% | +60% |
-| **Bonus HP** | +10 HP | +20 HP | +30 HP | +40 HP | +50 HP |
+| **Move speed change** | +20% | +30% | +40% | +50% | +60% |
+| **Health change (HP)** | 10 | 20 | 30 | 40 | 50 |
 
 ### 2. Cloak of Invisibility
 
@@ -47,7 +47,7 @@ Reduces your gravity by 30-70%.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Gravity Reduction** | -30% | -40% | -50% | -60% | -70% |
+| **Gravity · subtract** | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 |
 
 ### 4. Claw Attack
 
@@ -57,7 +57,7 @@ Reduces your gravity by 30-70%.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Proc Chance** | 5% | 8% | 10% | 13% | 15% |
+| **Chance (%)** | 5 | 8 | 10 | 13 | 15 |
 
 - Forces enemy to drop their primary weapon
 
@@ -65,21 +65,22 @@ Reduces your gravity by 30-70%.
 
 Knife hits deal +8-35 bonus fire damage.
 
-**Trigger:** On Hit (Attacker) · **Max Level:** 5 · **Weapons:** Knife
+**Trigger:** On Hit (Attacker) · **Max Level:** 5 · **Weapons:** Knife · **Damage type** fire
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Bonus Damage** | +8 | +16 | +21 | +28 | +35 |
+| **Bonus damage** | 8 | 16 | 21 | 28 | 35 |
 
 ### 6. Burning Inferno
 
 50% chance on death to explode for 90-135 AoE dmg.
 
-**Trigger:** On Death · **Max Level:** 5 · **Required Race Level:** 8
+**Trigger:** On Death · **Max Level:** 5 · **Required Race Level:** 8 · **Damage type** fire
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **AoE Damage** | 90 | 100 | 110 | 120 | 135 |
+| **Chance (%)** | 50 | 50 | 50 | 50 | 50 |
+| **Area damage · damage** | 90 | 100 | 110 | 120 | 135 |
 
 - Proc chance: **50%** (all levels)
 - Radius: **255u**
@@ -88,6 +89,6 @@ Knife hits deal +8-35 bonus fire damage.
 
 ← [Fat Guy](Fat-Guy) · [All Races](Races)
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/flame_predator.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/flame_predator.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview flame_predator` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.
+Use `!skillpreview flame_predator` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.

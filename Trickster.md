@@ -9,7 +9,7 @@
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Total Level 75 |
-| **Max Level** | 32 (uncapped) |
+| **Max Level** | 32 |
 | **Skills** | 4 |
 | **Categories** | Standard races |
 | **Config Key** | `trickster` (`configs/races/trickster.json`) |
@@ -24,8 +24,9 @@ Equips a Decoy Grenade and teleports you where it lands (900-2000u, 24-14s CD).
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Cooldown** | 24s | 22.6s | 21.1s | 19.7s | 18.3s | 16.9s | 15.4s | 14s |
-| **Max Teleport Distance** | 900u | 1050u | 1200u | 1350u | 1500u | 1650u | 1825u | 2000u |
+| **Cooldown (s)** | 24.0 | 22.6 | 21.1 | 19.7 | 18.3 | 16.9 | 15.4 | 14.0 |
+| **Decoy teleport · max distance (units)** | 900 | 1050 | 1200 | 1350 | 1500 | 1650 | 1825 | 2000 |
+| **Decoy teleport · duration (s)** | 10.0 | 10.5 | 11.0 | 11.5 | 12.0 | 12.5 | 13.0 | 14.0 |
 
 - Grants **Decoy Grenade**
 - Triggers when decoy **lands**
@@ -38,8 +39,8 @@ Equips a Decoy Grenade and teleports you where it lands (900-2000u, 24-14s CD).
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proc Chance** | 8% | 10% | 12% | 14% | 16% | 18% | 20% | 22% |
-| **Max Step Range** | 500u | 575u | 650u | 725u | 800u | 875u | 950u | 1050u |
+| **Chance (%)** | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 22 |
+| **Shadow step · max distance (units)** | 500 | 575 | 650 | 725 | 800 | 875 | 950 | 1050 |
 
 - Teleports behind the target enemy
 
@@ -61,8 +62,8 @@ Swap places with the enemy in your crosshair (750-1450u, 26-12s CD) and face the
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 | Lv 7 | Lv 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Cooldown** | 26s | 24s | 22s | 20s | 18s | 16s | 14s | 12s |
-| **Swap Range** | 750u | 850u | 950u | 1050u | 1150u | 1250u | 1350u | 1450u |
+| **Cooldown (s)** | 26.0 | 24.0 | 22.0 | 20.0 | 18.0 | 16.0 | 14.0 | 12.0 |
+| **Swap position · range (units)** | 750 | 850 | 950 | 1050 | 1150 | 1250 | 1350 | 1450 |
 
 - Turns you to face the swapped enemy immediately
 
@@ -70,6 +71,6 @@ Swap places with the enemy in your crosshair (750-1450u, 26-12s CD) and face the
 
 ← [Cyclone Strike Monk](Cyclone-Strike-Monk) · [All Races](Races) · [Archon Sorcerer](Archon-Sorcerer) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/trickster.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/trickster.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview trickster` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.
+Use `!skillpreview trickster` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.

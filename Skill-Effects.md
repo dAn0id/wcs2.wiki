@@ -1,6 +1,6 @@
 # Skill effects and sound
 
-WCS2 3.2 adds 39 Workshop particle systems across the 20 standard races. Open `!settings` to adjust your experience.
+WCS2 3.5.0 exposes 78 named effects for 21 standard races and custom skills. Open `!settings` to adjust your experience.
 
 ## Who can see and hear an effect?
 
@@ -14,6 +14,7 @@ Join as a **Root Admin** and stand in an open area while alive. The [Workshop ad
 
 | Command | Expected result |
 | --- | --- |
+| `!rifttest shake` | Test screen shake on yourself. |
 | `!rifttest list` | List the effect names supported by the installed plugin. |
 | `!rifttest` | Compare a stock CS2 effect on the left with Human Rift on the right. |
 | `!rifttest teleport` | Preview the departure and arrival together. |
@@ -36,12 +37,12 @@ See [gameplay screenshots](Screenshots#gameplay) for examples. The previews do n
 | Archmage Proudmoore | quake, lift |
 | Archon Sorcerer | bolt, shield, archon |
 | Barbarian | frenzy, guard |
-| Blood Mage | banish, mana |
-| Chronomancer | haste, slow |
+| Blood Mage | banish, mana, phoenix, cinders |
+| Chronomancer | haste, slow, clockwork |
 | Cryomancer | icearmor, permafrost |
-| Crypt Lord | impale, locust, reflect |
+| Crypt Lord | impale, chitin, locust, beetles, reflect |
 | Cyclone Strike Monk | palm, dash, flash |
-| [Fat Guy](Fat-Guy) | slam (Belly Stomp) |
+| [Fat Guy](Fat-Guy) | bounce (Belly Bounce), snack and crumbs (Midnight Snack), slam and fissure (Belly Stomp) |
 | Field Medic | dressing |
 | Flame Predator | inferno |
 | Human Alliance | bash |
@@ -52,9 +53,26 @@ See [gameplay screenshots](Screenshots#gameplay) for examples. The previews do n
 | Succubus Hunter | wings |
 | Trickster | decoy |
 | Undead Scourge | plague |
-| Warden | knives, poison, immune |
+| Warden | knives, poison, immune, barrier |
 | Witch Doctor | cloud, spirit |
 | Progression | level, prestige, arrival |
+
+## Effect catalog
+
+Use these names with [`skill_fx`](Creating-Custom-Races#build-a-race-with-the-wizard) or `!rifttest <name>`. Some effects also appear as part of a larger animation.
+
+- `archon`, `arrival`, `ascension`, `banish`, `barrier`, `bash`, `beetles`
+- `blood`, `bolt`, `bounce`, `bubbles`, `chitin`, `cinders`, `clockwork`
+- `cloud`, `critical`, `crumbs`, `crystals`, `dash`, `decoy`, `devotion`
+- `dodge`, `dressing`, `echo`, `fire`, `fissure`, `flash`, `fracture`
+- `frenzy`, `frost`, `frozen`, `fury`, `grenade`, `guard`, `haste`
+- `heal`, `hex`, `icearmor`, `immune`, `impale`, `inferno`, `knives`
+- `level`, `lift`, `locust`, `mana`, `mirage`, `palm`, `permafrost`
+- `phoenix`, `plague`, `poison`, `prestige`, `quake`, `reflect`, `revive`
+- `rewind`, `roots`, `serpent`, `shadow`, `shield`, `siphon`, `slam`
+- `slow`, `snack`, `solar`, `soul`, `spirit`, `strike`, `sunbeam`
+- `swap`, `thorns`, `totem`, `venomcloud`, `voodoo`, `vortex`, `ward`
+- `wings`
 
 ## Audio controls
 

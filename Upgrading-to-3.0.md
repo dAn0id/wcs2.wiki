@@ -1,6 +1,6 @@
-# Upgrading to WCS2 3.2.0
+# Upgrading to WCS2 3.5.0
 
-Use this guide to move to [WCS2 3.2.0](https://github.com/dAn0id/wcs2/releases/tag/v3.2.0). For a new installation use the [SSH wizard](SSH-Setup). The wizard keeps conflicting WCS2 binaries separate from new downloads. Use the in-game updater for existing installations.
+Use this guide to move to [WCS2 3.5.0](https://github.com/dAn0id/wcs2/releases/tag/v3.5.0). For a new installation use the [SSH wizard](SSH-Setup). The wizard keeps conflicting WCS2 binaries separate from new downloads. Use the in-game updater for existing installations.
 
 ### Before updating
 
@@ -13,16 +13,22 @@ Use this guide to move to [WCS2 3.2.0](https://github.com/dAn0id/wcs2/releases/t
 | Installed version | Server console or RCON |
 | --- | --- |
 | 2.1.0 | `wcs_update` |
-| 2.1.1, 3.0.x, 3.1.x or a 3.1 preview | `wcs_update stable` |
+| 2.1.1, 3.0.x, 3.1.x through 3.4.x or a 3.1 preview | `wcs_update stable` |
 | Older installation without a compatible updater | With the server stopped, extract the [Linux x64 release](https://github.com/dAn0id/wcs2/releases/latest) into `game/csgo/addons/counterstrikesharp/plugins/`, then restart. Test a copy first. |
 
 Root admins can also open **WCS2 Updates** in `!wcsadmin`. [The updater](Screenshots#administration) refreshes the version display after a check. Wait for checksum verification and installation.
 
 ### Workshop migration
 
-The updater or first plugin load moves existing WCS2 registrations to `mm_extra_addons` for both server and clients. The 3.1 and 3.2 releases use the same mount. Other IDs stay in place. Changed files have a sibling `multiaddonmanager.cfg.wcs2-*.bak` backup. If the ID is missing from both lists, follow [server setup](Panorama-HUD-and-Menus#server-setup).
+The updater or first plugin load moves existing WCS2 registrations to `mm_extra_addons` for both server and clients. Keep Workshop item `3861001356` in `mm_extra_addons` for 3.5.0. Other IDs stay in place. Changed files have a sibling `multiaddonmanager.cfg.wcs2-*.bak` backup. If the ID is missing from both lists, follow [server setup](Panorama-HUD-and-Menus#server-setup).
 
 Restart CS2 after updating to load the new particles. If migration ran during startup, restart once more to apply the mount. Reconnect after the Workshop update reaches clients.
+
+### Check custom files after updating
+
+Open **!wcsadmin → Compare Default Configs**. Existing shop and race files keep local changes. Merge the new categories and nine additional items from [items.json](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/items.json) when upgrading from 3.2. Review the damage types in the race templates so resistances work as intended. Check that [Fat Guy](Fat-Guy) is available at total level 100.
+
+Run `wcs_reload validate` before applying edits with `wcs_reload`. Check the Economy category in `!shop` and test `!rifttest slam` as a root admin after reconnecting.
 
 ### Verify and recover
 

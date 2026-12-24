@@ -9,7 +9,7 @@
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Starter (Total Level 0) |
-| **Max Level** | 24 (uncapped) |
+| **Max Level** | 24 |
 | **Skills** | 4 |
 | **Categories** | Standard races |
 | **Config Key** | `archmage_proudmoore` (`configs/races/archmage_proudmoore.json`) |
@@ -24,7 +24,7 @@
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proc Chance** | 2% | 4% | 6% | 8% | 9% | 10% |
+| **Chance (%)** | 2 | 4 | 6 | 8 | 9 | 10 |
 
 ### 2. Broom of velocity
 
@@ -34,7 +34,7 @@ Grants 10-35% faster movement & fly speed.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Move Speed** | +110% | +115% | +120% | +125% | +130% | +135% |
+| **Move speed change** | +10% | +15% | +20% | +25% | +30% | +35% |
 
 ### 3. Weapon of the sorcerer
 
@@ -44,7 +44,7 @@ Grants 10-35% faster movement & fly speed.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Proc Chance** | 30% | 40% | 45% | 50% | 55% | 60% |
+| **Chance (%)** | 30 | 40 | 45 | 50 | 55 | 60 |
 
 ### 4. Lift off *(Ultimate)*
 
@@ -54,7 +54,8 @@ Toggle flight and gain +5-20 HP while flying.
 
 | Stat | Lv 1 | Lv 2 | Lv 3 | Lv 4 | Lv 5 | Lv 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Cooldown** | 6s | 5s | 4s | 3s | 2s | 1s |
+| **Cooldown (s)** | 6 | 5 | 4 | 3 | 2 | 1 |
+| **Health · bonus hp** | 5 | 9 | 12 | 15 | 18 | 20 |
 
 - Custom handler: lifts the Archmage upward into the air with controlled float velocity.
 
@@ -62,6 +63,6 @@ Toggle flight and gain +5-20 HP while flying.
 
 [All Races](Races) · [Human Alliance](Human-Alliance) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/archmage_proudmoore.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/archmage_proudmoore.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview archmage_proudmoore` to preview this bar for 15 seconds. Values shown are the WCS2 3.2.0 defaults. Servers can customize them.
+Use `!skillpreview archmage_proudmoore` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.

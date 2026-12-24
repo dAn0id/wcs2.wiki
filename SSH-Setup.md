@@ -95,7 +95,7 @@ For the full checklist use at least 68 columns and 19 rows. Small terminals and 
 | 2 | CounterStrikeSharp 1.0.381 with the .NET 10 runtime |
 | 3 | CS2MenuManager 1.0.43 shared library only |
 | 4 | MultiAddonManager 1.7.5 for SteamRT3 |
-| 5 | WCS2 3.2.0 Linux x64 |
+| 5 | WCS2 3.5.0 Linux x64 |
 | 6 | Register Metamod before Game csgo in gameinfo.gi |
 | 7 | Register WCS2 in mm_extra_addons and apply the chosen shared settings |
 

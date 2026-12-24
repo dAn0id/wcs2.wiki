@@ -16,12 +16,26 @@ All 37 images are bundled with the editor and [Workshop add-on](https://steamcom
 
 `WCS2` ships a zero-dependency, single-file offline HTML race editor directly inside `configs/races/wcs2-race-builder.html` (open it locally via `file://` in any modern browser — no web server or internet connection required):
 
-- **Automatic Required & Optional Parameters + Presets:** Selecting any of the **64 built-in primitives** or **6 custom handlers** automatically displays its `REQUIRED` and `OPTIONAL` parameters with typed inputs (dropdowns, toggles, color pickers, CS2 weapon chips), a 1-click **`Apply Recommended Skill Preset`** button, a `Start -> End` linear interpolation helper, and individual per-level inputs.
+- **Automatic Required & Optional Parameters + Presets:** Selecting any of the **72 built-in primitives** or **6 custom handlers** automatically displays its `REQUIRED` and `OPTIONAL` parameters with typed inputs (dropdowns, toggles, color pickers, CS2 weapon chips), a 1-click **`Apply Recommended Skill Preset`** button, a `Start -> End` linear interpolation helper, and individual per-level inputs.
 - **1-Click Random Race Generator:** Click **`Generate Random Race`** to instantly create a complete, balanced, schema-valid 4-skill race (Spawn Passive, Attacker Proc, Defensive/Death, Ultimate) ready to tweak or export, or randomize individual skills with **`Randomize Skill`** / **`+ Add Random Skill`**.
 - **Interactive Mouseover Tooltips:** Hovering over any primitive, custom handler, trigger, target, or parameter displays a floating tooltip explaining its behavior, type, default value, and when to use it.
 - **JSONC Import & Live Preview:** Drag-and-drop or import any existing `.json` / `.jsonc` race (comments and trailing commas are stripped automatically), inspect the live syntax-highlighted JSON preview with real-time schema validation, copy or download `<race_key>.json` into `configs/races/`, and run `wcs_reload` to activate live without restarting.
 
 ---
+
+### Build a race with the wizard
+
+Open the offline HTML file and follow the four steps. Start with a preset, configure the skills and add a fifth skill if needed. Review the validation messages before exporting. Switch to the advanced editor for individual actions and custom parameters.
+
+Use `damage_type` in the action parameters to match skill damage to a resistance. For example, use `fire` for fire damage and `ice` for frost. Check the armor override on the action when testing against armored targets. The strongest matching resistance applies.
+
+To give a spawn skill a visual cue, add this action to its `actions` array in the advanced editor.
+
+```json
+{"type":"skill_fx","target":"self","params":{"effect":"phoenix"}}
+```
+
+This plays the effect without granting a revive. Use [the effect catalog](Skill-Effects#effect-catalog) for other names. For a landing attack, see [Belly Stomp](Fat-Guy) and its [ground_slam configuration](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/fat_guy.json).
 
 ## 1. Where to Add Custom Races & Hot-Reload
 
@@ -188,5 +202,5 @@ Usable in `message`, `center_message`, `attacker_message`, `victim_message`, `ta
 
 ## Next Steps
 
-- Browse all 64 built-in actions in **[Skill Primitives Reference](Skill-Primitives-Reference)**.
+- Browse all 72 built-in actions in **[Skill Primitives Reference](Skill-Primitives-Reference)**.
 - See bespoke multi-state skills in **[Custom Handlers Reference](Custom-Handlers-Reference)**.
