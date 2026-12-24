@@ -86,7 +86,7 @@ Knife hits deal +8-35 bonus fire damage.
 
 ---
 
-← [Archon Sorcerer](Archon-Sorcerer) · [All Races](Races)
+← [Fat Guy](Fat-Guy) · [All Races](Races)
 
 [Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/flame_predator.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 

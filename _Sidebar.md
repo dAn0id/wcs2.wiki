@@ -1,4 +1,4 @@
-### WCS2 · 3.2.0
+### WCS2
 
 - [Official website · wcs2.org](https://wcs2.org/)
 - [Home](Home)
@@ -12,8 +12,8 @@
 - [Screenshots](Screenshots)
 - [Panorama HUD and menus](Panorama-HUD-and-Menus)
 - [Skill effects and sound](Skill-Effects)
-- **[Shop Items (18)](Shop-Items)**
-- **[Standard Races (20)](Races)**
+- **[Shop Items](Shop-Items)**
+- **[Standard Races (21)](Races)**
   - [Archmage Proudmoore](Archmage-Proudmoore)
   - [Archon Sorcerer](Archon-Sorcerer)
   - [Barbarian](Barbarian)
@@ -22,6 +22,7 @@
   - [Cryomancer](Cryomancer)
   - [Crypt Lord](Crypt-Lord)
   - [Cyclone Strike Monk](Cyclone-Strike-Monk)
+  - [Fat Guy](Fat-Guy)
   - [Field Medic](Field-Medic)
   - [Flame Predator](Flame-Predator)
   - [Human Alliance](Human-Alliance)

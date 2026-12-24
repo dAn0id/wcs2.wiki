@@ -41,6 +41,7 @@ See [gameplay screenshots](Screenshots#gameplay) for examples. The previews do n
 | Cryomancer | icearmor, permafrost |
 | Crypt Lord | impale, locust, reflect |
 | Cyclone Strike Monk | palm, dash, flash |
+| [Fat Guy](Fat-Guy) | slam (Belly Stomp) |
 | Field Medic | dressing |
 | Flame Predator | inferno |
 | Human Alliance | bash |

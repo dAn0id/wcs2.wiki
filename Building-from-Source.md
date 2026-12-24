@@ -43,5 +43,5 @@ dotnet publish src/WCS2/WCS2.csproj -c Release -r linux-x64 --no-self-contained 
 - `src/WCS2/Skills/` — Skill execution engine, composable `Primitives/`, and `CustomHandlers/`
 - `src/WCS2/Hud/` - Live skill bar, notifications and Panorama menu rendering
 - `src/WCS2/Menus/` — Administration, player menus and classic fallback
-- `src/WCS2/configs/` — Default server config, gamedata, 18 shop items, 20 standard race definitions, and the offline HTML race editor (`wcs2-race-builder.html`)
+- `src/WCS2/configs/` — Default server config, gamedata, 27 shop items, 21 standard race definitions, and the offline HTML race editor (`wcs2-race-builder.html`)
 - `tests/WCS2.Tests/` — xUnit test suite covering core/config/persistence behavior, hardening, and strict config/race-builder validation

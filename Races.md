@@ -1,6 +1,6 @@
 # Standard Races
 
-**WCS2** ships with **20 standard races** and **83 skills** (`v3.2.0`).
+**WCS2** ships with **21 standard races** and **88 skills** (`v3.5.0`).
 Use `!changerace` (`!cr`) to pick a race, `!spendskills` (`!spend`) to allocate skill points, `!myinfo <race>` to inspect your progress on any race, and `!wcstop <race>` to view a race's Top 10 leaderboard.
 
 > **Unlock Requirement** is your **Total Level** across all races (preserved across `!prestige`).
@@ -30,7 +30,7 @@ Use `!changerace` (`!cr`) to pick a race, `!spendskills` (`!spend`) to allocate 
 | **[Succubus Hunter](Succubus-Hunter)** | 50 | 4 | Ult: Transformation | A hunter striving to catch succubi demons |
 | **[Witch Doctor](Witch-Doctor)** | 50 | 4 | Ult: Soul Harvest | Diablo 3 inspired voodoo caster — toxic smoke clouds, chicken hex, spirit walk escape and a soul-harvesting ultimate |
 
-## High-Tier Races (Levels 60–80)
+## High-Tier Races (Levels 60–100)
 
 | Race | Unlock | Skills | Innate / Signature | Summary |
 | --- | ---: | ---: | --- | --- |
@@ -40,6 +40,7 @@ Use `!changerace` (`!cr`) to pick a race, `!spendskills` (`!spend`) to allocate 
 | **[Cyclone Strike Monk](Cyclone-Strike-Monk)** | 70 | 4 | +20% Movement Speed, Silent Footsteps | Agile martial artist (+20% speed, silent steps) — Exploding Palm, Dashing Strike, Blinding Flash & Cyclone Strike |
 | **[Trickster](Trickster)** | 75 | 4 | Ult: Position Swap | Elusive illusionist — blinks to thrown decoys, steps behind targets on hit, fades into mirage stealth, and swaps places while locking onto the victim. |
 | **[Archon Sorcerer](Archon-Sorcerer)** | 80 | 4 | 50 Base HP, Fall Damage Immunity | Glass-cannon mage (50 base HP) — fall immunity, arcane bolts, energy armor, splash bursts & Archon Form |
+| **[Fat Guy](Fat-Guy)** | 100 | 5 | +40 HP, fall damage immunity | A slow tank who heals between fights and scatters nearby enemies with Belly Stomp. |
 
 ## Endgame Races (Level 300+)
 
@@ -49,4 +50,4 @@ Use `!changerace` (`!cr`) to pick a race, `!spendskills` (`!spend`) to allocate 
 
 ---
 
-*Race stats refer to the [bundled 3.2.0 templates](https://github.com/dAn0id/wcs2/tree/v3.2.0/src/WCS2/configs/races). Server admins can customize any race or disable individual races with `"enabled": false`.*
+*Race stats refer to the [bundled 3.5.0 templates](https://github.com/dAn0id/wcs2/tree/v3.5.0/src/WCS2/configs/races). Server admins can customize any race or disable individual races with `"enabled": false`.*

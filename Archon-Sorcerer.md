@@ -76,7 +76,7 @@ Absorb 8-22% dmg, reflect 2-8 dmg & +10-45 bonus HP.
 
 ---
 
-← [Trickster](Trickster) · [All Races](Races) · [Flame Predator](Flame-Predator) →
+← [Trickster](Trickster) · [All Races](Races) · [Fat Guy](Fat-Guy) →
 
 [Default race file](https://github.com/dAn0id/wcs2/blob/v3.2.0/src/WCS2/configs/races/archon_sorcerer.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 

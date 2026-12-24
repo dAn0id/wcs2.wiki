@@ -1,6 +1,6 @@
 # WCS2 for Counter-Strike 2
 
-Choose a race, spend skill points and carry your progress across matches. WCS2 includes **20 races, 83 skills and 18 shop items** for Linux x64 dedicated servers.
+Choose a race, spend skill points and carry your progress across matches. WCS2 includes **21 races, 88 skills and 27 shop items** for Linux x64 dedicated servers.
 
 **[Official website](https://wcs2.org/)** · [Install over SSH](SSH-Setup) · [Upgrade to 3.2.0](Upgrading-to-3.0) · [Release files](https://github.com/dAn0id/wcs2/releases/latest) · [Screenshots](Screenshots)
 
