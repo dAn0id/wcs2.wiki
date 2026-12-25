@@ -95,7 +95,7 @@ For the full checklist use at least 68 columns and 19 rows. Small terminals and 
 | 2 | CounterStrikeSharp 1.0.381 with the .NET 10 runtime |
 | 3 | CS2MenuManager 1.0.43 shared library only |
 | 4 | MultiAddonManager 1.7.5 for SteamRT3 |
-| 5 | WCS2 3.5.0 Linux x64 |
+| 5 | WCS2 3.6.2 Linux x64 |
 | 6 | Register Metamod before Game csgo in gameinfo.gi |
 | 7 | Register WCS2 in mm_extra_addons and apply the chosen shared settings |
 
@@ -123,6 +123,8 @@ wcs_reload validate
 ```
 
 Check for CounterStrikeSharp, MultiAddonManager and WCS2. Join and check **!wcsadmin** if you granted access, then test **!wcs** and **!settings**. See [Panorama setup](Panorama-HUD-and-Menus) if the interface is missing.
+
+After 10 seconds, check the **Custom player models** line in `wcs_hud_status`. See [model diagnostics](Player-Models#map-change-or-restart) if fewer than six models are ready.
 
 ## Recovery and maintenance
 

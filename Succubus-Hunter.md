@@ -66,6 +66,6 @@ Spend 1 skull: +25% speed, +25 HP & 50% gravity.
 
 ← [Field Medic](Field-Medic) · [All Races](Races) · [Witch Doctor](Witch-Doctor) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/succubus_hunter.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/succubus_hunter.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview succubus_hunter` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview succubus_hunter` to preview this bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

@@ -71,6 +71,6 @@ Pull enemies in 400u at crosshair (0.5-2s vortex).
 
 ← [Chronomancer](Chronomancer) · [All Races](Races) · [Trickster](Trickster) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/cyclone_strike_monk.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/cyclone_strike_monk.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview cyclone_strike_monk` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview cyclone_strike_monk` to preview this bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

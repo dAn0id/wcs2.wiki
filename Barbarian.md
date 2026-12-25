@@ -6,6 +6,8 @@
 
 ## Overview
 
+**[Workshop model](Player-Models#models-by-race)** · Barbarian with red T and blue CT accents.
+
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Total Level 40 |
@@ -78,6 +80,6 @@ On kill (3-6s): +12-28% speed, 50-100% inf ammo, +5-15 HP.
 
 ← [Warden](Warden) · [All Races](Races) · [Field Medic](Field-Medic) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/barbarian.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/barbarian.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview barbarian` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview barbarian` to preview this bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

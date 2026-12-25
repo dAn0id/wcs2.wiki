@@ -6,6 +6,8 @@
 
 ## Overview
 
+**[Workshop model](Player-Models#models-by-race)** · Metro Cop with red T and blue CT accents.
+
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Total Level 50 |
@@ -72,6 +74,6 @@ Revives 1-3 dead teammates at spawn with 40-75 HP (90-55s CD; disabled in FFA).
 
 ← [Barbarian](Barbarian) · [All Races](Races) · [Succubus Hunter](Succubus-Hunter) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/field_medic.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/field_medic.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview field_medic` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview field_medic` to preview this bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

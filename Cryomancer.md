@@ -69,6 +69,6 @@ AoE (220-350u): 1.0-2.0s freeze + 20-45 dmg (18-10s CD).
 
 ← [Witch Doctor](Witch-Doctor) · [All Races](Races) · [Pyromancer](Pyromancer) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/cryomancer.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/cryomancer.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview cryomancer` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview cryomancer` to preview this bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

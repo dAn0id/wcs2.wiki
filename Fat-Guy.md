@@ -8,6 +8,8 @@ Fat Guy is a close-range tank. Use cover while Comfort Food restores your health
 
 ## Overview
 
+**[Workshop model](Player-Models#models-by-race)** · Fat Guy with red T and blue CT accents.
+
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Total Level 100 |
@@ -82,6 +84,6 @@ Activate while standing on the ground to jump. On landing, you knock back nearby
 
 ← [Archon Sorcerer](Archon-Sorcerer) · [All Races](Races) · [Flame Predator](Flame-Predator) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/fat_guy.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/fat_guy.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview fat_guy` to preview the skill bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview fat_guy` to preview the skill bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

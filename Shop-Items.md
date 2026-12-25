@@ -1,6 +1,6 @@
 # Shop Items
 
-**WCS2** ships with **27 shop items** (`v3.5.0`), purchased with in-game CS2 cash (`$`).
+**WCS2** ships with **27 shop items** (`v3.6.2`), purchased with in-game CS2 cash (`$`).
 
 All 27 default prices now fit within a $10,000 cash limit. Tome of Experience costs $3,000, Scroll of Respawn $8,000 and Rune of Wisdom $9,000. See the table below for purchase limits.
 
@@ -89,4 +89,4 @@ During warmup you can browse the shop. Purchases, gifts, rebuys and automatic pu
 
 Pickpocket shares the $300 loss limit across all attackers for each victim per round. Bounty Contract uses the weapon reward and respects the server cash limit.
 
-[Default shop configuration](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/items.json)
+[Default shop configuration](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/items.json)

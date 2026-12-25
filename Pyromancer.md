@@ -6,6 +6,8 @@
 
 ## Overview
 
+**[Workshop model](Player-Models#models-by-race)** · Pyromancer with red T and blue CT accents.
+
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Total Level 60 |
@@ -66,6 +68,6 @@ Blast enemy under crosshair: 35-70 AoE dmg (160-300u).
 
 ← [Cryomancer](Cryomancer) · [All Races](Races) · [Chronomancer](Chronomancer) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/pyromancer.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/pyromancer.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview pyromancer` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview pyromancer` to preview this bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

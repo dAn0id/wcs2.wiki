@@ -6,6 +6,8 @@
 
 ## Overview
 
+**[Workshop model](Player-Models#models-by-race)** · Metro Cop with red T and blue CT accents.
+
 | Property | Value |
 | --- | --- |
 | **Unlock Requirement** | Starter (Total Level 0) |
@@ -81,6 +83,6 @@ The original `human_alliance` / `teleport` combination selects the preset automa
 
 ← [Archmage Proudmoore](Archmage-Proudmoore) · [All Races](Races) · [Night Elf](Night-Elf) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/human_alliance.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/human_alliance.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview human_alliance` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview human_alliance` to preview this bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

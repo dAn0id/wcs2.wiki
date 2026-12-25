@@ -4,6 +4,10 @@ Server administrators can create new races (or edit existing ones) purely in JSO
 
 ---
 
+## Player model
+
+Choose **Player model** in the wizard or editor. WCS2 selects the red T or blue CT variant automatically. For a custom race, choose **Default CS2 agent** to keep the usual agent. See [model paths and inheritance](Player-Models#enable-or-disable-models) before overriding an existing race.
+
 ## Skill icons and cooldowns
 
 [View the skill allocation menu](Screenshots#player-menus) · [Test particle effects](Skill-Effects) · [Use the Human Rift preset](Human-Alliance#human-rift)
@@ -35,7 +39,7 @@ To give a spawn skill a visual cue, add this action to its `actions` array in th
 {"type":"skill_fx","target":"self","params":{"effect":"phoenix"}}
 ```
 
-This plays the effect without granting a revive. Use [the effect catalog](Skill-Effects#effect-catalog) for other names. For a landing attack, see [Belly Stomp](Fat-Guy) and its [ground_slam configuration](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/fat_guy.json).
+This plays the effect without granting a revive. Use [the effect catalog](Skill-Effects#effect-catalog) for other names. For a landing attack, see [Belly Stomp](Fat-Guy) and its [ground_slam configuration](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/fat_guy.json).
 
 ## 1. Where to Add Custom Races & Hot-Reload
 

@@ -1,6 +1,6 @@
 # Skill effects and sound
 
-WCS2 3.5.0 exposes 78 named effects for 21 standard races and custom skills. Open `!settings` to adjust your experience.
+WCS2 3.6.2 exposes 78 named effects for 21 standard races and custom skills. Open `!settings` to adjust your experience.
 
 ## Who can see and hear an effect?
 

@@ -11,7 +11,7 @@ Open `!wcs` for the main menu. The bar shows your active race, level, race prest
 - **Position** can be changed between bottom right and bottom center for the session. A 1.5-second preview shows the new location.
 - **More than six skills** are shown in rotating groups every six seconds. Five-skill and six-skill races fit on one bar.
 
-The bar shows unspent points for the active race. Automatic hit, defense and kill skills flash when triggered. Rapid hits share a flash. The bar hides during the final match panel and returns for living players after a revive or a new round.
+The gold badge to the right of the level (for example, **Lvl. 24** followed by **+1 SP**) shows unspent points for the active race. Automatic hit, defense and kill skills flash when triggered. Rapid hits share a flash. The bar hides during the final match panel and returns for living players after a revive or a new round.
 
 A shield bar above XP shows remaining protection. Blue feedback indicates shield hits. Skill damage numbers appear on hits and green numbers show personal healing.
 
@@ -45,6 +45,8 @@ mm_client_extra_addons ""
 **Already using other add-ons?** Keep every other ID. Move only `3861001356` to the shared list so the server can precache particles. See the [before and after example](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md#configure-multiaddonmanager). Restart the server and reconnect. Players normally receive the add-on when joining without subscribing manually.
 
 ## Troubleshooting
+
+If menus work but players still use standard agents, check [model loading](Player-Models#check-model-loading). The HUD and models have separate readiness checks.
 
 | Symptom | What to check |
 | --- | --- |

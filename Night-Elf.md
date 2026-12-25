@@ -68,6 +68,6 @@ Freeze enemies within 225-400u for 2-3 seconds.
 
 ← [Human Alliance](Human-Alliance) · [All Races](Races) · [Orcish Horde](Orcish-Horde) →
 
-[Default race file](https://github.com/dAn0id/wcs2/blob/v3.5.0/src/WCS2/configs/races/night_elves.json) · [Skill effects](Skill-Effects#effect-names-by-race)
+[Default race file](https://github.com/dAn0id/wcs2/blob/v3.6.2/src/WCS2/configs/races/night_elves.json) · [Skill effects](Skill-Effects#effect-names-by-race)
 
-Use `!skillpreview night_elves` to preview this bar for 15 seconds. Values shown are the WCS2 3.5.0 defaults. Servers can customize them.
+Use `!skillpreview night_elves` to preview this bar for 15 seconds. Values shown are the WCS2 3.6.2 defaults. Servers can customize them.

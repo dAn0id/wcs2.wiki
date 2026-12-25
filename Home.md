@@ -2,7 +2,7 @@
 
 Choose a race, spend skill points and carry your progress across matches. WCS2 includes **21 races, 88 skills and 27 shop items** for Linux x64 dedicated servers.
 
-**[Official website](https://wcs2.org/)** · [Install over SSH](SSH-Setup) · [Upgrade to 3.5.0](Upgrading-to-3.0) · [Release files](https://github.com/dAn0id/wcs2/releases/latest) · [Screenshots](Screenshots)
+**[Official website](https://wcs2.org/)** · [Install over SSH](SSH-Setup) · [Upgrade to 3.6.2](Upgrading-to-3.0) · [Release files](https://github.com/dAn0id/wcs2/releases/latest) · [Screenshots](Screenshots)
 
 <p align="center">
   <a href="https://youtu.be/yRFQyK-6vAw"><img width="640" src="https://i.ytimg.com/vi/yRFQyK-6vAw/maxresdefault.jpg" alt="Watch the official WCS2 gameplay teaser on YouTube"></a><br>
@@ -30,6 +30,7 @@ Choose a race, spend skill points and carry your progress across matches. WCS2 i
 
 - **New installation** — The [SSH wizard](SSH-Setup) finds server directories, checks dependencies and can grant admin access. [Manual setup](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md) is available for managed hosts.
 - **Existing installation** — [Back up and upgrade](Upgrading-to-3.0) before changing versions. Check the [Workshop mount](Panorama-HUD-and-Menus#server-setup) if menus or particles are missing.
+- **Player models** — [See the six models and their team colors](Player-Models), change race assignments or [diagnose a missing model](Player-Models#map-change-or-restart).
 - **Administration** — Open `!wcsadmin` and use the [configuration and command reference](Configuration-Guide). See [native tracing diagnostics](Troubleshooting-Native-Tracing) for movement and collision issues.
 
 ## Create and develop

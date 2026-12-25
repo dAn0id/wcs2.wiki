@@ -11,6 +11,7 @@
 
 - [Screenshots](Screenshots)
 - [Panorama HUD and menus](Panorama-HUD-and-Menus)
+- [Workshop player models](Player-Models)
 - [Skill effects and sound](Skill-Effects)
 - **[Shop Items (27)](Shop-Items)**
 - **[Standard Races (21)](Races)**
