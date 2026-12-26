@@ -1,5 +1,7 @@
 # Install WCS2 over SSH
 
+For a new server with console access, see the [recommended Metamod installer](Metamod-Installer). This alternative lets you select packages and review changes before installation.
+
 Stop the target CS2 server and automatic restarts. Back up the server. Run the command from any directory as the server owner or root.
 
 ## Select a server

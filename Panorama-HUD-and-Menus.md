@@ -33,7 +33,7 @@ Panorama is the default interface. Technical failures can activate classic menus
 
 ## Server setup
 
-The [recommended SSH installer](SSH-Setup) configures the Workshop mount. For manual setup, install [MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager/releases) and edit `game/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`.
+The [recommended Metamod installer](Metamod-Installer) and [SSH wizard](SSH-Setup) configure the Workshop mount. For manual setup, install [MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager/releases) and edit `game/csgo/cfg/multiaddonmanager/multiaddonmanager.cfg`.
 
 If [WCS2](https://steamcommunity.com/sharedfiles/filedetails/?id=3861001356) is the only Workshop add-on, use these lines.
 

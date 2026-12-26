@@ -2,6 +2,7 @@
 
 - [Official website · wcs2.org](https://wcs2.org/)
 - [Home](Home)
+- [Metamod installer (recommended)](Metamod-Installer)
 - [Install over SSH](SSH-Setup)
 - [Manual installation](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md)
 - [Upgrade and rollback](Upgrading-to-3.0)
