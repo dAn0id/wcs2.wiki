@@ -39,6 +39,8 @@ SearchPaths
 
 ## Install WCS2
 
+**Check ownership before starting setup.** The Linux user running the CS2 game server must own `game/csgo/addons/metamod/` and be able to write to it. Check with `ls -ld game/csgo/addons/metamod` after uploading the files. If the owner differs, use your hosting panel to reset ownership or ask your host to assign the directory to the game server user.
+
 1. Stop the server. Extract the WCS2 Installer ZIP **into `game/csgo/`**. Merge the `addons` folder, keeping existing files. Check the three paths below. With FTP, set the helper `wcs2-setup` to executable (755).
 2. Start the server with a map. Watch **[WCS2 Setup]** in the server console. The first run automatically downloads missing packages, verifies SHA-256, checks paths and stages the files. Keep the server running until you see the result. Do not edit configs or run updaters at the same time.
 3. When instructed, **fully restart CS2**. Load a map and wait for the runtime checks. Run `wcs_install_status` if you missed the output. Check `meta list`, `css_plugins list`, `mm_extra_addons` and `wcs_hud_status`. Look for WCS2, Workshop ID `3861001356` and ready model checks if enabled. Allow up to 90 seconds for mounting. Follow the reported map change or restart advice.
