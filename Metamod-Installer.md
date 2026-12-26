@@ -2,7 +2,7 @@
 
 **You need access to the CS2 server console**, including its startup output, and permission to restart the server. A hosting panel with a live server console works. In-game chat and the client developer console cannot run setup.
 
-[Download the Linux x64 ZIP](https://github.com/dAn0id/wcs2-installer/releases/latest/download/wcs2-installer-linux-x64.zip?v=1.0.3) · [SHA-256](https://github.com/dAn0id/wcs2-installer/releases/latest/download/SHA256SUMS.txt?v=1.0.3) · [WCS2](https://github.com/dAn0id/wcs2)
+[Download the Linux x64 ZIP](https://github.com/dAn0id/wcs2-installer/releases/latest/download/wcs2-installer-linux-x64.zip?v=1.0.4) · [SHA-256](https://github.com/dAn0id/wcs2-installer/releases/latest/download/SHA256SUMS.txt?v=1.0.4) · [WCS2](https://github.com/dAn0id/wcs2)
 
 ## Install and activate Metamod
 
@@ -49,13 +49,13 @@ SearchPaths
 [WCS2 Setup] ========================================
 [WCS2 Setup] SUCCESS! WCS2 is installed and ready.
 [WCS2 Setup] NEXT: Join your server and type !wcs.
-[WCS2 Setup] Optional: Grant yourself WCS admin access with
-[WCS2 Setup] wcs_install_admin <SteamID64> CONFIRM
+[WCS2 Setup] Optional: Run wcs_install_admin to select a connected player.
+[WCS2 Setup] This grants BOTH @wcs/admin and @css/root. Verify the SteamID64 before confirming.
 [WCS2 Setup] ========================================
 ```
 
 4. Once setup confirms readiness, join and type `!wcs`. If the result is pending, check `wcs_hud_status` and `mm_extra_addons` for Workshop ID `3861001356`. Allow 90 seconds for mounting, follow any map change or restart advice and repeat `wcs_install_status`. A file check alone cannot confirm server readiness.
-5. To authorize an admin, verify the account yourself and enter `wcs_install_admin <SteamID64> CONFIRM` in the **server console**, replacing the placeholder with the 17-digit ID. Restart and try `!wcsadmin`. This grants only `@wcs/admin` and preserves other permissions. Keep console access private.
+5. For optional admin permissions, follow [Choose an admin](#choose-an-admin) below.
 
 ```text
 game/csgo/
@@ -70,13 +70,25 @@ Linux x86-64, a non-root CS2 account, a writable installation on one filesystem 
 
 New installs resolve the [latest stable WCS2 release](https://github.com/dAn0id/wcs2/releases/latest) through `api.github.com`. Setup accepts only the matching official Linux x64 ZIP and verifies its SHA-256 against the GitHub asset digest. If lookup or verification fails, setup stops before committing files. Normal starts never upgrade an installed WCS2 or query the API. The [pinned packages](https://github.com/dAn0id/wcs2-installer/blob/main/packages.json) cover CounterStrikeSharp with .NET 10, the CS2MenuManager shared library and MultiAddonManager. Existing components are recognized by required files. Their version and compatibility must still be checked in the console. The installer preserves other add-on IDs and registers WCS2 in `mm_extra_addons`, removing it from the client-only list. Server checks cannot verify a particular client's cached assets.
 
+## Choose an admin
+
+**This grants both `@wcs/admin` and `@css/root`**, including full CounterStrikeSharp access and WCS2 updates. Only use this for a trusted server administrator. Keep console access private.
+
+1. Join the server, then run `wcs_install_admin` in the server console. The list shows authenticated Steam players with their number and SteamID64. If it is empty, wait for authentication and run the command again.
+2. Run `wcs_install_admin 1` to preview player 1. Replace `1` with the number from your list. **Verify the SteamID64** against the player's Steam account. Display names can be duplicated.
+3. Enter the confirmation shown, for example `wcs_install_admin 1 CONFIRM`. A new list cancels the previous selection. If two minutes pass or the player disconnects, start again with `wcs_install_admin`.
+4. Once both flags are verified in `admins.json`, setup removes its Metamod VDF, plugin, helper and installation marker. Existing permissions and configuration backups remain. An account with both flags already present also counts as success.
+5. **Fully restart CS2** to unload the installer and activate permissions. Rejoin and test `!wcsadmin`. For additional admins use CounterStrikeSharp's `admins.json`.
+
+For an offline player, preview `wcs_install_admin <SteamID64>`, verify the account, then run `wcs_install_admin <SteamID64> CONFIRM`. This grants the same two permissions and removes the installer. A direct confirmation without a preview is rejected.
+
 ## Console and recovery
 
 | Server command | What happens |
 | --- | --- |
 | `wcs_install_status` or `wcs_install_check` | Checks runtime commands, active Workshop ID, skills, HUD, enabled models, required files and saved Workshop registration. Missing or unrecognized HUD output prevents a success message. |
 | `wcs_install_repair CONFIRM` | Stage missing components and fill missing files for incomplete components. Conflicting binaries stop the operation. Back up first. |
-| `wcs_install_admin <SteamID64> CONFIRM` | Update CounterStrikeSharp's `configs/admins.json`. Conflicting identities or malformed records stop the operation. |
+| `wcs_install_admin` | List authenticated players and preview the grant. Conflicting identities or malformed records stop the operation. |
 
 - **No output** — Start a map, check `meta list`, the VDF path, file permissions and the host's native plugin policy. If the helper cannot run, use [SSH setup](https://github.com/dAn0id/wcs2/wiki/SSH-Setup) or [manual installation](https://github.com/dAn0id/wcs2/blob/main/MANUAL.md).
 - **Download or hash failure** — Check network access, space and the current installer release. Never bypass verification. Run `wcs_install_check` and follow the instructions.
@@ -84,4 +96,4 @@ New installs resolve the [latest stable WCS2 release](https://github.com/dAn0id/
 - **Interrupted commit** — Stop CS2. The `addons/wcs2_installer/incomplete` journal lists the staging area, configuration backup and planned additions. Restore your pre-install backup or reconcile each path before moving the journal aside. Never blindly delete all paths in the journal. Ordinary write errors attempt rollback. A process kill or power failure may require manual recovery.
 - **Configuration backups** — Modified Workshop and admin files have a `backup-*` copy under `addons/wcs2_installer/`. Keep this directory private.
 
-After installation, future starts only check status. Run `wcs_update stable` for WCS2 updates. To retire the installer entirely after verification, stop CS2, remove only `addons/metamod/wcs2_installer.vdf` and archive `addons/wcs2_installer/` securely. The installed plugins remain.
+If you skip admin setup, future starts only check status. Run `wcs_update stable` for WCS2 updates. To retire the installer entirely after verification, stop CS2, remove only `addons/metamod/wcs2_installer.vdf` and archive `addons/wcs2_installer/` securely. The installed plugins remain.
