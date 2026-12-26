@@ -4,13 +4,45 @@
 
 [Download the Linux x64 ZIP](https://github.com/dAn0id/wcs2-installer/releases/latest/download/wcs2-installer-linux-x64.zip) · [SHA-256](https://github.com/dAn0id/wcs2-installer/releases/latest/download/SHA256SUMS.txt) · [WCS2](https://github.com/dAn0id/wcs2)
 
-## Install on a fresh server
+## Install and activate Metamod
 
-1. Back up the server. Install [Metamod:Source 2 for CS2](https://www.metamodsource.net/downloads.php?branch=master) through your host or manually. Use a current KHook build. Start a map and check that `meta version` works in the server console.
-2. Stop the server. Extract the ZIP **into `game/csgo/`**. Merge the `addons` folder, keeping existing files. Check the three paths below. With FTP, set the helper `wcs2-setup` to executable (755).
-3. Start the server with a map. Watch **[WCS2 Setup]** in the server console. The first run automatically downloads missing packages, verifies SHA-256, checks paths and stages the files. Keep the server running until you see the result. Do not edit configs or run updaters at the same time.
-4. When instructed, **fully restart CS2**. Load a map and wait for the runtime checks. Run `wcs_install_status` if you missed the output. Check `meta list`, `css_plugins list`, `mm_extra_addons` and `wcs_hud_status`. Look for WCS2, Workshop ID `3861001356` and ready model checks if enabled. Allow up to 90 seconds for mounting. Follow the reported map change or restart advice.
-5. Join and try `!wcs`. To authorize an admin, verify the account yourself and enter `wcs_install_admin <SteamID64> CONFIRM` in the **server console**, replacing the placeholder with the 17-digit ID. Restart and try `!wcsadmin`. This grants only `@wcs/admin` and preserves other permissions. Keep console access private.
+Back up your server. If your host already installed Metamod, run `meta version` in the **server console**. If it reports a current 2.0 build, skip to **Install WCS2**.
+
+1. Stop CS2. On the [official Metamod:Source Dev Builds page](https://www.metamodsource.net/downloads.php?branch=master), select **Linux** under the latest **2.0** build. [Build 1494 for Linux](https://mms.alliedmods.net/mmsdrop/2.0/mmsource-2.0.0-git1494-linux.tar.gz) was current when this guide was updated. If a newer build is listed, use it.
+2. Extract the `.tar.gz` archive. Copy the entire `addons` folder into `game/csgo/`, merging any existing folders. Check that these two files are present.
+
+```text
+game/csgo/
+└── addons/
+    └── metamod/
+        └── bin/
+            └── linuxsteamrt64/
+                ├── libserver.so
+                └── metamod.2.cs2.so
+```
+
+3. Open `game/csgo/gameinfo.gi`. In `SearchPaths`, add `Game csgo/addons/metamod` directly below `Game_LowViolence csgo_lv` and above `Game csgo`. Add it only once. Keep the rest of the file unchanged.
+
+```text
+SearchPaths
+{
+    Game_LowViolence    csgo_lv
+    Game                csgo/addons/metamod
+    Game                csgo
+    Game                core
+    Mod                 csgo
+    // Remaining entries unchanged
+}
+```
+
+4. Save the file, start CS2 and load a map. Run `meta version` and then `meta list` in the **server console**. An empty plugin list is normal on a fresh install. If CS2 reports an unknown command, check the two file paths and the order in `SearchPaths` before proceeding.
+
+## Install WCS2
+
+1. Stop the server. Extract the WCS2 Installer ZIP **into `game/csgo/`**. Merge the `addons` folder, keeping existing files. Check the three paths below. With FTP, set the helper `wcs2-setup` to executable (755).
+2. Start the server with a map. Watch **[WCS2 Setup]** in the server console. The first run automatically downloads missing packages, verifies SHA-256, checks paths and stages the files. Keep the server running until you see the result. Do not edit configs or run updaters at the same time.
+3. When instructed, **fully restart CS2**. Load a map and wait for the runtime checks. Run `wcs_install_status` if you missed the output. Check `meta list`, `css_plugins list`, `mm_extra_addons` and `wcs_hud_status`. Look for WCS2, Workshop ID `3861001356` and ready model checks if enabled. Allow up to 90 seconds for mounting. Follow the reported map change or restart advice.
+4. Join and try `!wcs`. To authorize an admin, verify the account yourself and enter `wcs_install_admin <SteamID64> CONFIRM` in the **server console**, replacing the placeholder with the 17-digit ID. Restart and try `!wcsadmin`. This grants only `@wcs/admin` and preserves other permissions. Keep console access private.
 
 ```text
 game/csgo/
