@@ -2,7 +2,7 @@
 
 **You need access to the CS2 server console**, including its startup output, and permission to restart the server. A hosting panel with a live server console works. In-game chat and the client developer console cannot run setup.
 
-[Download the Linux x64 ZIP](https://github.com/dAn0id/wcs2-installer/releases/latest/download/wcs2-installer-linux-x64.zip) · [SHA-256](https://github.com/dAn0id/wcs2-installer/releases/latest/download/SHA256SUMS.txt) · [WCS2](https://github.com/dAn0id/wcs2)
+[Download the Linux x64 ZIP](https://github.com/dAn0id/wcs2-installer/releases/latest/download/wcs2-installer-linux-x64.zip?v=1.0.1) · [SHA-256](https://github.com/dAn0id/wcs2-installer/releases/latest/download/SHA256SUMS.txt?v=1.0.1) · [WCS2](https://github.com/dAn0id/wcs2)
 
 ## Install and activate Metamod
 
